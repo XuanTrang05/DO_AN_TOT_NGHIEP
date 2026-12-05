@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Việc làm đã lưu | Hệ thống tuyển dụng</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/job_publisher.css') }}">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f5f7fa;
+            color: #0f172a;
+        }
+
+        .topbar {
+            height: 70px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #e2e8f0;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: #00b14f;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-link {
+            padding: 10px 16px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+
+            color: #334155;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            background: #f8fafc;
+        }
+
+        .top-link:hover {
+            background: #ecfdf3;
+            color: #00a63c;
+        }
+
+        .page {
+            width: min(
+                1180px,
+                calc(100% - 32px)
+            );
+
+            margin: 34px auto 70px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .summary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            margin-bottom: 20px;
+
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .summary strong {
+            color: #00a63c;
+            font-size: 18px;
+        }
+
+        .job-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    minmax(0, 1fr)
+                );
+
+            gap: 18px;
+        }
+
+        .job-card {
+            display: flex;
+            flex-direction: column;
+
+            min-width: 0;
+
+            padding: 19px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e2e8f0;
+
+            border-radius: 14px;
+
+            transition:
+                transform .15s,
+                box-shadow .15s,
+                border-color .15s;
+        }
+
+        .job-card:hover {
+            transform:
+                translateY(-2px);
+
+            border-color: #bbf7d0;
+
+            box-shadow:
+                0 12px 30px
+                rgba(15, 23, 42, .08);
+        }
+
+        .job-head {
+            display: flex;
+            align-items: flex-start;
+
+            gap: 13px;
+
+            margin-bottom: 15px;
+        }
+
+        .company-logo {
+            width: 52px;
+            height: 52px;
+
+            flex: 0 0 52px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .job-title-wrap {
+            min-width: 0;
+        }
+
+        .job-title {
+            color: #0f2942;
+
+            font-size: 16px;
+            font-weight: 800;
+
+            line-height: 1.4;
+
+            margin-bottom: 6px;
+        }
+
+        .company-name {
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.4;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-bottom: 14px;
+        }
+
+        .meta-chip {
+            padding: 6px 9px;
+
+            border-radius: 999px;
+
+            background: #f1f5f9;
+
+            color: #475569;
+
+            font-size: 12px;
+        }
+
+        .salary {
+            color: #00a63c;
+
+            font-size: 14px;
+            font-weight: 800;
+
+            margin-bottom: 12px;
+        }
+
+        .saved-date {
+            margin-top: auto;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            padding-top: 12px;
+
+            border-top:
+                1px solid #f1f5f9;
+        }
+
+        .job-actions {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 9px;
+
+            margin-top: 14px;
+        }
+
+        .btn {
+            min-height: 39px;
+
+            border-radius: 9px;
+
+            border: 0;
+
+            font-size: 13px;
+            font-weight: 750;
+
+            cursor: pointer;
+        }
+
+        .btn-apply {
+            background: #00b14f;
+            color: #ffffff;
+        }
+
+        .btn-apply:hover {
+            background: #009643;
+        }
+
+        .btn-remove {
+            background: #ffffff;
+
+            color: #dc2626;
+
+            border:
+                1px solid #fecaca;
+        }
+
+        .btn-remove:hover {
+            background: #fef2f2;
+        }
+
+        .state-box {
+            display: none;
+
+            padding: 50px 20px;
+
+            text-align: center;
+
+            border-radius: 14px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e2e8f0;
+
+            color: #64748b;
+        }
+
+        .state-box.show {
+            display: block;
+        }
+
+        .state-box h3 {
+            margin-bottom: 8px;
+
+            color: #334155;
+        }
+
+        @media (max-width: 900px) {
+            .job-grid {
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(0, 1fr)
+                    );
+            }
+        }
+
+        @media (max-width: 620px) {
+            .topbar {
+                padding: 0 16px;
+            }
+
+            .job-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+        }
+    
+
+        /* ===== SAVED JOB DETAIL START ===== */
+
+        .saved-detail-overlay {
+            position: fixed;
+            inset: 0;
+
+            z-index: 9999;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 18px;
+
+            background:
+                rgba(15, 23, 42, .58);
+
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+
+            transition:
+                opacity .18s,
+                visibility .18s;
+        }
+
+        .saved-detail-overlay.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .saved-detail-modal {
+            position: relative;
+
+            width: min(
+                1180px,
+                calc(100vw - 36px)
+            );
+
+            height:
+                calc(100vh - 36px);
+
+            overflow-y: auto;
+
+            padding: 24px;
+
+            border-radius: 20px;
+
+            background: #f4f6f8;
+
+            box-shadow:
+                0 30px 90px
+                rgba(15, 23, 42, .30);
+        }
+
+        .saved-detail-close {
+            position: absolute;
+
+            top: 18px;
+            right: 18px;
+
+            z-index: 20;
+
+            width: 42px;
+            height: 42px;
+
+            display: grid;
+            place-items: center;
+
+            border:
+                1px solid #dbe3ef;
+
+            border-radius: 10px;
+
+            background: #ffffff;
+
+            color: #334155;
+
+            font-size: 24px;
+
+            cursor: pointer;
+        }
+
+        .saved-detail-layout {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 2fr)
+                minmax(290px, .9fr);
+
+            gap: 20px;
+
+            align-items: start;
+        }
+
+        .saved-detail-left,
+        .saved-detail-right {
+            display: flex;
+            flex-direction: column;
+
+            gap: 20px;
+        }
+
+        .saved-detail-hero,
+        .saved-detail-main,
+        .saved-detail-company-card,
+        .saved-detail-info-card {
+            background: #ffffff;
+
+            border-radius: 18px;
+        }
+
+        .saved-detail-hero {
+            padding: 25px;
+        }
+
+        .saved-detail-title {
+            margin:
+                0 55px 12px 0;
+
+            color: #0f2942;
+
+            font-size: 27px;
+            line-height: 1.35;
+        }
+
+        .saved-detail-salary {
+            margin-bottom: 22px;
+
+            color: #00a63c;
+
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .saved-detail-facts {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    minmax(0, 1fr)
+                );
+
+            gap: 15px;
+
+            margin-bottom: 22px;
+        }
+
+        .saved-detail-fact {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .saved-detail-icon {
+            width: 40px;
+            height: 40px;
+
+            flex: 0 0 40px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 50%;
+
+            background: #ecfdf3;
+
+            color: #00a63c;
+
+            font-size: 18px;
+        }
+
+        .saved-detail-fact span {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+        .saved-detail-fact strong {
+            display: block;
+
+            margin-top: 3px;
+
+            color: #0f2942;
+
+            font-size: 14px;
+        }
+
+        .saved-detail-actions {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                auto;
+
+            gap: 12px;
+        }
+
+        .saved-detail-apply {
+            min-height: 50px;
+
+            border: 0;
+
+            border-radius: 999px;
+
+            background: #00b14f;
+
+            color: #ffffff;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+        .saved-detail-remove {
+            min-height: 50px;
+
+            padding: 0 24px;
+
+            border-radius: 999px;
+
+            border:
+                1px solid #fecaca;
+
+            background: #ffffff;
+
+            color: #dc2626;
+
+            font-size: 14px;
+            font-weight: 750;
+
+            cursor: pointer;
+        }
+
+        .saved-detail-main {
+            padding: 27px;
+        }
+
+        .saved-detail-section {
+            padding-bottom: 25px;
+
+            margin-bottom: 25px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+        .saved-detail-section:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+
+            border-bottom: 0;
+        }
+
+        .saved-detail-heading {
+            margin:
+                0 0 18px;
+
+            padding-left: 14px;
+
+            border-left:
+                4px solid #00b14f;
+
+            color: #0f2942;
+
+            font-size: 21px;
+        }
+
+        .saved-detail-text {
+            color: #475569;
+
+            font-size: 14px;
+            line-height: 1.8;
+
+            white-space: normal;
+        }
+
+        .saved-detail-overview {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(0, 1fr)
+                );
+
+            gap: 11px;
+        }
+
+        .saved-detail-overview-item {
+            padding: 14px;
+
+            border-radius: 11px;
+
+            background: #f8fafc;
+        }
+
+        .saved-detail-overview-item span {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+        .saved-detail-overview-item strong {
+            display: block;
+
+            margin-top: 5px;
+
+            color: #0f2942;
+
+            font-size: 14px;
+        }
+
+        .saved-detail-company-card,
+        .saved-detail-info-card {
+            padding: 24px;
+        }
+
+        .saved-detail-company-head {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 22px;
+        }
+
+        .saved-detail-company-logo {
+            width: 80px;
+            height: 80px;
+
+            flex: 0 0 80px;
+
+            display: grid;
+            place-items: center;
+
+            border:
+                1px solid #e2e8f0;
+
+            border-radius: 14px;
+
+            background: #f8fafc;
+
+            color: #2563eb;
+
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .saved-detail-company-name {
+            color: #0f2942;
+
+            font-size: 18px;
+            font-weight: 800;
+
+            line-height: 1.4;
+        }
+
+        .saved-detail-company-row {
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 14px;
+
+            color: #475569;
+
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .saved-detail-side-title {
+            margin:
+                0 0 20px;
+
+            color: #0f2942;
+
+            font-size: 20px;
+        }
+
+        .saved-detail-side-row {
+            margin-bottom: 18px;
+        }
+
+        .saved-detail-side-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .saved-detail-side-row span {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+        .saved-detail-side-row strong {
+            display: block;
+
+            margin-top: 4px;
+
+            color: #0f2942;
+
+            font-size: 14px;
+        }
+
+        .job-card {
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+
+            .saved-detail-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .saved-detail-facts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 620px) {
+
+            .saved-detail-modal {
+                padding: 14px;
+            }
+
+            .saved-detail-overview {
+                grid-template-columns: 1fr;
+            }
+
+            .saved-detail-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .saved-detail-remove {
+                width: 100%;
+            }
+        }
+
+        /* ===== SAVED JOB DETAIL END ===== */
+
+
+
+        /* ===== CANDIDATE SIDEBAR START ===== */
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            z-index: 100;
+
+            padding: 22px 16px;
+
+            overflow-y: auto;
+
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 0 10px 28px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,.1);
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .logo-text {
+            color: #ffffff;
+
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: #60a5fa;
+        }
+
+        .menu-title {
+            margin: 25px 12px 10px;
+
+            color: #64748b;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            list-style: none;
+        }
+
+        .menu li {
+            margin-bottom: 5px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 12px 13px;
+
+            border-radius: 8px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: .2s;
+        }
+
+        .menu a:hover {
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        .menu a.active {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .menu-icon {
+            width: 22px;
+
+            flex: 0 0 22px;
+
+            text-align: center;
+
+            font-size: 16px;
+        }
+
+        .main {
+            width: calc(100% - 250px);
+
+            min-height: 100vh;
+
+            margin-left: 250px;
+        }
+
+        .saved-page-title {
+            color: #0f2942;
+
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 70px;
+
+                padding: 15px 8px;
+            }
+
+            .logo-text,
+            .menu a span,
+            .menu-title {
+                display: none;
+            }
+
+            .logo {
+                justify-content: center;
+
+                padding: 0 0 20px;
+            }
+
+            .menu a {
+                justify-content: center;
+            }
+
+            .main {
+                width: calc(100% - 70px);
+
+                margin-left: 70px;
+            }
+
+            .topbar {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+
+        /* ===== CANDIDATE SIDEBAR END ===== */
+
+
+
+        /* ===== CANDIDATE HEADER START ===== */
+
+        .header {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-width: 0;
+        }
+
+        .page-title {
+            color: #0f172a;
+            font-size: 20px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .search-box {
+            width: 330px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 40px;
+            padding: 0 15px 0 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            background: #f8fafc;
+            font-size: 13px;
+        }
+
+        .search-box input:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 10px;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .notification {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .user-info strong {
+            display: block;
+            color: #0f172a;
+            font-size: 13px;
+        }
+
+        .user-info span {
+            display: block;
+            margin-top: 2px;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        @media (max-width: 900px) {
+            .header {
+                padding: 0 15px;
+            }
+
+            .page-title {
+                display: none;
+            }
+
+            .search-box {
+                width: 230px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .search-box,
+            .user-info {
+                display: none;
+            }
+        }
+
+        /* ===== CANDIDATE HEADER END ===== */
+
+
+
+        /* ===== SAVED APPLY STATE START ===== */
+
+        .saved-apply-disabled,
+        .saved-detail-apply:disabled {
+            background: #e2e8f0 !important;
+            color: #64748b !important;
+            border-color: #e2e8f0 !important;
+
+            cursor: not-allowed !important;
+
+            box-shadow: none !important;
+
+            opacity: 1 !important;
+        }
+
+        .saved-apply-reapply {
+            background: #2563eb !important;
+            color: #ffffff !important;
+        }
+
+        /* ===== SAVED APPLY STATE END ===== */
+
+
+
+        /* ===== CANDIDATE LOGOUT START ===== */
+
+        .logout-btn {
+            margin-left: 10px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #475569;
+            border-radius: 8px;
+            padding: 9px 13px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .logout-btn:hover {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #dc2626;
+        }
+
+        /* ===== CANDIDATE LOGOUT END ===== */
+
+</style>
+    <link rel="stylesheet" href="/static/css/candidate_account.css">
+    <link rel="stylesheet" href="/static/css/candidate_sidebar.css">
+</head>
+
+<body>
+
+
+    <div class="layout">
+
+        {% include 'shared/candidate_sidebar.html' %}
+
+
+        <main class="main">
+
+
+    
+    
+            <header class="header">
+
+                <div class="header-left">
+
+                    <div class="page-title">
+                        Việc làm đã lưu
+                    </div>
+
+                    <div class="search-box">
+
+                        <div class="search-icon">
+                            &#128269;
+                        </div>
+
+                        <input
+                            type="text"
+                            id="headerSearch"
+                            placeholder="Tìm trong việc làm đã lưu..."
+                            oninput="filterSavedJobs(this.value)"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-right">
+
+                    <div class="user">
+
+                        <div
+                            class="avatar"
+                            id="userAvatar"
+                        >
+                            U
+                        </div>
+
+                        <div class="user-info">
+
+                            <strong id="userName">
+                                Người dùng
+                            </strong>
+
+                            <span id="userRole">
+                                Ứng viên
+                            </span>
+
+                        </div>
+
+                        <button class="logout-btn" type="button" onclick="logoutCandidate()" title="Đăng xuất khỏi tài khoản">Đăng xuất</button>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+
+    <section class="page">
+
+        <div class="page-header">
+
+            <p>
+                Danh sách những công việc bạn quan tâm và muốn xem lại sau.
+            </p>
+
+        </div>
+
+
+        <div
+            class="summary"
+            id="summary"
+        >
+            Bạn đang có
+            <strong id="savedCount">0</strong>
+            việc làm đã lưu
+        </div>
+
+
+        <div
+            class="state-box show"
+            id="loadingBox"
+        >
+            Đang tải danh sách việc làm...
+        </div>
+
+
+        <div
+            class="state-box"
+            id="emptyBox"
+        >
+            <h3>
+                Bạn chưa lưu việc làm nào
+            </h3>
+
+            <p>
+                Hãy khám phá các công việc phù hợp và nhấn biểu tượng lưu.
+            </p>
+        </div>
+
+
+        <div
+            class="state-box"
+            id="errorBox"
+        ></div>
+
+
+        <section
+            class="job-grid"
+            id="jobGrid"
+        ></section>
+
+    </section>
+
+
+    
+    
+        </main>
+
+    </div>
+
+
+<div
+        class="saved-detail-overlay"
+        id="savedJobDetailOverlay"
+        onclick="closeSavedJobDetailFromBackdrop(event)"
+    >
+
+        <div class="saved-detail-modal">
+
+            <button
+                class="saved-detail-close"
+                type="button"
+                onclick="closeSavedJobDetail()"
+            >
+                &times;
+            </button>
+
+            <div id="savedJobDetailContent"></div>
+
+        </div>
+
+    </div>
+
+
+<script src="{{ url_for('static', filename='js/datetime_utils.js') }}"></script>
+<script src="{{ url_for('static', filename='js/job_publisher.js') }}"></script>
+<script src="{{ url_for('static', filename='js/candidate_dashboard_jobs.js') }}"></script>
+<script>
+        let savedJobs = [];
+        let savedDetailRevision = 0;
+        let savedDetailController = null;
+        let savedJobsRevision = 0;
+
+
+        function esc(value) {
+
+            return String(
+                value ?? ""
+            )
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+            .replace(
+                /</g,
+                "&lt;"
+            )
+            .replace(
+                />/g,
+                "&gt;"
+            )
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+        }
+
+
+        function getToken() {
+
+            return localStorage.getItem(
+                "access_token"
+            );
+        }
+
+
+        function getUser() {
+
+            try {
+
+                return JSON.parse(
+                    localStorage.getItem(
+                        "user"
+                    )
+                    ||
+                    "null"
+                );
+
+            }
+            catch {
+
+                return null;
+            }
+        }
+
+
+        function formatDate(value) {
+            return window.formatVietnamDate(value, {
+                fallback: "--"
+            });
+        }
+
+
+        // Share the public job contract; favorites never reinterpret salary.
+        function formatWorkType(value) {
+            return window.CandidateDashboardJobs.workType(value);
+        }
+
+        function salaryText(job) {
+            return window.CandidateDashboardJobs.salaryText(job);
+        }
+
+        function savedJobId(value) {
+            if (typeof value !== "number" && typeof value !== "string") return null;
+            if (typeof value === "string" && !/^[1-9]\d*$/.test(value)) return null;
+            const id = Number(value);
+            return Number.isSafeInteger(id) && id > 0 ? id : null;
+        }
+
+        function renderJobs() {
+
+            const grid =
+                document.getElementById(
+                    "jobGrid"
+                );
+
+            const count =
+                document.getElementById(
+                    "savedCount"
+                );
+
+            const empty =
+                document.getElementById(
+                    "emptyBox"
+                );
+
+
+            count.textContent =
+                savedJobs.length;
+
+
+            if (
+                savedJobs.length === 0
+            ) {
+
+                grid.innerHTML = "";
+
+                empty.classList.add(
+                    "show"
+                );
+
+                return;
+            }
+
+
+            empty.classList.remove(
+                "show"
+            );
+
+
+            grid.innerHTML =
+                savedJobs
+                .map(
+                    job => {
+
+                        const company = window.JobPublisher.name(job);
+
+
+                        const initial =
+                            company
+                                .trim()
+                                .charAt(0)
+                                .toUpperCase()
+                            ||
+                            "C";
+
+
+                        return `
+                            <article
+                                class="job-card"
+                                onclick="openSavedJobDetail(${Number(
+                                    job.ViecLamID
+                                )})"
+                            >
+
+                                <div class="job-head">
+
+                                    <div class="company-logo">
+                                        ${esc(initial)}
+                                    </div>
+
+                                    <div class="job-title-wrap">
+
+                                        <div class="job-title">
+                                            ${esc(
+                                                job.TieuDe
+                                                ||
+                                                "Việc làm"
+                                            )}
+                                        </div>
+
+                                        <div class="company-name">
+                                            ${esc(company)}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="salary">
+                                    ${esc(
+                                        salaryText(job)
+                                    )}
+                                </div>
+
+
+                                <div class="job-meta">
+                                    <span class="meta-chip">${esc(window.CandidateDashboardJobs.statusInfo(job)[0])}</span>
+
+                                    <span class="meta-chip">
+                                        &#128205;
+                                        ${esc(
+                                            job.DiaDiem
+                                            ||
+                                            "Chưa cập nhật"
+                                        )}
+                                    </span>
+
+                                    <span class="meta-chip">
+                                        &#128188;
+                                        ${esc(
+                                            formatWorkType(
+                                                job.HinhThucLamViec
+                                            )
+                                        )}
+                                    </span>
+
+                                    <span class="meta-chip">
+                                        &#9733;
+                                        ${esc(window.CandidateDashboardJobs.experienceText(job.KinhNghiemToiThieu))}
+                                    </span>
+
+                                </div>
+
+
+                                <div class="saved-date">
+                                    Đã lưu:
+                                    ${esc(
+                                        formatDate(
+                                            job.NgayLuu
+                                        )
+                                    )}
+                                </div>
+
+
+                                <div class="job-actions">
+
+                                    <button
+                                        class="btn btn-apply"
+                                        type="button"
+                                        onclick="event.stopPropagation(); applyJob(${Number(
+                                            job.ViecLamID
+                                        )})"
+                                    >
+                                        Ứng tuyển
+                                    </button>
+
+
+                                    <button
+                                        class="btn btn-remove"
+                                        type="button"
+                                        onclick="event.stopPropagation(); removeSavedJob(${Number(
+                                            job.ViecLamID
+                                        )})"
+                                    >
+                                        Bỏ lưu
+                                    </button>
+
+                                </div>
+
+                            </article>
+                        `;
+                    }
+                )
+                .join("");
+        }
+
+
+        async function openSavedJobDetail(jobId) {
+            const id = savedJobId(jobId);
+            const token = getToken();
+            if (!id) return;
+            if (savedDetailController) savedDetailController.abort();
+            const revision = ++savedDetailRevision;
+            const controller = new AbortController();
+            savedDetailController = controller;
+            const overlay = document.getElementById("savedJobDetailOverlay");
+            const content = document.getElementById("savedJobDetailContent");
+            content.innerHTML = '<p role="status">Đang tải thông tin việc làm hiện tại…</p>';
+            overlay.classList.add("show");
+            document.body.style.overflow = "hidden";
+            let timedOut = false;
+            const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 15000);
+            const current = () => revision === savedDetailRevision && getToken() === token;
+            try {
+                if (!token) throw new Error("AUTH_REQUIRED");
+                const response = await fetch("/viec-lam-da-luu/" + id, {
+                    method: "GET", cache: "no-store",
+                    headers: { Authorization: "Bearer " + token }, signal: controller.signal
+                });
+                const result = await response.json();
+                if (!current()) return;
+                if (!response.ok || result?.success !== true) {
+                    throw new Error(response.status === 404 ? "NOT_SAVED" :
+                        [401, 403].includes(response.status) ? "AUTH_REQUIRED" : "LOAD_FAILED");
+                }
+                const job = result.data;
+                if (!job || typeof job !== "object" || savedJobId(job.ViecLamID) !== id) {
+                    throw new Error("INVALID_DETAIL");
+                }
+                // Replace the old row, never merge an obsolete salary/description
+                // into a current response. Ownership is checked by the GET API.
+                savedJobs = savedJobs.map(item => savedJobId(item.ViecLamID) === id ? job : item);
+                renderJobs();
+                renderSavedJobDetail(job);
+            } catch (error) {
+                if (!current()) return;
+                let message = "Không tải được thông tin việc làm hiện tại. Vui lòng đóng và thử lại.";
+                if (timedOut) message = "Không tải được thông tin việc làm trong thời gian cho phép. Chưa thể xác minh dữ liệu hiện tại.";
+                if (error.message === "NOT_SAVED") message = "Không tải được việc làm: tin đã bị xóa, không còn được lưu hoặc không thuộc tài khoản hiện tại.";
+                if (error.message === "AUTH_REQUIRED") message = "Không tải được việc làm. Vui lòng kiểm tra phiên đăng nhập và quyền ứng viên.";
+                content.innerHTML = '<p role="alert">' + esc(message) + '</p>';
+            } finally {
+                clearTimeout(timeout);
+                if (revision === savedDetailRevision) savedDetailController = null;
+            }
+        }
+
+        function renderSavedJobDetail(job) {
+            const overlay =
+                document.getElementById(
+                    "savedJobDetailOverlay"
+                );
+
+            const content =
+                document.getElementById(
+                    "savedJobDetailContent"
+                );
+
+
+            const company = window.JobPublisher.name(job);
+
+
+            const companyInitial =
+                company
+                    .trim()
+                    .charAt(0)
+                    .toUpperCase()
+                ||
+                "C";
+
+
+            const experience = window.CandidateDashboardJobs.experienceText(job.KinhNghiemToiThieu);
+
+            const education =
+                job.TrinhDoToiThieu
+                ||
+                "Ch\u01b0a c\u1eadp nh\u1eadt";
+
+
+            const industry =
+                job.TenNganh
+                ||
+                "Ch\u01b0a c\u1eadp nh\u1eadt";
+
+
+            content.innerHTML = `
+
+                <div class="saved-detail-layout">
+
+
+                    <div class="saved-detail-left">
+
+
+                        <section class="saved-detail-hero">
+
+                            <h2 class="saved-detail-title">
+                                ${esc(
+                                    job.TieuDe
+                                    ||
+                                    "Vi\u1ec7c l\u00e0m"
+                                )}
+                            </h2>
+
+
+                            <div class="saved-detail-status">${esc(window.CandidateDashboardJobs.statusInfo(job)[0])}</div>
+                            <div class="saved-detail-salary">
+                                ${esc(
+                                    salaryText(job)
+                                )}
+                            </div>
+
+
+                            <div class="saved-detail-facts">
+
+
+                                <div class="saved-detail-fact">
+
+                                    <div class="saved-detail-icon">
+                                        &#128205;
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            \u0110\u1ecba \u0111i\u1ec3m
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                job.DiaDiem
+                                                ||
+                                                "Ch\u01b0a c\u1eadp nh\u1eadt"
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="saved-detail-fact">
+
+                                    <div class="saved-detail-icon">
+                                        &#9733;
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            Kinh nghi\u1ec7m
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                experience
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="saved-detail-fact">
+
+                                    <div class="saved-detail-icon">
+                                        &#9201;
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            H\u1ea1n \u1ee9ng tuy\u1ec3n
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                formatDate(
+                                                    job.HanUngTuyen
+                                                )
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="saved-detail-actions">
+
+                                <button
+                                    class="saved-detail-apply"
+                                    type="button"
+                                    onclick="applyJob(${Number(
+                                        job.ViecLamID
+                                    )})"
+                                >
+                                    &#10148;
+                                    \u1ee8ng tuy\u1ec3n ngay
+                                </button>
+
+
+                                <button
+                                    class="saved-detail-remove"
+                                    type="button"
+                                    onclick="removeSavedJobFromDetail(${Number(
+                                        job.ViecLamID
+                                    )})"
+                                >
+                                    &#9829;
+                                    \u0110\u00e3 l\u01b0u
+                                </button>
+
+                            </div>
+
+                        </section>
+
+
+                        <section class="saved-detail-main">
+
+
+                            <div class="saved-detail-section">
+
+                                <h3 class="saved-detail-heading">
+                                    T\u1ed5ng quan
+                                </h3>
+
+
+                                <div class="saved-detail-overview">
+
+
+                                    <div class="saved-detail-overview-item">
+
+                                        <span>
+                                            Tr\u00ecnh \u0111\u1ed9
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                education
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="saved-detail-overview-item">
+
+                                        <span>
+                                            S\u1ed1 l\u01b0\u1ee3ng tuy\u1ec3n
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                job.SoLuongTuyen
+                                                ??
+                                                "Ch\u01b0a c\u1eadp nh\u1eadt"
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="saved-detail-overview-item">
+
+                                        <span>
+                                            Ng\u00e0nh ngh\u1ec1
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                industry
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="saved-detail-overview-item">
+
+                                        <span>
+                                            H\u00ecnh th\u1ee9c l\u00e0m vi\u1ec7c
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                formatWorkType(
+                                                    job.HinhThucLamViec
+                                                )
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="saved-detail-section">
+
+                                <h3 class="saved-detail-heading">
+                                    M\u00f4 t\u1ea3 c\u00f4ng vi\u1ec7c
+                                </h3>
+
+                                <div class="saved-detail-text">
+                                    ${esc(
+                                        job.MoTa
+                                        ||
+                                        "Ch\u01b0a c\u00f3 th\u00f4ng tin."
+                                    )}
+                                </div>
+
+                            </div>
+
+
+                            <div class="saved-detail-section">
+
+                                <h3 class="saved-detail-heading">
+                                    Y\u00eau c\u1ea7u \u1ee9ng vi\u00ean
+                                </h3>
+
+                                <div class="saved-detail-text">
+                                    ${esc(
+                                        job.YeuCau
+                                        ||
+                                        "Ch\u01b0a c\u00f3 th\u00f4ng tin."
+                                    )}
+                                </div>
+
+                            </div>
+
+
+                            <div class="saved-detail-section">
+
+                                <h3 class="saved-detail-heading">
+                                    Thu nh\u1eadp
+                                </h3>
+
+                                <div class="saved-detail-text">
+                                    M\u1ee9c l\u01b0\u01a1ng:
+                                    ${esc(
+                                        salaryText(job)
+                                    )}
+                                </div>
+
+                            </div>
+
+
+                            <div class="saved-detail-section">
+
+                                <h3 class="saved-detail-heading">
+                                    Quy\u1ec1n l\u1ee3i \u1ee9ng vi\u00ean
+                                </h3>
+
+                                <div class="saved-detail-text">
+                                    ${esc(
+                                        job.QuyenLoi
+                                        ||
+                                        "Ch\u01b0a c\u00f3 th\u00f4ng tin."
+                                    )}
+                                </div>
+
+                            </div>
+
+
+                            <div class="saved-detail-section">
+
+                                <h3 class="saved-detail-heading">
+                                    \u0110\u1ecba \u0111i\u1ec3m v\u00e0 th\u1eddi gian
+                                </h3>
+
+
+                                <div class="saved-detail-overview">
+
+
+                                    <div class="saved-detail-overview-item">
+
+                                        <span>
+                                            \u0110\u1ecba \u0111i\u1ec3m l\u00e0m vi\u1ec7c
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                job.DiaDiem
+                                                ||
+                                                "Ch\u01b0a c\u1eadp nh\u1eadt"
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="saved-detail-overview-item">
+
+                                        <span>
+                                            H\u00ecnh th\u1ee9c l\u00e0m vi\u1ec7c
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                formatWorkType(
+                                                    job.HinhThucLamViec
+                                                )
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="saved-detail-overview-item">
+
+                                        <span>
+                                            Ng\u00e0y \u0111\u0103ng
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                formatDate(
+                                                    job.NgayDang
+                                                )
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="saved-detail-overview-item">
+
+                                        <span>
+                                            H\u1ea1n \u1ee9ng tuy\u1ec3n
+                                        </span>
+
+                                        <strong>
+                                            ${esc(
+                                                formatDate(
+                                                    job.HanUngTuyen
+                                                )
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="saved-detail-actions">
+
+                                <button
+                                    class="saved-detail-apply"
+                                    type="button"
+                                    onclick="applyJob(${Number(
+                                        job.ViecLamID
+                                    )})"
+                                >
+                                    &#10148;
+                                    \u1ee8ng tuy\u1ec3n ngay
+                                </button>
+
+
+                                <button
+                                    class="saved-detail-remove"
+                                    type="button"
+                                    onclick="removeSavedJobFromDetail(${Number(
+                                        job.ViecLamID
+                                    )})"
+                                >
+                                    &#9829;
+                                    \u0110\u00e3 l\u01b0u
+                                </button>
+
+                            </div>
+
+
+                        </section>
+
+
+                    </div>
+
+
+                    <aside class="saved-detail-right">
+
+
+                        <section class="saved-detail-company-card">
+
+                            <div class="saved-detail-company-head">
+
+                                <div class="saved-detail-company-logo">
+                                    ${esc(
+                                        companyInitial
+                                    )}
+                                </div>
+
+                                <div class="saved-detail-company-name">
+                                    ${esc(
+                                        company
+                                    )}
+                                </div>
+
+                            </div>
+
+
+                            <div class="saved-detail-company-row">
+
+                                <strong>
+                                    Ng\u00e0nh ngh\u1ec1:
+                                </strong>
+
+                                <span>
+                                    ${esc(
+                                        industry
+                                    )}
+                                </span>
+
+                            </div>
+
+
+                            <div class="saved-detail-company-row">
+
+                                <strong>
+                                    V\u1ecb tr\u00ed:
+                                </strong>
+
+                                <span>
+                                    ${esc(
+                                        job.DiaDiem
+                                        ||
+                                        "Ch\u01b0a c\u1eadp nh\u1eadt"
+                                    )}
+                                </span>
+
+                            </div>
+
+                        </section>
+
+
+                        <section class="saved-detail-info-card">
+
+                            <h3 class="saved-detail-side-title">
+                                Th\u00f4ng tin chung
+                            </h3>
+
+
+                            <div class="saved-detail-side-row">
+
+                                <span>
+                                    H\u1ecdc v\u1ea5n
+                                </span>
+
+                                <strong>
+                                    ${esc(
+                                        education
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="saved-detail-side-row">
+
+                                <span>
+                                    Kinh nghi\u1ec7m
+                                </span>
+
+                                <strong>
+                                    ${esc(
+                                        experience
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="saved-detail-side-row">
+
+                                <span>
+                                    S\u1ed1 l\u01b0\u1ee3ng tuy\u1ec3n
+                                </span>
+
+                                <strong>
+                                    ${esc(
+                                        job.SoLuongTuyen
+                                        ??
+                                        "Ch\u01b0a c\u1eadp nh\u1eadt"
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="saved-detail-side-row">
+
+                                <span>
+                                    H\u00ecnh th\u1ee9c l\u00e0m vi\u1ec7c
+                                </span>
+
+                                <strong>
+                                    ${esc(
+                                        formatWorkType(
+                                            job.HinhThucLamViec
+                                        )
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="saved-detail-side-row">
+
+                                <span>
+                                    H\u1ea1n \u1ee9ng tuy\u1ec3n
+                                </span>
+
+                                <strong>
+                                    ${esc(
+                                        formatDate(
+                                            job.HanUngTuyen
+                                        )
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                        </section>
+
+
+                    </aside>
+
+
+                </div>
+            `;
+
+
+            /* APPLY STATE IN DETAIL */
+            refreshApplyButtons();
+
+
+            overlay.classList.add(
+                "show"
+            );
+
+            document.body.style.overflow =
+                "hidden";
+
+            document
+                .querySelector(
+                    ".saved-detail-modal"
+                )
+                .scrollTop = 0;
+        }
+
+
+        function closeSavedJobDetail() {
+            ++savedDetailRevision;
+            if (savedDetailController) savedDetailController.abort();
+            savedDetailController = null;
+            document.getElementById("savedJobDetailContent").innerHTML = "";
+
+            document
+                .getElementById(
+                    "savedJobDetailOverlay"
+                )
+                .classList
+                .remove(
+                    "show"
+                );
+
+            document.body.style.overflow =
+                "";
+        }
+
+
+        function closeSavedJobDetailFromBackdrop(
+            event
+        ) {
+
+            if (
+                event.target.id
+                ===
+                "savedJobDetailOverlay"
+            ) {
+
+                closeSavedJobDetail();
+            }
+        }
+
+
+        async function removeSavedJobFromDetail(
+            jobId
+        ) {
+
+            closeSavedJobDetail();
+
+            await removeSavedJob(
+                jobId
+            );
+        }
+
+
+
+        /* ===== SAVED APPLY STATE LOGIC START ===== */
+
+        const applicationStateByJob =
+            new Map();
+        let savedApplicationsReady = false;
+        let savedApplicationsRevision = 0;
+        let savedApplicationsToken = null;
+
+
+        function isSavedJobExpired(
+            deadline
+        ) {
+            const deadlineDate = window.VietnamDateUtils.datePart(deadline);
+            const today = window.VietnamDateUtils.todayISO();
+
+            // Date-only deadlines must not shift with the browser's timezone.
+            return Boolean(deadlineDate && deadlineDate < today);
+        }
+
+
+        function getSavedJobApplyState(
+            job
+        ) {
+
+            const jobId =
+                Number(
+                    job.ViecLamID
+                );
+
+
+            const jobStatus =
+                String(
+                    job.TrangThai
+                    ||
+                    "UNKNOWN"
+                )
+                .trim()
+                .toUpperCase();
+
+
+            if (!savedApplicationsReady || savedApplicationsToken !== getToken()) {
+                return { enabled: false, label: "Chưa tải được trạng thái ứng tuyển",
+                    type: "unknown", title: "Vui lòng tải lại để kiểm tra trạng thái ứng tuyển." };
+            }
+
+            if (jobStatus === "UNKNOWN") {
+                return { enabled: false, label: "Chưa xác minh tin tuyển dụng", type: "unknown",
+                    title: "Chưa xác minh được trạng thái tin tuyển dụng. Vui lòng tải lại tin." };
+            }
+
+            /* A live application blocks; a withdrawn-only history permits reapplying. */
+            if (
+                applicationStateByJob.get(jobId) === "ACTIVE"
+            ) {
+
+                return {
+                    enabled: false,
+                    label:
+                        "\u2713 \u0110\u00e3 \u1ee9ng tuy\u1ec3n",
+                    type: "applied",
+                    title:
+                        "Bạn đang có đơn ứng tuyển còn hiệu lực cho công việc này."
+                };
+            }
+
+
+            /*
+             * Viec lam da dong.
+             */
+            if (
+                jobStatus
+                &&
+                jobStatus !== "DANG_TUYEN"
+            ) {
+
+                return {
+                    enabled: false,
+                    label:
+                        "\u0110\u00e3 \u0111\u00f3ng",
+                    type: "closed",
+                    title:
+                        "C\u00f4ng vi\u1ec7c n\u00e0y kh\u00f4ng c\u00f2n tuy\u1ec3n d\u1ee5ng."
+                };
+            }
+
+
+            /*
+             * Het han ung tuyen.
+             */
+            if (
+                isSavedJobExpired(
+                    job.HanUngTuyen
+                )
+            ) {
+
+                return {
+                    enabled: false,
+                    label:
+                        "\u23f0 \u0110\u00e3 h\u1ebft h\u1ea1n",
+                    type: "expired",
+                    title:
+                        "C\u00f4ng vi\u1ec7c n\u00e0y \u0111\u00e3 h\u1ebft h\u1ea1n \u1ee9ng tuy\u1ec3n."
+                };
+            }
+
+
+            if (window.CandidateDashboardJobs.statusInfo(job)[1] !== "active") {
+                return { enabled: false, label: "Chưa xác minh tin tuyển dụng", type: "unknown",
+                    title: "Chưa xác minh được trạng thái hoặc hạn tuyển. Vui lòng tải lại tin trước khi ứng tuyển." };
+            }
+
+            const withdrawn = applicationStateByJob.get(jobId) === "WITHDRAWN";
+            return {
+                enabled: true,
+                label: withdrawn ? "Ứng tuyển lại" : "Ứng tuyển",
+                type: withdrawn ? "reapply" : "apply",
+                title:
+                    "\u1ee8ng tuy\u1ec3n c\u00f4ng vi\u1ec7c n\u00e0y."
+            };
+        }
+
+
+        async function loadApplicationStates() {
+            const token = getToken();
+            const revision = ++savedApplicationsRevision;
+            savedApplicationsReady = false;
+            savedApplicationsToken = token;
+            refreshApplyButtons();
+            if (!token) return;
+            try {
+                const response = await fetch("/don-ung-tuyen", {
+                    method: "GET", cache: "no-store", headers: { Authorization: "Bearer " + token }
+                });
+                const result = await response.json();
+                if (getToken() !== token || revision !== savedApplicationsRevision) return;
+                if (!response.ok || result?.success !== true) throw new Error("Application state unavailable");
+                const states = window.CandidateDashboardJobs.applicationStates(result.data);
+                applicationStateByJob.clear();
+                states.forEach((status, id) => applicationStateByJob.set(id, status));
+                savedApplicationsReady = true;
+            } catch (_) {
+                // Preserve rows as evidence only; readiness disables all apply buttons.
+                if (getToken() !== token || revision !== savedApplicationsRevision) return;
+                savedApplicationsReady = false;
+            } finally {
+                if (getToken() === token && revision === savedApplicationsRevision) refreshApplyButtons();
+            }
+        }
+
+
+        function refreshApplyButtons() {
+
+            document
+                .querySelectorAll(
+                    'button[onclick*="applyJob("]'
+                )
+                .forEach(
+                    button => {
+
+                        const onclick =
+                            button.getAttribute(
+                                "onclick"
+                            )
+                            ||
+                            "";
+
+
+                        const match =
+                            onclick.match(
+                                /applyJob\((\d+)\)/
+                            );
+
+
+                        if (!match) {
+                            return;
+                        }
+
+
+                        const jobId =
+                            Number(
+                                match[1]
+                            );
+
+
+                        const job =
+                            savedJobs.find(
+                                item =>
+                                    Number(
+                                        item.ViecLamID
+                                    )
+                                    ===
+                                    jobId
+                            );
+
+
+                        if (!job) {
+                            return;
+                        }
+
+
+                        const state =
+                            getSavedJobApplyState(
+                                job
+                            );
+
+
+                        button.disabled =
+                            !state.enabled;
+
+
+                        button.textContent =
+                            state.label;
+
+
+                        button.title =
+                            state.title;
+
+
+                        button.classList.toggle(
+                            "saved-apply-disabled",
+                            !state.enabled
+                        );
+
+
+                        button.classList.toggle(
+                            "saved-apply-reapply",
+                            state.type
+                            ===
+                            "reapply"
+                        );
+                    }
+                );
+        }
+
+
+        async function initializeSavedJobsPage() {
+
+            const token = getToken();
+            await loadApplicationStates();
+
+            if (getToken() !== token) return;
+            await loadSavedJobs();
+
+            refreshApplyButtons();
+        }
+
+
+        /* ===== SAVED APPLY STATE LOGIC END ===== */
+
+
+        async function loadSavedJobs() {
+            const token = getToken();
+            const user = getUser();
+            const revision = ++savedJobsRevision;
+            if (!token || !user) {
+                window.location.href = "/login-page?next=" + encodeURIComponent("/viec-lam-da-luu-page");
+                return;
+            }
+            const errorBox = document.getElementById("errorBox");
+            const loading = document.getElementById("loadingBox");
+            errorBox.classList.remove("show");
+            loading.classList.add("show");
+            try {
+                if (user.VaiTro !== "UngVien") throw new Error("ROLE");
+                const response = await fetch("/viec-lam-da-luu", {
+                    method: "GET", cache: "no-store", headers: { Authorization: "Bearer " + token }
+                });
+                const result = await response.json();
+                if (revision !== savedJobsRevision || getToken() !== token) return;
+                if (!response.ok || result?.success !== true || !Array.isArray(result.data)
+                    || result.data.some(job => !job || !savedJobId(job.ViecLamID))) {
+                    throw new Error("LOAD_FAILED");
+                }
+                savedJobs = result.data;
+                renderJobs();
+                refreshApplyButtons();
+            } catch (error) {
+                if (revision !== savedJobsRevision || getToken() !== token) return;
+                // Retain any visible list, but explicitly say it was not refreshed.
+                // A failed/malformed request never becomes a successful empty list.
+                document.getElementById("emptyBox").classList.remove("show");
+                errorBox.textContent = error.message === "ROLE" ? "Trang này chỉ dành cho ứng viên."
+                    : "Không tải được danh sách việc làm hiện tại. Dữ liệu đang hiển thị (nếu có) chưa được cập nhật. Vui lòng thử lại.";
+                errorBox.classList.add("show");
+            } finally {
+                if (revision === savedJobsRevision) loading.classList.remove("show");
+            }
+        }
+
+        // Cross-tab logout/account changes clear private favorites, not tokens.
+        window.addEventListener("storage", event => {
+            if (event.key !== "access_token" && event.key !== "user" && event.key !== null) return;
+            ++savedJobsRevision;
+            ++savedApplicationsRevision;
+            savedApplicationsReady = false;
+            closeSavedJobDetail();
+            savedJobs = [];
+            applicationStateByJob.clear();
+            document.getElementById("jobGrid").innerHTML = "";
+            document.getElementById("savedCount").textContent = "0";
+            document.getElementById("emptyBox").classList.remove("show");
+            const errorBox = document.getElementById("errorBox");
+            errorBox.textContent = "Phiên đăng nhập đã thay đổi. Vui lòng tải lại trang để kiểm tra danh sách đúng tài khoản.";
+            errorBox.classList.add("show");
+        });
+
+        window.CandidateDashboardJobs.watchApplicationChanges(async () => {
+            // Recheck status without replacing the list/detail or moving scroll.
+            await loadApplicationStates();
+        }, { onSessionChange: false });
+
+        function applyJob(
+            jobId
+        ) {
+            const job = savedJobs.find(row => Number(row.ViecLamID) === Number(jobId));
+            if (!job || !getSavedJobApplyState(job).enabled) {
+                refreshApplyButtons();
+                return;
+            }
+            window.location.href =
+                "/ung-tuyen-page?viecLamId="
+                +
+                encodeURIComponent(
+                    jobId
+                );
+        }
+
+
+        async function removeSavedJob(
+            jobId
+        ) {
+
+            const confirmed =
+                window.confirm(
+                    "Bạn có chắc muốn bỏ lưu việc làm này?"
+                );
+
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            const token =
+                getToken();
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/viec-lam-da-luu/"
+                        +
+                        encodeURIComponent(
+                            jobId
+                        ),
+                        {
+                            method:
+                                "DELETE",
+
+                            headers: {
+                                Authorization:
+                                    "Bearer "
+                                    +
+                                    token
+                            }
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+                if (getToken() !== token) return;
+
+                if (
+                    !response.ok
+                    ||
+                    !result.success
+                ) {
+
+                    throw new Error(
+                        result.message
+                        ||
+                        "Không thể bỏ lưu việc làm."
+                    );
+                }
+
+
+                savedJobs =
+                    savedJobs.filter(
+                        job =>
+                            Number(
+                                job.ViecLamID
+                            )
+                            !==
+                            Number(jobId)
+                    );
+
+
+                renderJobs();
+
+
+                /* APPLY STATE AFTER RENDER */
+
+
+                refreshApplyButtons();
+            }
+            catch (error) {
+
+                if (getToken() !== token) return;
+
+                alert(
+                    error.message
+                );
+            }
+        }
+
+
+        initializeSavedJobsPage();
+        function initSavedJobsHeader() {
+
+            const user = getUser();
+
+            if (!user) {
+                return;
+            }
+
+            const name =
+                user.HoTen
+                ||
+                user.Ten
+                ||
+                user.Email
+                ||
+                "Người dùng";
+
+            const role =
+                user.VaiTro
+                ||
+                "Ứng viên";
+
+            const userName =
+                document.getElementById(
+                    "userName"
+                );
+
+            const userRole =
+                document.getElementById(
+                    "userRole"
+                );
+
+            const userAvatar =
+                document.getElementById(
+                    "userAvatar"
+                );
+
+            if (userName) {
+                userName.textContent = name;
+            }
+
+            if (userRole) {
+                userRole.textContent = role;
+            }
+
+            if (userAvatar) {
+                userAvatar.textContent =
+                    String(name)
+                        .trim()
+                        .charAt(0)
+                        .toUpperCase()
+                    ||
+                    "U";
+            }
+        }
+
+
+        function filterSavedJobs(keyword) {
+
+            const value =
+                String(keyword || "")
+                    .trim()
+                    .toLowerCase();
+
+            document
+                .querySelectorAll(".job-card")
+                .forEach(card => {
+
+                    const content =
+                        card.textContent
+                            .toLowerCase();
+
+                    card.style.display =
+                        (
+                            !value
+                            ||
+                            content.includes(value)
+                        )
+                        ? ""
+                        : "none";
+                });
+        }
+
+
+        initSavedJobsHeader();
+
+
+
+        async function logoutCandidate() {
+
+            const confirmed =
+                window.confirm(
+                    "B\u1ea1n c\u00f3 ch\u1eafc mu\u1ed1n \u0111\u0103ng xu\u1ea5t kh\u1ecfi t\u00e0i kho\u1ea3n?"
+                );
+
+            if (!confirmed) {
+                return;
+            }
+
+            const accessToken =
+                localStorage.getItem(
+                    "access_token"
+                );
+
+            const refreshToken =
+                localStorage.getItem(
+                    "refresh_token"
+                );
+
+            try {
+
+                if (
+                    accessToken
+                    &&
+                    refreshToken
+                ) {
+
+                    await fetch(
+                        "/logout",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json",
+
+                                Authorization:
+                                    "Bearer "
+                                    +
+                                    accessToken
+                            },
+
+                            body: JSON.stringify({
+                                RefreshToken:
+                                    refreshToken
+                            })
+                        }
+                    );
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Khong the thu hoi refresh token:",
+                    error
+                );
+
+            } finally {
+
+                localStorage.removeItem(
+                    "access_token"
+                );
+
+                localStorage.removeItem(
+                    "refresh_token"
+                );
+
+                localStorage.removeItem(
+                    "user"
+                );
+
+                window.location.replace("/");
+            }
+        }
+
+
+
+</script>
+
+    <script src="/static/js/candidate_province_select.js"></script>
+<script src="/static/js/candidate_account.js"></script>
+    <script src="/static/js/candidate_notification_badge.js"></script>
+</body>
+
+</html>

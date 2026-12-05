@@ -1,0 +1,14 @@
+.job-publisher-badge {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    margin-top: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.job-publisher-badge.personal { color: #1d4ed8; background: #eff6ff; }
+.job-publisher-badge.verified { color: #047857; background: #ecfdf5; }

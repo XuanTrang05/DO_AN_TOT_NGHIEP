@@ -1,0 +1,29 @@
+.vietnam-date-label{display:block;margin-bottom:8px;color:#334155;font-size:13px;font-weight:600}
+.vn-date-input{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:0;width:100%;min-width:0}
+.vn-date-input input.vn-date-text{box-sizing:border-box;flex:1 1 0;width:0;min-width:0;min-height:44px;padding:10px 46px 10px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0f172a;font:inherit;font-size:14px;letter-spacing:.02em}
+.vn-date-input .vn-date-text::placeholder{color:#64748b;letter-spacing:0}
+.vn-date-input .vn-date-text:focus{outline:2px solid #bfdbfe;outline-offset:1px;border-color:#2563eb}
+.vn-date-input .vn-date-text[aria-invalid=true]{border-color:#dc2626}
+.vn-date-input .vn-date-text:disabled{background:#f1f5f9;color:#64748b;cursor:not-allowed}
+.vn-date-input .vn-date-toggle{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:7px;background:transparent;color:#2563eb;font-size:24px;line-height:1;cursor:pointer}
+.vn-date-input .vn-date-toggle:hover:not(:disabled){background:#eff6ff}
+.vn-date-input .vn-date-toggle:disabled{color:#94a3b8;cursor:not-allowed}
+.vn-date-error{flex:0 0 100%;margin-top:5px;color:#b91c1c;font-size:12px;line-height:1.5}
+.vn-date-popup{position:fixed;z-index:30000;box-sizing:border-box;width:328px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;padding:12px;border:1px solid #dbe3ee;border-radius:12px;background:#fff;color:#0f172a;box-shadow:0 12px 38px rgb(15 23 42 / 18%);font-family:inherit;font-size:14px}
+.vn-date-popup[hidden],.vn-date-error[hidden]{display:none!important}
+.vn-date-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.vn-date-month-title{font-weight:650;text-align:center}
+.vn-date-month-button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:7px;background:#eff6ff;color:#1d4ed8;font-size:24px;cursor:pointer}
+.vn-date-month-button:disabled{opacity:.4;cursor:not-allowed}
+.vn-date-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:3px}
+.vn-date-weekday{padding:5px 0;color:#64748b;text-align:center;font-size:12px;font-weight:600}
+.vn-date-day{display:grid;place-items:center;min-height:34px;padding:0;border:1px solid transparent;border-radius:7px;background:#fff;color:#334155;font:inherit;cursor:pointer}
+.vn-date-day:hover:not(:disabled),.vn-date-month-button:hover:not(:disabled){background:#dbeafe;color:#1d4ed8}
+.vn-date-day.vn-date-other-month{color:#94a3b8}
+.vn-date-day[aria-current=date]{border-color:#93c5fd;font-weight:650}
+.vn-date-day[aria-selected=true]{background:#2563eb;color:#fff}
+.vn-date-day[aria-selected=true]:hover:not(:disabled){background:#1d4ed8;color:#fff}
+.vn-date-day:disabled{background:#f8fafc;color:#cbd5e1;cursor:not-allowed}
+.vn-date-day:focus-visible,.vn-date-month-button:focus-visible,.vn-date-toggle:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.vn-date-hint{margin:8px 0 0;padding-top:9px;border-top:1px solid #e2e8f0;color:#64748b;font-size:11px;line-height:1.6}
+@media(max-width:420px){.vn-date-popup{padding:9px}.vn-date-day{min-height:32px}}

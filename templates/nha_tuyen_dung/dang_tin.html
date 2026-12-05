@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng tin tuyển dụng - Hệ thống tuyển dụng</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_sidebar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_job_form.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vietnam_date_input.css') }}">
+    <script defer src="{{ url_for('static', filename='js/datetime_utils.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/vietnam_date_input.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/recruiter_job_certificates.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/recruiter_job_form.js') }}"></script>
+</head>
+<body class="recruiter-job-form-page">
+<div class="layout">
+    {% include 'shared/recruiter_sidebar.html' %}
+    <main class="main">
+        <header class="header">
+            <div class="header-title">Quản lý tuyển dụng</div>
+            {% include 'shared/recruiter_account.html' %}
+        </header>
+        <section class="content">
+            <div class="breadcrumb">Nhà tuyển dụng / Đăng tin tuyển dụng</div>
+            <div class="page-heading job-post-heading">
+                <div>
+                    <h1>Đăng tin tuyển dụng</h1>
+                    <p>Tư cách đăng tin được xác định tự động: cá nhân khi chưa thuộc công ty, hoặc công ty bạn đang là thành viên.</p>
+                    <div id="companyName" class="job-post-company" hidden></div>
+                </div>
+            </div>
+
+            <div id="onboardingPanel" class="job-post-access" aria-busy="true">
+                <div role="status" aria-live="polite">
+                    <strong id="onboardingTitle">Đang kiểm tra quyền đăng tin</strong>
+                    <p id="onboardingMessage">Vui lòng đợi xác nhận hồ sơ Nhà tuyển dụng của bạn.</p>
+                </div>
+                <button type="button" id="retryOnboarding" class="job-post-button secondary" disabled>Kiểm tra lại</button>
+            </div>
+
+            <section id="successPanel" class="job-post-success" aria-labelledby="successTitle" tabindex="-1" hidden>
+                <h2 id="successTitle">Đăng tin tuyển dụng thành công</h2>
+                <p>Tin của bạn đã được đăng. Bạn có thể xem và quản lý cả tin cá nhân và tin công ty trong Tin của tôi.</p>
+                <a class="job-post-button primary" href="/nha-tuyen-dung/viec-lam-cua-toi-page">Về Tin của tôi</a>
+            </section>
+
+            <form id="jobPostForm" class="job-post-form" aria-label="Thông tin đăng tin tuyển dụng" novalidate>
+                <div id="submitMessage" class="job-post-feedback error" role="alert" tabindex="-1" hidden></div>
+                <fieldset id="jobPostFields" class="job-post-fields" disabled aria-label="Nội dung tin tuyển dụng">
+                    <section class="job-post-section job-post-scope" aria-labelledby="postingScopeHeading">
+                        <h2 id="postingScopeHeading">Tư cách đăng tin hiện tại</h2>
+                        <label class="job-post-field" for="postingScope">
+                            <span>Phạm vi đăng tin</span>
+                            <select id="postingScope" name="PhamViDangTin" aria-describedby="postingScopeHelp" disabled>
+                                <option value="">Đang xác định tư cách đăng tin</option>
+                            </select>
+                            <small id="postingScopeHelp">Tư cách đăng tin được xác định tự động từ liên kết công ty hiện tại.</small>
+                        </label>
+                    </section>
+                    <section class="job-post-section" aria-labelledby="basicHeading">
+                        <div class="job-post-section-heading">
+                            <span class="job-post-step" aria-hidden="true">01</span>
+                            <div>
+                                <h2 id="basicHeading">Thông tin cơ bản</h2>
+                                <p>Giúp ứng viên nhanh chóng nhận biết vị trí và nơi làm việc.</p>
+                            </div>
+                        </div>
+                        <div class="job-post-grid">
+                            <label class="job-post-field job-post-wide">
+                                <span>Tiêu đề <span class="job-post-required" aria-hidden="true">*</span></span>
+                                <input name="TieuDe" required autocomplete="off" placeholder="Ví dụ: Lập trình viên Python Flask">
+                            </label>
+                            <div class="job-post-field">
+                                <label for="industrySelect">Ngành nghề</label>
+                                <select id="industrySelect" name="NganhNgheID" aria-describedby="industryMessage" disabled>
+                                    <option value="">Chọn ngành nghề</option>
+                                </select>
+                                <div class="job-post-help">
+                                    <small id="industryMessage" aria-live="polite">Đang tải danh sách ngành nghề...</small>
+                                    <button type="button" id="retryIndustries" class="job-post-link" hidden>Tải lại</button>
+                                </div>
+                            </div>
+                            <label class="job-post-field">
+                                <span>Địa điểm làm việc <span class="job-post-required" aria-hidden="true">*</span></span>
+                                <input name="DiaDiem" required maxlength="255" aria-describedby="postWorkplaceHelp postWorkplaceError" placeholder="Ví dụ: Cầu Giấy, Hà Nội">
+                                <small id="postWorkplaceHelp">Nơi làm việc thực tế của vị trí này, không mặc định lấy địa chỉ trụ sở công ty.</small>
+                                <small id="postWorkplaceError" class="job-field-error" role="alert" hidden></small>
+                            </label>
+                            <label class="job-post-field job-post-wide">
+                                <span>Hình thức làm việc</span>
+                                <select name="HinhThucLamViec">
+                                    <option value="ToanThoiGian">Toàn thời gian</option>
+                                    <option value="BanThoiGian">Bán thời gian</option>
+                                    <option value="ThucTap">Thực tập</option>
+                                    <option value="TuXa">Từ xa</option>
+                                </select>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="job-post-section" aria-labelledby="descriptionHeading">
+                        <div class="job-post-section-heading">
+                            <span class="job-post-step" aria-hidden="true">02</span>
+                            <div><h2 id="descriptionHeading">Mô tả tuyển dụng</h2><p>Trình bày công việc và trách nhiệm chính của vị trí.</p></div>
+                        </div>
+                        <label class="job-post-field">
+                            <span>Mô tả công việc</span>
+                            <textarea name="MoTa" rows="6" placeholder="Các nhiệm vụ, sản phẩm hoặc dự án ứng viên sẽ tham gia..."></textarea>
+                        </label>
+                    </section>
+
+                    <section class="job-post-section" aria-labelledby="requirementsHeading">
+                        <div class="job-post-section-heading">
+                            <span class="job-post-step" aria-hidden="true">03</span>
+                            <div><h2 id="requirementsHeading">Yêu cầu &amp; quyền lợi</h2><p>Chia sẻ những điều bạn mong đợi và các quyền lợi của ứng viên.</p></div>
+                        </div>
+                        <div class="job-post-grid">
+                            <label class="job-post-field job-post-wide">
+                                <span>Yêu cầu ứng viên</span>
+                                <textarea name="YeuCau" rows="6" placeholder="Kiến thức, kỹ năng và những yêu cầu liên quan đến công việc..."></textarea>
+                            </label>
+                            <label class="job-post-field job-post-wide">
+                                <span>Quyền lợi</span>
+                                <textarea name="QuyenLoi" rows="5" placeholder="Chế độ đãi ngộ, cơ hội phát triển và môi trường làm việc..."></textarea>
+                            </label>
+                            <div class="job-post-field job-post-wide job-certificates">
+                                <label for="postCertificateDraft">Chứng chỉ yêu cầu <small>(không bắt buộc)</small></label>
+                                <div class="job-certificate-entry">
+                                    <input id="postCertificateDraft" maxlength="200" list="postCertificateExamples" autocomplete="off" aria-describedby="postCertificateHelp postCertificateError" placeholder="Ví dụ: TOEIC, IELTS, AWS Certified Developer">
+                                    <button id="postCertificateAdd" type="button" class="job-post-button secondary">Thêm</button>
+                                </div>
+                                <datalist id="postCertificateExamples"><option value="TOEIC"><option value="IELTS"><option value="AWS Certified Developer"></datalist>
+                                <small id="postCertificateHelp">Chọn gợi ý hoặc nhập tên chứng chỉ rồi nhấn Thêm/Enter. Tối đa 20 chứng chỉ; được lưu cùng phần yêu cầu ứng viên.</small>
+                                <ul id="postCertificateList" class="job-certificate-list" aria-label="Chứng chỉ đã thêm"></ul>
+                                <small id="postCertificateError" class="job-field-error" role="alert" hidden></small>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="job-post-section" aria-labelledby="salaryHeading">
+                        <div class="job-post-section-heading">
+                            <span class="job-post-step" aria-hidden="true">04</span>
+                            <div><h2 id="salaryHeading">Lương &amp; kinh nghiệm</h2><p>Cung cấp mức lương và tiêu chí phù hợp với vị trí.</p></div>
+                        </div>
+                        <div class="job-post-grid">
+                            <label class="job-post-field job-post-wide">
+                                <span>Mức lương</span>
+                                <input name="MucLuongHienThi" type="text" maxlength="200" aria-describedby="salaryHelp" placeholder="Ví dụ: 15 - 20 triệu / Thỏa thuận / Theo năng lực">
+                                <small id="salaryHelp">Nhà tuyển dụng có thể nhập khoảng lương hoặc các hình thức như "Thỏa thuận", "Theo năng lực".</small>
+                            </label>
+                            <label class="job-post-field">
+                                <span>Kinh nghiệm tối thiểu (năm)</span>
+                                <input name="KinhNghiemToiThieu" type="number" min="0" max="99.99" step="0.01" aria-describedby="postExperienceHelp postExperienceError" placeholder="Ví dụ: 0,5 năm = 6 tháng">
+                                <small id="postExperienceHelp">Để trống khi chưa xác định; nhập 0 nếu không yêu cầu kinh nghiệm. Có thể nhập 0,5 năm cho 6 tháng. Khi ô nhập và nội dung yêu cầu mâu thuẫn, hãy sửa cho thống nhất; hệ thống không tự chọn nguồn.</small>
+                                <small id="postExperienceError" class="job-field-error" role="alert" hidden></small>
+                            </label>
+                            <label class="job-post-field">
+                                <span>Trình độ tối thiểu</span>
+                                <input name="TrinhDoToiThieu" placeholder="Ví dụ: Đại học">
+                                <small>Ghi bậc bằng cấp nếu có yêu cầu. Chuyên ngành được ghi riêng trong nội dung yêu cầu; không suy bậc bằng cấp từ chuyên ngành.</small>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="job-post-section" aria-labelledby="deadlineHeading">
+                        <div class="job-post-section-heading">
+                            <span class="job-post-step" aria-hidden="true">05</span>
+                            <div><h2 id="deadlineHeading">Thời hạn tuyển dụng</h2><p>Xác định nhu cầu tuyển và thời điểm kết thúc nhận hồ sơ.</p></div>
+                        </div>
+                        <div class="job-post-grid">
+                            <label class="job-post-field">
+                                <span>Số lượng tuyển <span class="job-post-required" aria-hidden="true">*</span></span>
+                                <input name="SoLuongTuyen" type="number" min="1" step="1" value="1" required>
+                            </label>
+                            <div class="job-post-field">
+                                <label for="postDeadlineDisplay" class="vietnam-date-label">Hạn ứng tuyển <span class="job-post-required" aria-hidden="true">*</span></label>
+                                <input id="postDeadline" name="HanUngTuyen" type="hidden" required aria-describedby="postDeadlineHelp postDeadlineServerError">
+                                <small id="postDeadlineHelp">Bắt buộc nhập dd/mm/yyyy hoặc chọn bằng lịch. Chọn hôm nay hoặc ngày trong tương lai.</small>
+                                <small id="postDeadlineServerError" class="job-field-error" role="alert" hidden></small>
+                            </div>
+                        </div>
+                    </section>
+                </fieldset>
+                <div class="job-post-actions">
+                    <p><span class="job-post-required">*</span> Vui lòng điền các trường được đánh dấu.</p>
+                    <div class="job-post-action-buttons">
+                        <a id="cancelPost" class="job-post-button secondary" href="/nha-tuyen-dung/viec-lam-cua-toi-page">Hủy</a>
+                        <button id="submitPost" type="submit" class="job-post-button primary" disabled>Đăng tin tuyển dụng</button>
+                    </div>
+                </div>
+            </form>
+            <noscript><p class="job-post-feedback error">Vui lòng bật JavaScript để kiểm tra quyền và đăng tin tuyển dụng.</p></noscript>
+        </section>
+    </main>
+</div>
+</body>
+</html>

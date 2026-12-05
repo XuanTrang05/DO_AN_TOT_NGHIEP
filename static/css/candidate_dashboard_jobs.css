@@ -1,0 +1,49 @@
+/* Shared public home cards; private candidate actions keep API authorization. */
+.candidate-dashboard-job {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    height: 100%;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+    transition: border-color .18s, box-shadow .18s;
+    overflow-wrap: anywhere;
+}
+.candidate-dashboard-job:hover { border-color: #bfdbfe; box-shadow: 0 8px 24px rgba(15, 23, 42, .07); }
+.candidate-dashboard-job .cdj-heading { display: flex; align-items: flex-start; gap: 12px; padding-right: 36px; min-width: 0; }
+.candidate-dashboard-job .cdj-logo { display: grid; place-items: center; flex: 0 0 48px; width: 48px; height: 48px; border: 1px solid #dbe3ef; border-radius: 10px; background: #f8fafc; color: #2563eb; font-size: 21px; font-weight: 800; }
+.candidate-dashboard-job .cdj-publisher { min-width: 0; flex: 1; }
+.candidate-dashboard-job .cdj-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; width: 100%; padding: 0; border: 0; background: none; color: #0f172a; text-align: left; font-size: 15px; font-weight: 750; line-height: 1.45; cursor: pointer; }
+.candidate-dashboard-job .cdj-title:hover { color: #15803d; text-decoration: underline; }
+.candidate-dashboard-job .cdj-company { margin-top: 5px; color: #64748b; font-size: 12px; line-height: 1.5; }
+.candidate-dashboard-job .cdj-save { top: 17px; right: 17px; width: 36px; height: 36px; }
+.candidate-dashboard-job .cdj-status { display: inline-flex; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 650; line-height: 1.5; }
+.candidate-dashboard-job .cdj-status-active { color: #047857; background: #ecfdf5; }
+.candidate-dashboard-job .cdj-status-ended, .candidate-dashboard-job .cdj-status-unknown { color: #475569; background: #f1f5f9; }
+.candidate-dashboard-job .cdj-meta { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px; }
+.candidate-dashboard-job .cdj-meta-item { display: inline-flex; gap: 5px; max-width: 100%; padding: 5px 8px; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 11px; font-weight: 550; line-height: 1.55; }
+.candidate-dashboard-job .cdj-meta-item > span:first-child { flex-shrink: 0; }
+.candidate-dashboard-job .cdj-meta-item > span:last-child { min-width: 0; }
+.candidate-dashboard-job .cdj-description { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0; color: #64748b; font-size: 13px; line-height: 1.65; }
+.candidate-dashboard-job .cdj-footer { margin-top: auto; padding-top: 13px; border-top: 1px solid #f1f5f9; }
+.candidate-dashboard-job .cdj-dates { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 12px; color: #64748b; font-size: 11px; line-height: 1.5; }
+.candidate-dashboard-job .cdj-actions { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px; align-items: stretch; }
+.candidate-dashboard-job .cdj-button { min-width: 0; min-height: 40px; padding: 9px 8px; border: 1px solid transparent; border-radius: 8px; font-size: 12px; font-weight: 650; line-height: 1.45; cursor: pointer; }
+.candidate-dashboard-job .cdj-apply { background: #16a34a; color: #fff; }
+.candidate-dashboard-job .cdj-apply:hover:not(:disabled) { background: #15803d; }
+.candidate-dashboard-job .cdj-detail { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+.candidate-dashboard-job .cdj-detail:hover { border-color: #93c5fd; background: #dbeafe; }
+.candidate-dashboard-job .cdj-button:disabled { background: #f1f5f9; border-color: #e2e8f0; color: #64748b; cursor: not-allowed; }
+.candidate-dashboard-job .cdj-applied:disabled { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+.candidate-dashboard-job button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+@media (max-width: 400px) {
+    .candidate-dashboard-job { padding: 16px; gap: 12px; }
+    .candidate-dashboard-job .cdj-logo { flex-basis: 40px; width: 40px; height: 40px; }
+    .candidate-dashboard-job .cdj-heading { gap: 9px; }
+    .candidate-dashboard-job .cdj-actions { grid-template-columns: minmax(0, 1fr); }
+}

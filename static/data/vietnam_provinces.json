@@ -1,0 +1,1972 @@
+{
+  "catalog_version": "vn-province-2025-07-01.v1",
+  "effective_from": "2025-07-01",
+  "legacy_reference_date": "2024-04-01",
+  "reviewed_on": "2026-11-06",
+  "description": "Danh mục tìm kiếm cấp tỉnh của ứng dụng, biên soạn từ văn bản chính thức theo mốc 01/07/2025; không phải dịch vụ danh mục hành chính do cơ quan nhà nước cung cấp.",
+  "scope_rules": {
+    "current": "Phạm vi cấp tỉnh theo danh mục ngày 01/07/2025, bao gồm toàn bộ các tỉnh cũ được sắp xếp theo Nghị quyết 202/2025/QH15.",
+    "historical": "Chỉ phạm vi tỉnh cũ được ghi rõ. current_key mô tả quan hệ sau sắp xếp, không cho phép suy ngược rằng một địa chỉ chỉ ghi tỉnh mới chắc chắn thuộc tỉnh cũ.",
+    "legacy_same_name": "Tên tỉnh cũ trùng tên tỉnh trong danh mục 01/07/2025 được hiểu theo lựa chọn hiện hành; không tạo hai gợi ý giống tên.",
+    "hue": "Thừa Thiên Huế là tên thay thế cùng toàn bộ phạm vi thành phố Huế theo Nghị quyết 175/2024/QH15.",
+    "districts": "Không cung cấp hoặc suy đoán quan hệ quận/huyện, phường/xã."
+  },
+  "sources": [
+    {
+      "id": "ADM2025",
+      "title": "Quyết định 19/2025/QĐ-TTg, Phụ lục I",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/19ttg.signed.pdf",
+      "scope": "Tên và mã 34 đơn vị hành chính cấp tỉnh, áp dụng từ 01/07/2025."
+    },
+    {
+      "id": "MERGE2025",
+      "title": "Nghị quyết 202/2025/QH15 về sắp xếp đơn vị hành chính cấp tỉnh",
+      "url": "https://chinhphu.vn/?classid=1&docid=213930&orggroupid=1&pageid=27160",
+      "text_url": "https://baochinhphu.vn/nghi-quyet-cua-quoc-hoi-ve-sap-xep-don-vi-hanh-chinh-cap-tinh-102250612191145158.htm",
+      "scope": "Điều 1: các nhóm sắp xếp toàn bộ diện tích, dân số; Điều 2: hoạt động từ 01/07/2025."
+    },
+    {
+      "id": "GSO2024",
+      "title": "Tổng cục Thống kê: Sổ tay hướng dẫn nghiệp vụ điều tra dân số và nhà ở giữa kỳ năm 2024, Phụ lục IV, trang 61–62",
+      "url": "https://www.nso.gov.vn/wp-content/uploads/2024/03/So-tay_HDNV_DT-DSGK_-PN_2024.pdf",
+      "scope": "Tên và mã 63 tỉnh/thành phố trước sắp xếp, mốc tham chiếu điều tra 01/04/2024."
+    },
+    {
+      "id": "HUE2024",
+      "title": "Nghị quyết 175/2024/QH15 thành lập thành phố Huế",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/11/175-qh15.signed.pdf",
+      "scope": "Thành lập thành phố Huế trên toàn bộ phạm vi Thừa Thiên Huế; hiệu lực 01/01/2025."
+    }
+  ],
+  "provinces": [
+    {
+      "key": "vn-2025-01",
+      "name": "Hà Nội",
+      "kind": "CURRENT",
+      "code": "01",
+      "legacy_keys": [
+        "vn-pre2025-01"
+      ],
+      "aliases": [
+        "Thành phố Hà Nội",
+        "TP. Hà Nội",
+        "TP Hà Nội",
+        "TP.Hà Nội"
+      ],
+      "source_ids": [
+        "ADM2025"
+      ]
+    },
+    {
+      "key": "vn-2025-04",
+      "name": "Cao Bằng",
+      "kind": "CURRENT",
+      "code": "04",
+      "legacy_keys": [
+        "vn-pre2025-04"
+      ],
+      "aliases": [
+        "Tỉnh Cao Bằng"
+      ],
+      "source_ids": [
+        "ADM2025"
+      ]
+    },
+    {
+      "key": "vn-2025-08",
+      "name": "Tuyên Quang",
+      "kind": "CURRENT",
+      "code": "08",
+      "legacy_keys": [
+        "vn-pre2025-02",
+        "vn-pre2025-08"
+      ],
+      "aliases": [
+        "Tỉnh Tuyên Quang"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-11",
+      "name": "Điện Biên",
+      "kind": "CURRENT",
+      "code": "11",
+      "legacy_keys": [
+        "vn-pre2025-11"
+      ],
+      "aliases": [
+        "Tỉnh Điện Biên"
+      ],
+      "source_ids": [
+        "ADM2025"
+      ]
+    },
+    {
+      "key": "vn-2025-12",
+      "name": "Lai Châu",
+      "kind": "CURRENT",
+      "code": "12",
+      "legacy_keys": [
+        "vn-pre2025-12"
+      ],
+      "aliases": [
+        "Tỉnh Lai Châu"
+      ],
+      "source_ids": [
+        "ADM2025"
+      ]
+    },
+    {
+      "key": "vn-2025-14",
+      "name": "Sơn La",
+      "kind": "CURRENT",
+      "code": "14",
+      "legacy_keys": [
+        "vn-pre2025-14"
+      ],
+      "aliases": [
+        "Tỉnh Sơn La"
+      ],
+      "source_ids": [
+        "ADM2025"
+      ]
+    },
+    {
+      "key": "vn-2025-15",
+      "name": "Lào Cai",
+      "kind": "CURRENT",
+      "code": "15",
+      "legacy_keys": [
+        "vn-pre2025-10",
+        "vn-pre2025-15"
+      ],
+      "aliases": [
+        "Tỉnh Lào Cai"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-19",
+      "name": "Thái Nguyên",
+      "kind": "CURRENT",
+      "code": "19",
+      "legacy_keys": [
+        "vn-pre2025-06",
+        "vn-pre2025-19"
+      ],
+      "aliases": [
+        "Tỉnh Thái Nguyên"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-20",
+      "name": "Lạng Sơn",
+      "kind": "CURRENT",
+      "code": "20",
+      "legacy_keys": [
+        "vn-pre2025-20"
+      ],
+      "aliases": [
+        "Tỉnh Lạng Sơn"
+      ],
+      "source_ids": [
+        "ADM2025"
+      ]
+    },
+    {
+      "key": "vn-2025-22",
+      "name": "Quảng Ninh",
+      "kind": "CURRENT",
+      "code": "22",
+      "legacy_keys": [
+        "vn-pre2025-22"
+      ],
+      "aliases": [
+        "Tỉnh Quảng Ninh"
+      ],
+      "source_ids": [
+        "ADM2025"
+      ]
+    },
+    {
+      "key": "vn-2025-24",
+      "name": "Bắc Ninh",
+      "kind": "CURRENT",
+      "code": "24",
+      "legacy_keys": [
+        "vn-pre2025-24",
+        "vn-pre2025-27"
+      ],
+      "aliases": [
+        "Tỉnh Bắc Ninh"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-25",
+      "name": "Phú Thọ",
+      "kind": "CURRENT",
+      "code": "25",
+      "legacy_keys": [
+        "vn-pre2025-17",
+        "vn-pre2025-25",
+        "vn-pre2025-26"
+      ],
+      "aliases": [
+        "Tỉnh Phú Thọ"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-31",
+      "name": "Hải Phòng",
+      "kind": "CURRENT",
+      "code": "31",
+      "legacy_keys": [
+        "vn-pre2025-30",
+        "vn-pre2025-31"
+      ],
+      "aliases": [
+        "Thành phố Hải Phòng",
+        "TP. Hải Phòng",
+        "TP Hải Phòng",
+        "TP.Hải Phòng"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-33",
+      "name": "Hưng Yên",
+      "kind": "CURRENT",
+      "code": "33",
+      "legacy_keys": [
+        "vn-pre2025-33",
+        "vn-pre2025-34"
+      ],
+      "aliases": [
+        "Tỉnh Hưng Yên"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-37",
+      "name": "Ninh Bình",
+      "kind": "CURRENT",
+      "code": "37",
+      "legacy_keys": [
+        "vn-pre2025-35",
+        "vn-pre2025-36",
+        "vn-pre2025-37"
+      ],
+      "aliases": [
+        "Tỉnh Ninh Bình"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-38",
+      "name": "Thanh Hóa",
+      "kind": "CURRENT",
+      "code": "38",
+      "legacy_keys": [
+        "vn-pre2025-38"
+      ],
+      "aliases": [
+        "Tỉnh Thanh Hóa"
+      ],
+      "source_ids": [
+        "ADM2025"
+      ]
+    },
+    {
+      "key": "vn-2025-40",
+      "name": "Nghệ An",
+      "kind": "CURRENT",
+      "code": "40",
+      "legacy_keys": [
+        "vn-pre2025-40"
+      ],
+      "aliases": [
+        "Tỉnh Nghệ An"
+      ],
+      "source_ids": [
+        "ADM2025"
+      ]
+    },
+    {
+      "key": "vn-2025-42",
+      "name": "Hà Tĩnh",
+      "kind": "CURRENT",
+      "code": "42",
+      "legacy_keys": [
+        "vn-pre2025-42"
+      ],
+      "aliases": [
+        "Tỉnh Hà Tĩnh"
+      ],
+      "source_ids": [
+        "ADM2025"
+      ]
+    },
+    {
+      "key": "vn-2025-44",
+      "name": "Quảng Trị",
+      "kind": "CURRENT",
+      "code": "44",
+      "legacy_keys": [
+        "vn-pre2025-44",
+        "vn-pre2025-45"
+      ],
+      "aliases": [
+        "Tỉnh Quảng Trị"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-46",
+      "name": "Huế",
+      "kind": "CURRENT",
+      "code": "46",
+      "legacy_keys": [
+        "vn-pre2025-46"
+      ],
+      "aliases": [
+        "Thành phố Huế",
+        "TP. Huế",
+        "TP Huế",
+        "TP.Huế",
+        "Thừa Thiên Huế",
+        "Thừa Thiên - Huế",
+        "Tỉnh Thừa Thiên Huế",
+        "Tỉnh Thừa Thiên - Huế"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "HUE2024"
+      ]
+    },
+    {
+      "key": "vn-2025-48",
+      "name": "Đà Nẵng",
+      "kind": "CURRENT",
+      "code": "48",
+      "legacy_keys": [
+        "vn-pre2025-48",
+        "vn-pre2025-49"
+      ],
+      "aliases": [
+        "Thành phố Đà Nẵng",
+        "TP. Đà Nẵng",
+        "TP Đà Nẵng",
+        "TP.Đà Nẵng"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-51",
+      "name": "Quảng Ngãi",
+      "kind": "CURRENT",
+      "code": "51",
+      "legacy_keys": [
+        "vn-pre2025-51",
+        "vn-pre2025-62"
+      ],
+      "aliases": [
+        "Tỉnh Quảng Ngãi"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-52",
+      "name": "Gia Lai",
+      "kind": "CURRENT",
+      "code": "52",
+      "legacy_keys": [
+        "vn-pre2025-52",
+        "vn-pre2025-64"
+      ],
+      "aliases": [
+        "Tỉnh Gia Lai"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-56",
+      "name": "Khánh Hòa",
+      "kind": "CURRENT",
+      "code": "56",
+      "legacy_keys": [
+        "vn-pre2025-56",
+        "vn-pre2025-58"
+      ],
+      "aliases": [
+        "Tỉnh Khánh Hòa"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-66",
+      "name": "Đắk Lắk",
+      "kind": "CURRENT",
+      "code": "66",
+      "legacy_keys": [
+        "vn-pre2025-54",
+        "vn-pre2025-66"
+      ],
+      "aliases": [
+        "Tỉnh Đắk Lắk"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-68",
+      "name": "Lâm Đồng",
+      "kind": "CURRENT",
+      "code": "68",
+      "legacy_keys": [
+        "vn-pre2025-60",
+        "vn-pre2025-67",
+        "vn-pre2025-68"
+      ],
+      "aliases": [
+        "Tỉnh Lâm Đồng"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-75",
+      "name": "Đồng Nai",
+      "kind": "CURRENT",
+      "code": "75",
+      "legacy_keys": [
+        "vn-pre2025-70",
+        "vn-pre2025-75"
+      ],
+      "aliases": [
+        "Tỉnh Đồng Nai"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-79",
+      "name": "Hồ Chí Minh",
+      "kind": "CURRENT",
+      "code": "79",
+      "legacy_keys": [
+        "vn-pre2025-74",
+        "vn-pre2025-77",
+        "vn-pre2025-79"
+      ],
+      "aliases": [
+        "Thành phố Hồ Chí Minh",
+        "TP. Hồ Chí Minh",
+        "TP Hồ Chí Minh",
+        "TP.Hồ Chí Minh",
+        "TP.HCM",
+        "TP HCM",
+        "TPHCM",
+        "HCM",
+        "TP. HCM"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-80",
+      "name": "Tây Ninh",
+      "kind": "CURRENT",
+      "code": "80",
+      "legacy_keys": [
+        "vn-pre2025-72",
+        "vn-pre2025-80"
+      ],
+      "aliases": [
+        "Tỉnh Tây Ninh"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-82",
+      "name": "Đồng Tháp",
+      "kind": "CURRENT",
+      "code": "82",
+      "legacy_keys": [
+        "vn-pre2025-82",
+        "vn-pre2025-87"
+      ],
+      "aliases": [
+        "Tỉnh Đồng Tháp"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-86",
+      "name": "Vĩnh Long",
+      "kind": "CURRENT",
+      "code": "86",
+      "legacy_keys": [
+        "vn-pre2025-83",
+        "vn-pre2025-84",
+        "vn-pre2025-86"
+      ],
+      "aliases": [
+        "Tỉnh Vĩnh Long"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-91",
+      "name": "An Giang",
+      "kind": "CURRENT",
+      "code": "91",
+      "legacy_keys": [
+        "vn-pre2025-89",
+        "vn-pre2025-91"
+      ],
+      "aliases": [
+        "Tỉnh An Giang"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-92",
+      "name": "Cần Thơ",
+      "kind": "CURRENT",
+      "code": "92",
+      "legacy_keys": [
+        "vn-pre2025-92",
+        "vn-pre2025-93",
+        "vn-pre2025-94"
+      ],
+      "aliases": [
+        "Thành phố Cần Thơ",
+        "TP. Cần Thơ",
+        "TP Cần Thơ",
+        "TP.Cần Thơ"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-2025-96",
+      "name": "Cà Mau",
+      "kind": "CURRENT",
+      "code": "96",
+      "legacy_keys": [
+        "vn-pre2025-95",
+        "vn-pre2025-96"
+      ],
+      "aliases": [
+        "Tỉnh Cà Mau"
+      ],
+      "source_ids": [
+        "ADM2025",
+        "MERGE2025"
+      ]
+    }
+  ],
+  "historical_provinces": [
+    {
+      "key": "vn-pre2025-02",
+      "name": "Hà Giang",
+      "kind": "HISTORICAL",
+      "code": "02",
+      "current_key": "vn-2025-08",
+      "aliases": [
+        "Tỉnh Hà Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-06",
+      "name": "Bắc Kạn",
+      "kind": "HISTORICAL",
+      "code": "06",
+      "current_key": "vn-2025-19",
+      "aliases": [
+        "Tỉnh Bắc Kạn"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-15",
+      "name": "Yên Bái",
+      "kind": "HISTORICAL",
+      "code": "15",
+      "current_key": "vn-2025-15",
+      "aliases": [
+        "Tỉnh Yên Bái"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-17",
+      "name": "Hòa Bình",
+      "kind": "HISTORICAL",
+      "code": "17",
+      "current_key": "vn-2025-25",
+      "aliases": [
+        "Tỉnh Hòa Bình"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-24",
+      "name": "Bắc Giang",
+      "kind": "HISTORICAL",
+      "code": "24",
+      "current_key": "vn-2025-24",
+      "aliases": [
+        "Tỉnh Bắc Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-26",
+      "name": "Vĩnh Phúc",
+      "kind": "HISTORICAL",
+      "code": "26",
+      "current_key": "vn-2025-25",
+      "aliases": [
+        "Tỉnh Vĩnh Phúc"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-30",
+      "name": "Hải Dương",
+      "kind": "HISTORICAL",
+      "code": "30",
+      "current_key": "vn-2025-31",
+      "aliases": [
+        "Tỉnh Hải Dương"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-34",
+      "name": "Thái Bình",
+      "kind": "HISTORICAL",
+      "code": "34",
+      "current_key": "vn-2025-33",
+      "aliases": [
+        "Tỉnh Thái Bình"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-35",
+      "name": "Hà Nam",
+      "kind": "HISTORICAL",
+      "code": "35",
+      "current_key": "vn-2025-37",
+      "aliases": [
+        "Tỉnh Hà Nam"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-36",
+      "name": "Nam Định",
+      "kind": "HISTORICAL",
+      "code": "36",
+      "current_key": "vn-2025-37",
+      "aliases": [
+        "Tỉnh Nam Định"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-44",
+      "name": "Quảng Bình",
+      "kind": "HISTORICAL",
+      "code": "44",
+      "current_key": "vn-2025-44",
+      "aliases": [
+        "Tỉnh Quảng Bình"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-49",
+      "name": "Quảng Nam",
+      "kind": "HISTORICAL",
+      "code": "49",
+      "current_key": "vn-2025-48",
+      "aliases": [
+        "Tỉnh Quảng Nam"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-52",
+      "name": "Bình Định",
+      "kind": "HISTORICAL",
+      "code": "52",
+      "current_key": "vn-2025-52",
+      "aliases": [
+        "Tỉnh Bình Định"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-54",
+      "name": "Phú Yên",
+      "kind": "HISTORICAL",
+      "code": "54",
+      "current_key": "vn-2025-66",
+      "aliases": [
+        "Tỉnh Phú Yên"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-58",
+      "name": "Ninh Thuận",
+      "kind": "HISTORICAL",
+      "code": "58",
+      "current_key": "vn-2025-56",
+      "aliases": [
+        "Tỉnh Ninh Thuận"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-60",
+      "name": "Bình Thuận",
+      "kind": "HISTORICAL",
+      "code": "60",
+      "current_key": "vn-2025-68",
+      "aliases": [
+        "Tỉnh Bình Thuận"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-62",
+      "name": "Kon Tum",
+      "kind": "HISTORICAL",
+      "code": "62",
+      "current_key": "vn-2025-51",
+      "aliases": [
+        "Tỉnh Kon Tum"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-67",
+      "name": "Đắk Nông",
+      "kind": "HISTORICAL",
+      "code": "67",
+      "current_key": "vn-2025-68",
+      "aliases": [
+        "Tỉnh Đắk Nông"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-70",
+      "name": "Bình Phước",
+      "kind": "HISTORICAL",
+      "code": "70",
+      "current_key": "vn-2025-75",
+      "aliases": [
+        "Tỉnh Bình Phước"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-74",
+      "name": "Bình Dương",
+      "kind": "HISTORICAL",
+      "code": "74",
+      "current_key": "vn-2025-79",
+      "aliases": [
+        "Tỉnh Bình Dương"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-77",
+      "name": "Bà Rịa - Vũng Tàu",
+      "kind": "HISTORICAL",
+      "code": "77",
+      "current_key": "vn-2025-79",
+      "aliases": [
+        "Tỉnh Bà Rịa - Vũng Tàu",
+        "Bà Rịa Vũng Tàu",
+        "Bà Rịa – Vũng Tàu",
+        "Bà Rịa-Vũng Tàu"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-80",
+      "name": "Long An",
+      "kind": "HISTORICAL",
+      "code": "80",
+      "current_key": "vn-2025-80",
+      "aliases": [
+        "Tỉnh Long An"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-82",
+      "name": "Tiền Giang",
+      "kind": "HISTORICAL",
+      "code": "82",
+      "current_key": "vn-2025-82",
+      "aliases": [
+        "Tỉnh Tiền Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-83",
+      "name": "Bến Tre",
+      "kind": "HISTORICAL",
+      "code": "83",
+      "current_key": "vn-2025-86",
+      "aliases": [
+        "Tỉnh Bến Tre"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-84",
+      "name": "Trà Vinh",
+      "kind": "HISTORICAL",
+      "code": "84",
+      "current_key": "vn-2025-86",
+      "aliases": [
+        "Tỉnh Trà Vinh"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-91",
+      "name": "Kiên Giang",
+      "kind": "HISTORICAL",
+      "code": "91",
+      "current_key": "vn-2025-91",
+      "aliases": [
+        "Tỉnh Kiên Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-93",
+      "name": "Hậu Giang",
+      "kind": "HISTORICAL",
+      "code": "93",
+      "current_key": "vn-2025-92",
+      "aliases": [
+        "Tỉnh Hậu Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-94",
+      "name": "Sóc Trăng",
+      "kind": "HISTORICAL",
+      "code": "94",
+      "current_key": "vn-2025-92",
+      "aliases": [
+        "Tỉnh Sóc Trăng"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    },
+    {
+      "key": "vn-pre2025-95",
+      "name": "Bạc Liêu",
+      "kind": "HISTORICAL",
+      "code": "95",
+      "current_key": "vn-2025-96",
+      "aliases": [
+        "Tỉnh Bạc Liêu"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ],
+      "valid_until": "2025-06-30"
+    }
+  ],
+  "legacy_provinces": [
+    {
+      "key": "vn-pre2025-01",
+      "name": "Hà Nội",
+      "kind": "LEGACY",
+      "code": "01",
+      "current_key": "vn-2025-01",
+      "aliases": [
+        "Thành phố Hà Nội",
+        "TP. Hà Nội",
+        "TP Hà Nội",
+        "TP.Hà Nội"
+      ],
+      "source_ids": [
+        "GSO2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-02",
+      "name": "Hà Giang",
+      "kind": "LEGACY",
+      "code": "02",
+      "current_key": "vn-2025-08",
+      "aliases": [
+        "Tỉnh Hà Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-04",
+      "name": "Cao Bằng",
+      "kind": "LEGACY",
+      "code": "04",
+      "current_key": "vn-2025-04",
+      "aliases": [
+        "Tỉnh Cao Bằng"
+      ],
+      "source_ids": [
+        "GSO2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-06",
+      "name": "Bắc Kạn",
+      "kind": "LEGACY",
+      "code": "06",
+      "current_key": "vn-2025-19",
+      "aliases": [
+        "Tỉnh Bắc Kạn"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-08",
+      "name": "Tuyên Quang",
+      "kind": "LEGACY",
+      "code": "08",
+      "current_key": "vn-2025-08",
+      "aliases": [
+        "Tỉnh Tuyên Quang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-10",
+      "name": "Lào Cai",
+      "kind": "LEGACY",
+      "code": "10",
+      "current_key": "vn-2025-15",
+      "aliases": [
+        "Tỉnh Lào Cai"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-11",
+      "name": "Điện Biên",
+      "kind": "LEGACY",
+      "code": "11",
+      "current_key": "vn-2025-11",
+      "aliases": [
+        "Tỉnh Điện Biên"
+      ],
+      "source_ids": [
+        "GSO2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-12",
+      "name": "Lai Châu",
+      "kind": "LEGACY",
+      "code": "12",
+      "current_key": "vn-2025-12",
+      "aliases": [
+        "Tỉnh Lai Châu"
+      ],
+      "source_ids": [
+        "GSO2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-14",
+      "name": "Sơn La",
+      "kind": "LEGACY",
+      "code": "14",
+      "current_key": "vn-2025-14",
+      "aliases": [
+        "Tỉnh Sơn La"
+      ],
+      "source_ids": [
+        "GSO2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-15",
+      "name": "Yên Bái",
+      "kind": "LEGACY",
+      "code": "15",
+      "current_key": "vn-2025-15",
+      "aliases": [
+        "Tỉnh Yên Bái"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-17",
+      "name": "Hòa Bình",
+      "kind": "LEGACY",
+      "code": "17",
+      "current_key": "vn-2025-25",
+      "aliases": [
+        "Tỉnh Hòa Bình"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-19",
+      "name": "Thái Nguyên",
+      "kind": "LEGACY",
+      "code": "19",
+      "current_key": "vn-2025-19",
+      "aliases": [
+        "Tỉnh Thái Nguyên"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-20",
+      "name": "Lạng Sơn",
+      "kind": "LEGACY",
+      "code": "20",
+      "current_key": "vn-2025-20",
+      "aliases": [
+        "Tỉnh Lạng Sơn"
+      ],
+      "source_ids": [
+        "GSO2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-22",
+      "name": "Quảng Ninh",
+      "kind": "LEGACY",
+      "code": "22",
+      "current_key": "vn-2025-22",
+      "aliases": [
+        "Tỉnh Quảng Ninh"
+      ],
+      "source_ids": [
+        "GSO2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-24",
+      "name": "Bắc Giang",
+      "kind": "LEGACY",
+      "code": "24",
+      "current_key": "vn-2025-24",
+      "aliases": [
+        "Tỉnh Bắc Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-25",
+      "name": "Phú Thọ",
+      "kind": "LEGACY",
+      "code": "25",
+      "current_key": "vn-2025-25",
+      "aliases": [
+        "Tỉnh Phú Thọ"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-26",
+      "name": "Vĩnh Phúc",
+      "kind": "LEGACY",
+      "code": "26",
+      "current_key": "vn-2025-25",
+      "aliases": [
+        "Tỉnh Vĩnh Phúc"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-27",
+      "name": "Bắc Ninh",
+      "kind": "LEGACY",
+      "code": "27",
+      "current_key": "vn-2025-24",
+      "aliases": [
+        "Tỉnh Bắc Ninh"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-30",
+      "name": "Hải Dương",
+      "kind": "LEGACY",
+      "code": "30",
+      "current_key": "vn-2025-31",
+      "aliases": [
+        "Tỉnh Hải Dương"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-31",
+      "name": "Hải Phòng",
+      "kind": "LEGACY",
+      "code": "31",
+      "current_key": "vn-2025-31",
+      "aliases": [
+        "Thành phố Hải Phòng",
+        "TP. Hải Phòng",
+        "TP Hải Phòng",
+        "TP.Hải Phòng"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-33",
+      "name": "Hưng Yên",
+      "kind": "LEGACY",
+      "code": "33",
+      "current_key": "vn-2025-33",
+      "aliases": [
+        "Tỉnh Hưng Yên"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-34",
+      "name": "Thái Bình",
+      "kind": "LEGACY",
+      "code": "34",
+      "current_key": "vn-2025-33",
+      "aliases": [
+        "Tỉnh Thái Bình"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-35",
+      "name": "Hà Nam",
+      "kind": "LEGACY",
+      "code": "35",
+      "current_key": "vn-2025-37",
+      "aliases": [
+        "Tỉnh Hà Nam"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-36",
+      "name": "Nam Định",
+      "kind": "LEGACY",
+      "code": "36",
+      "current_key": "vn-2025-37",
+      "aliases": [
+        "Tỉnh Nam Định"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-37",
+      "name": "Ninh Bình",
+      "kind": "LEGACY",
+      "code": "37",
+      "current_key": "vn-2025-37",
+      "aliases": [
+        "Tỉnh Ninh Bình"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-38",
+      "name": "Thanh Hóa",
+      "kind": "LEGACY",
+      "code": "38",
+      "current_key": "vn-2025-38",
+      "aliases": [
+        "Tỉnh Thanh Hóa"
+      ],
+      "source_ids": [
+        "GSO2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-40",
+      "name": "Nghệ An",
+      "kind": "LEGACY",
+      "code": "40",
+      "current_key": "vn-2025-40",
+      "aliases": [
+        "Tỉnh Nghệ An"
+      ],
+      "source_ids": [
+        "GSO2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-42",
+      "name": "Hà Tĩnh",
+      "kind": "LEGACY",
+      "code": "42",
+      "current_key": "vn-2025-42",
+      "aliases": [
+        "Tỉnh Hà Tĩnh"
+      ],
+      "source_ids": [
+        "GSO2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-44",
+      "name": "Quảng Bình",
+      "kind": "LEGACY",
+      "code": "44",
+      "current_key": "vn-2025-44",
+      "aliases": [
+        "Tỉnh Quảng Bình"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-45",
+      "name": "Quảng Trị",
+      "kind": "LEGACY",
+      "code": "45",
+      "current_key": "vn-2025-44",
+      "aliases": [
+        "Tỉnh Quảng Trị"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-46",
+      "name": "Thừa Thiên Huế",
+      "kind": "LEGACY",
+      "code": "46",
+      "current_key": "vn-2025-46",
+      "aliases": [
+        "Tỉnh Thừa Thiên Huế",
+        "Thừa Thiên - Huế",
+        "Tỉnh Thừa Thiên - Huế"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "HUE2024"
+      ]
+    },
+    {
+      "key": "vn-pre2025-48",
+      "name": "Đà Nẵng",
+      "kind": "LEGACY",
+      "code": "48",
+      "current_key": "vn-2025-48",
+      "aliases": [
+        "Thành phố Đà Nẵng",
+        "TP. Đà Nẵng",
+        "TP Đà Nẵng",
+        "TP.Đà Nẵng"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-49",
+      "name": "Quảng Nam",
+      "kind": "LEGACY",
+      "code": "49",
+      "current_key": "vn-2025-48",
+      "aliases": [
+        "Tỉnh Quảng Nam"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-51",
+      "name": "Quảng Ngãi",
+      "kind": "LEGACY",
+      "code": "51",
+      "current_key": "vn-2025-51",
+      "aliases": [
+        "Tỉnh Quảng Ngãi"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-52",
+      "name": "Bình Định",
+      "kind": "LEGACY",
+      "code": "52",
+      "current_key": "vn-2025-52",
+      "aliases": [
+        "Tỉnh Bình Định"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-54",
+      "name": "Phú Yên",
+      "kind": "LEGACY",
+      "code": "54",
+      "current_key": "vn-2025-66",
+      "aliases": [
+        "Tỉnh Phú Yên"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-56",
+      "name": "Khánh Hòa",
+      "kind": "LEGACY",
+      "code": "56",
+      "current_key": "vn-2025-56",
+      "aliases": [
+        "Tỉnh Khánh Hòa"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-58",
+      "name": "Ninh Thuận",
+      "kind": "LEGACY",
+      "code": "58",
+      "current_key": "vn-2025-56",
+      "aliases": [
+        "Tỉnh Ninh Thuận"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-60",
+      "name": "Bình Thuận",
+      "kind": "LEGACY",
+      "code": "60",
+      "current_key": "vn-2025-68",
+      "aliases": [
+        "Tỉnh Bình Thuận"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-62",
+      "name": "Kon Tum",
+      "kind": "LEGACY",
+      "code": "62",
+      "current_key": "vn-2025-51",
+      "aliases": [
+        "Tỉnh Kon Tum"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-64",
+      "name": "Gia Lai",
+      "kind": "LEGACY",
+      "code": "64",
+      "current_key": "vn-2025-52",
+      "aliases": [
+        "Tỉnh Gia Lai"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-66",
+      "name": "Đắk Lắk",
+      "kind": "LEGACY",
+      "code": "66",
+      "current_key": "vn-2025-66",
+      "aliases": [
+        "Tỉnh Đắk Lắk"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-67",
+      "name": "Đắk Nông",
+      "kind": "LEGACY",
+      "code": "67",
+      "current_key": "vn-2025-68",
+      "aliases": [
+        "Tỉnh Đắk Nông"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-68",
+      "name": "Lâm Đồng",
+      "kind": "LEGACY",
+      "code": "68",
+      "current_key": "vn-2025-68",
+      "aliases": [
+        "Tỉnh Lâm Đồng"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-70",
+      "name": "Bình Phước",
+      "kind": "LEGACY",
+      "code": "70",
+      "current_key": "vn-2025-75",
+      "aliases": [
+        "Tỉnh Bình Phước"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-72",
+      "name": "Tây Ninh",
+      "kind": "LEGACY",
+      "code": "72",
+      "current_key": "vn-2025-80",
+      "aliases": [
+        "Tỉnh Tây Ninh"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-74",
+      "name": "Bình Dương",
+      "kind": "LEGACY",
+      "code": "74",
+      "current_key": "vn-2025-79",
+      "aliases": [
+        "Tỉnh Bình Dương"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-75",
+      "name": "Đồng Nai",
+      "kind": "LEGACY",
+      "code": "75",
+      "current_key": "vn-2025-75",
+      "aliases": [
+        "Tỉnh Đồng Nai"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-77",
+      "name": "Bà Rịa - Vũng Tàu",
+      "kind": "LEGACY",
+      "code": "77",
+      "current_key": "vn-2025-79",
+      "aliases": [
+        "Tỉnh Bà Rịa - Vũng Tàu",
+        "Bà Rịa Vũng Tàu",
+        "Bà Rịa – Vũng Tàu",
+        "Bà Rịa-Vũng Tàu"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-79",
+      "name": "Hồ Chí Minh",
+      "kind": "LEGACY",
+      "code": "79",
+      "current_key": "vn-2025-79",
+      "aliases": [
+        "Thành phố Hồ Chí Minh",
+        "TP. Hồ Chí Minh",
+        "TP Hồ Chí Minh",
+        "TP.Hồ Chí Minh",
+        "TP.HCM",
+        "TP HCM",
+        "TPHCM",
+        "HCM",
+        "TP. HCM"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-80",
+      "name": "Long An",
+      "kind": "LEGACY",
+      "code": "80",
+      "current_key": "vn-2025-80",
+      "aliases": [
+        "Tỉnh Long An"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-82",
+      "name": "Tiền Giang",
+      "kind": "LEGACY",
+      "code": "82",
+      "current_key": "vn-2025-82",
+      "aliases": [
+        "Tỉnh Tiền Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-83",
+      "name": "Bến Tre",
+      "kind": "LEGACY",
+      "code": "83",
+      "current_key": "vn-2025-86",
+      "aliases": [
+        "Tỉnh Bến Tre"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-84",
+      "name": "Trà Vinh",
+      "kind": "LEGACY",
+      "code": "84",
+      "current_key": "vn-2025-86",
+      "aliases": [
+        "Tỉnh Trà Vinh"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-86",
+      "name": "Vĩnh Long",
+      "kind": "LEGACY",
+      "code": "86",
+      "current_key": "vn-2025-86",
+      "aliases": [
+        "Tỉnh Vĩnh Long"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-87",
+      "name": "Đồng Tháp",
+      "kind": "LEGACY",
+      "code": "87",
+      "current_key": "vn-2025-82",
+      "aliases": [
+        "Tỉnh Đồng Tháp"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-89",
+      "name": "An Giang",
+      "kind": "LEGACY",
+      "code": "89",
+      "current_key": "vn-2025-91",
+      "aliases": [
+        "Tỉnh An Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-91",
+      "name": "Kiên Giang",
+      "kind": "LEGACY",
+      "code": "91",
+      "current_key": "vn-2025-91",
+      "aliases": [
+        "Tỉnh Kiên Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-92",
+      "name": "Cần Thơ",
+      "kind": "LEGACY",
+      "code": "92",
+      "current_key": "vn-2025-92",
+      "aliases": [
+        "Thành phố Cần Thơ",
+        "TP. Cần Thơ",
+        "TP Cần Thơ",
+        "TP.Cần Thơ"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-93",
+      "name": "Hậu Giang",
+      "kind": "LEGACY",
+      "code": "93",
+      "current_key": "vn-2025-92",
+      "aliases": [
+        "Tỉnh Hậu Giang"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-94",
+      "name": "Sóc Trăng",
+      "kind": "LEGACY",
+      "code": "94",
+      "current_key": "vn-2025-92",
+      "aliases": [
+        "Tỉnh Sóc Trăng"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-95",
+      "name": "Bạc Liêu",
+      "kind": "LEGACY",
+      "code": "95",
+      "current_key": "vn-2025-96",
+      "aliases": [
+        "Tỉnh Bạc Liêu"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    },
+    {
+      "key": "vn-pre2025-96",
+      "name": "Cà Mau",
+      "kind": "LEGACY",
+      "code": "96",
+      "current_key": "vn-2025-96",
+      "aliases": [
+        "Tỉnh Cà Mau"
+      ],
+      "source_ids": [
+        "GSO2024",
+        "MERGE2025"
+      ]
+    }
+  ]
+}

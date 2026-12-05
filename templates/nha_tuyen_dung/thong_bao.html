@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông báo - Hệ thống tuyển dụng</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_sidebar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_notifications.css') }}">
+    <script defer src="{{ url_for('static', filename='js/datetime_utils.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/recruiter_notifications.js') }}"></script>
+</head>
+<body class="recruiter-notifications-page notifications-standalone">
+<div class="layout">
+    {% set recruiter_notifications_page = true %}
+    {% include 'shared/recruiter_sidebar.html' %}
+    <main class="main">
+        <header class="header">
+            <div class="header-title">Thông báo</div>
+            {% include 'shared/recruiter_account.html' %}
+        </header>
+        <section class="content">
+            <div class="breadcrumb">Nhà tuyển dụng / Thông báo</div>
+            <div class="page-heading notification-heading">
+                <div>
+                    <h1>Thông báo</h1>
+                    <p>Theo dõi các cập nhật và hoạt động liên quan đến công việc tuyển dụng của bạn.</p>
+                </div>
+                <div class="notification-page-actions">
+                    <button id="notificationMarkAll" class="notification-button notification-button-primary" type="button" disabled>Đánh dấu tất cả đã đọc</button>
+                    <button id="notificationReload" class="notification-button notification-button-secondary" type="button">Tải lại</button>
+                </div>
+            </div>
+
+            <div id="notificationMessage" class="notification-notice" role="status" aria-live="polite" hidden></div>
+            <div id="notificationLoading" class="notification-state" role="status" aria-live="polite">Đang tải thông báo...</div>
+            <div id="notificationError" class="notification-state notification-state-error" role="alert" hidden>
+                <h2>Không thể tải thông báo</h2>
+                <p id="notificationErrorMessage"></p>
+                <button id="notificationRetry" class="notification-button notification-button-secondary" type="button">Thử lại</button>
+            </div>
+
+            <div id="notificationData" aria-busy="true" hidden>
+                <section class="notification-stats" aria-label="Thống kê thông báo">
+                    <article class="notification-stat"><span>Tổng thông báo</span><strong id="notificationTotal">0</strong><span class="notification-stat-icon" aria-hidden="true">☷</span></article>
+                    <article class="notification-stat notification-stat-unread"><span>Chưa đọc</span><strong id="notificationUnread">0</strong><span class="notification-stat-icon" aria-hidden="true">●</span></article>
+                    <article class="notification-stat"><span>Đã đọc</span><strong id="notificationRead">0</strong><span class="notification-stat-icon" aria-hidden="true">✓</span></article>
+                </section>
+
+                <section class="notification-panel" aria-labelledby="notificationListHeading">
+                    <div class="notification-toolbar">
+                        <div><h2 id="notificationListHeading">Thông báo của bạn</h2><p id="notificationResultCount" aria-live="polite"></p></div>
+                        <div class="notification-filters" role="group" aria-label="Lọc thông báo">
+                            <button type="button" data-notification-filter="all" class="active" aria-pressed="true">Tất cả</button>
+                            <button type="button" data-notification-filter="unread" aria-pressed="false">Chưa đọc</button>
+                            <button type="button" data-notification-filter="read" aria-pressed="false">Đã đọc</button>
+                        </div>
+                    </div>
+                    <div id="notificationEmpty" class="notification-empty" role="status" hidden>
+                        <div class="notification-empty-icon" aria-hidden="true">♧</div>
+                        <h3 id="notificationEmptyTitle">Bạn chưa có thông báo nào.</h3>
+                        <p id="notificationEmptySubtitle">Các cập nhật liên quan đến hoạt động tuyển dụng sẽ xuất hiện tại đây.</p>
+                    </div>
+                    <div id="notificationList" class="recruiter-notification-list"></div>
+                </section>
+            </div>
+            <noscript><p class="notification-state">Vui lòng bật JavaScript để xem thông báo.</p></noscript>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Tin nhắn - Hệ thống tuyển dụng</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_sidebar.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                Inter,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .main {
+            min-width: 0;
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 38px 48px;
+        }
+
+        .breadcrumb {
+            color: #8a98b2;
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            margin: 0 0 28px;
+            color: #72809a;
+        }
+
+        .chat-shell {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 16px;
+            overflow: hidden;
+            height: calc(100vh - 180px);
+            min-height: 580px;
+            display: grid;
+            grid-template-columns:
+                360px 1fr;
+        }
+
+        .conversation-panel {
+            border-right: 1px solid #e8edf4;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .conversation-header {
+            padding: 20px;
+            border-bottom: 1px solid #e8edf4;
+        }
+
+        .conversation-header h2 {
+            margin: 0 0 14px;
+            font-size: 20px;
+        }
+
+        .search {
+            width: 100%;
+            border: 1px solid #dce3ed;
+            border-radius: 10px;
+            padding: 11px 13px;
+            outline: none;
+        }
+
+        .conversation-list {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .conversation-item {
+            padding: 16px 18px;
+            border-bottom: 1px solid #eef2f6;
+            cursor: pointer;
+        }
+
+        .conversation-item:hover,
+        .conversation-item.active {
+            background: #f3f7ff;
+        }
+
+        .conversation-name {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .conversation-job {
+            color: #2f6fed;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .conversation-preview {
+            color: #7a879d;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-panel {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .chat-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid #e8edf4;
+        }
+
+        .chat-title {
+            font-size: 18px;
+            font-weight: 750;
+        }
+
+        .chat-job {
+            margin-top: 4px;
+            color: #78869c;
+            font-size: 13px;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            background: #fafbfd;
+        }
+
+        .empty {
+            height: 100%;
+            display: grid;
+            place-items: center;
+            color: #8b98ad;
+            text-align: center;
+        }
+
+        .message-row {
+            display: flex;
+            margin-bottom: 12px;
+        }
+
+        .message-row.mine {
+            justify-content: flex-end;
+        }
+
+        .bubble {
+            max-width: 68%;
+            background: white;
+            border: 1px solid #e6ebf2;
+            border-radius: 15px;
+            padding: 11px 14px;
+            line-height: 1.45;
+        }
+
+        .mine .bubble {
+            background: #2f6fed;
+            color: white;
+            border-color: #2f6fed;
+        }
+
+        .message-time {
+            font-size: 11px;
+            opacity: .7;
+            margin-top: 6px;
+        }
+
+        .composer {
+            padding: 16px 18px;
+            border-top: 1px solid #e8edf4;
+            display: flex;
+            gap: 12px;
+        }
+
+        .composer textarea {
+            flex: 1;
+            min-height: 48px;
+            max-height: 130px;
+            resize: none;
+            border: 1px solid #dce3ed;
+            border-radius: 11px;
+            padding: 13px;
+            outline: none;
+            font: inherit;
+        }
+
+        .send-btn {
+            border: 0;
+            border-radius: 10px;
+            padding: 0 22px;
+            background: #2f6fed;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .send-btn:disabled {
+            cursor: not-allowed;
+            opacity: .5;
+        }
+
+        .notice {
+            padding: 12px 18px;
+            background: #fff8e8;
+            color: #9a6810;
+            font-size: 13px;
+            border-top: 1px solid #f5e2ad;
+            display: none;
+        }
+
+        @media (max-width: 1000px) {
+            .chat-shell {
+                grid-template-columns: 290px 1fr;
+            }
+
+            .main {
+                padding: 28px 24px;
+            }
+        }
+    
+        @media (max-width: 850px) {
+            .main {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+            }
+        }
+
+        /* FIX CHAT LAYOUT - KEEP COMPOSER VISIBLE */
+
+        .chat-shell {
+            height: calc(100vh - 270px);
+            min-height: 520px;
+            overflow: hidden;
+        }
+
+        .conversation-panel {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .chat-panel {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            flex: 0 0 auto;
+        }
+
+        .messages {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .notice {
+            flex: 0 0 auto;
+        }
+
+        .composer {
+            flex: 0 0 auto;
+            background: #ffffff;
+        }
+
+        @media (max-height: 700px) {
+            .chat-shell {
+                height: calc(100vh - 210px);
+                min-height: 400px;
+            }
+        }
+
+    
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    {% include 'shared/recruiter_sidebar.html' %}
+
+
+
+    <main class="main">
+
+        <div class="recruiter-account-toolbar">
+            {% include 'shared/recruiter_account.html' %}
+        </div>
+
+        <div class="breadcrumb">
+            Nhà tuyển dụng / Tin nhắn
+        </div>
+
+        <h1>Tin nhắn</h1>
+
+        <p class="subtitle">
+            Trao đổi trực tiếp với ứng viên
+            về hồ sơ ứng tuyển và ứng viên phù hợp.
+        </p>
+
+
+        <section class="chat-shell">
+
+            <div class="conversation-panel">
+
+                <div class="conversation-header">
+                    <h2>Cuộc trò chuyện</h2>
+
+                    <input
+                        id="searchConversation"
+                        class="search"
+                        type="text"
+                        placeholder="Tìm cuộc trò chuyện..."
+                    >
+                </div>
+
+                <div
+                    id="conversationList"
+                    class="conversation-list"
+                >
+                </div>
+
+            </div>
+
+
+            <div class="chat-panel">
+
+                <div class="chat-header">
+                    <div
+                        id="chatTitle"
+                        class="chat-title"
+                    >
+                        Chọn một cuộc trò chuyện
+                    </div>
+
+                    <div
+                        id="chatJob"
+                        class="chat-job"
+                    >
+                    </div>
+                </div>
+
+
+                <div
+                    id="messages"
+                    class="messages"
+                >
+                    <div class="empty">
+                        Chọn một cuộc trò chuyện để xem tin nhắn.
+                    </div>
+                </div>
+
+
+                <div
+                    id="chatNotice"
+                    class="notice"
+                >
+                </div>
+
+
+                <div class="composer">
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="Nhập tin nhắn..."
+                        disabled
+                    ></textarea>
+
+                    <button
+                        id="sendButton"
+                        class="send-btn"
+                        disabled
+                    >
+                        Gửi
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/datetime_utils.js') }}"></script>
+<script>
+
+const token =
+    localStorage.getItem(
+        "access_token"
+    );
+
+let conversations = [];
+
+let conversationHasMore = false;
+let conversationNextBeforeTime = null;
+let conversationNextBeforeId = null;
+let isLoadingMoreConversations = false;
+let currentConversationSearch = "";
+let conversationSearchVersion = 0;
+
+let loadedMessages = [];
+let messageHasMore = false;
+let messageNextBeforeId = null;
+let isLoadingOlderMessages = false;
+
+let activeConversationId = null;
+let activeConversation = null;
+let conversationOpenVersion = 0;
+let isSendingMessage = false;
+
+
+function esc(value) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+
+function formatDate(value) {
+    return window.formatVietnamDateTime(value, {
+        fallback: ""
+    });
+}
+
+
+async function apiFetch(
+    url,
+    options = {}
+) {
+
+    options.headers = {
+        ...(options.headers || {}),
+        "Authorization":
+            "Bearer " + token
+    };
+
+    return fetch(
+        url,
+        options
+    );
+}
+
+
+async function loadConversations({ openSelection = true } = {}) {
+
+    const searchVersion = conversationSearchVersion;
+    const params = new URLSearchParams();
+    if (currentConversationSearch) {
+        params.set("q", currentConversationSearch);
+    }
+    const response = await apiFetch(
+        "/cuoc-tro-chuyen" + (params.size ? "?" + params.toString() : "")
+    );
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+        throw new Error(
+            result.message || "Không tải được danh sách tin nhắn."
+        );
+    }
+    if (searchVersion !== conversationSearchVersion) {
+        return;
+    }
+
+    // Both sources use CuocTroChuyenID; DonUngTuyenID may be null.
+    conversations = Array.isArray(result.data) ? result.data : [];
+    const pagination = result.pagination || {};
+    conversationHasMore = pagination.has_more === true;
+    conversationNextBeforeTime = pagination.next_before_time ?? null;
+    conversationNextBeforeId = pagination.next_before_id ?? null;
+    isLoadingMoreConversations = false;
+    renderConversations(conversations);
+
+    if (!openSelection) {
+        return;
+    }
+
+    const requestedId = Number(
+        new URLSearchParams(window.location.search).get("cuoc_tro_chuyen_id")
+    );
+    const nextId = activeConversationId || (
+        Number.isSafeInteger(requestedId) && requestedId > 0
+            ? requestedId
+            : Number(conversations[0]?.CuocTroChuyenID)
+    );
+
+    // The authorized message endpoint also resolves links outside page one,
+    // including a newly created conversation with no messages yet.
+    if (Number.isSafeInteger(nextId) && nextId > 0) {
+        await openConversation(nextId);
+    }
+}
+
+
+function renderConversations(
+    data
+) {
+
+    const box =
+        document.getElementById(
+            "conversationList"
+        );
+
+    if (!data.length) {
+
+        box.innerHTML = `
+            <div
+                style="
+                    padding:30px 20px;
+                    color:#8a98ad;
+                    text-align:center;
+                "
+            >
+                Chưa có cuộc trò chuyện nào.
+            </div>
+        `;
+
+        return;
+    }
+
+    box.innerHTML =
+        data.map(item => {
+
+            const name =
+                item.HoTenUngVien ||
+                "Ứng viên";
+
+            const preview =
+                item.NoiDungCuoi ||
+                "Chưa có tin nhắn.";
+
+            const unread =
+                Number(
+                    item.SoTinChuaDoc || 0
+                );
+
+            return `
+                <div
+                    class="
+                        conversation-item
+                        ${
+                            Number(
+                                activeConversationId
+                            )
+                            ===
+                            Number(
+                                item.CuocTroChuyenID
+                            )
+                            ? "active"
+                            : ""
+                        }
+                    "
+                    onclick="
+                        openConversation(
+                            ${Number(
+                                item.CuocTroChuyenID
+                            )}
+                        )
+                    "
+                >
+
+                    <div
+                        style="
+                            display:flex;
+                            justify-content:
+                                space-between;
+                            gap:10px;
+                        "
+                    >
+                        <div
+                            class="
+                                conversation-name
+                            "
+                        >
+                            ${esc(name)}
+                        </div>
+
+                        ${
+                            unread > 0
+                            ? `
+                                <span
+                                    style="
+                                        min-width:22px;
+                                        height:22px;
+                                        border-radius:
+                                            999px;
+                                        background:
+                                            #2f6fed;
+                                        color:white;
+                                        display:grid;
+                                        place-items:
+                                            center;
+                                        font-size:11px;
+                                    "
+                                >
+                                    ${unread}
+                                </span>
+                            `
+                            : ""
+                        }
+
+                    </div>
+
+                    <div
+                        class="
+                            conversation-job
+                        "
+                    >
+                        ${esc(
+                            item.TieuDeViecLam
+                        )}
+                    </div>
+
+                    <div
+                        class="
+                            conversation-preview
+                        "
+                    >
+                        ${esc(preview)}
+                    </div>
+                    <div class="message-time">
+                        ${esc(formatDate(item.ThoiGianTinNhanCuoi))}
+                    </div>
+
+                </div>
+            `;
+        }).join("");
+}
+
+
+async function openConversation(id) {
+
+    const conversationId = Number(id);
+    if (!Number.isSafeInteger(conversationId) || conversationId <= 0) {
+        return;
+    }
+
+    const openVersion = ++conversationOpenVersion;
+    activeConversationId = conversationId;
+    activeConversation = null;
+    loadedMessages = [];
+    messageHasMore = false;
+    messageNextBeforeId = null;
+    isLoadingOlderMessages = false;
+    updateComposer(false, true);
+    renderConversations(conversations);
+    document.getElementById("chatTitle").textContent = "Đang tải cuộc trò chuyện...";
+    document.getElementById("chatJob").textContent = "";
+    document.getElementById("messages").innerHTML =
+        '<div class="empty">Đang tải tin nhắn...</div>';
+
+    try {
+        const response = await apiFetch(
+            "/cuoc-tro-chuyen/" + conversationId + "/tin-nhan"
+        );
+        const result = await response.json();
+        if (openVersion !== conversationOpenVersion) {
+            return;
+        }
+
+        if (!response.ok || !result.success) {
+            const fallbackId = Number(conversations[0]?.CuocTroChuyenID);
+            if (
+                response.status === 404
+                && Number.isSafeInteger(fallbackId)
+                && fallbackId > 0
+                && fallbackId !== conversationId
+            ) {
+                window.history.replaceState({}, "", window.location.pathname);
+                await openConversation(fallbackId);
+                return;
+            }
+            throw new Error(
+                result.message || "Không tải được cuộc trò chuyện."
+            );
+        }
+
+        const conversation = result.conversation;
+        if (!conversation || typeof conversation !== "object") {
+            throw new Error("Thông tin cuộc trò chuyện không hợp lệ.");
+        }
+        activeConversation = {
+            ...conversation,
+            CuocTroChuyenID: conversationId
+        };
+        const localConversation = conversations.find(
+            item => Number(item.CuocTroChuyenID) === conversationId
+        );
+        if (localConversation) {
+            Object.assign(localConversation, activeConversation);
+        } else if (!currentConversationSearch) {
+            conversations.unshift(activeConversation);
+        }
+
+        document.getElementById("chatTitle").textContent =
+            conversation.HoTenUngVien || "Ứng viên";
+        document.getElementById("chatJob").textContent =
+            conversation.TieuDeViecLam || "";
+
+        loadedMessages = Array.isArray(result.data) ? result.data : [];
+        const pagination = result.pagination || {};
+        messageHasMore = pagination.has_more === true;
+        messageNextBeforeId = pagination.next_before_id ?? null;
+        renderMessages(loadedMessages);
+        renderConversations(conversations);
+        // The server determines permission for both conversation sources.
+        // A null TrangThaiDon on suggestion chats is not a withdrawn application.
+        updateComposer(conversation.ChoPhepGuiTinNhan === true);
+
+        try {
+            const readResponse = await apiFetch(
+                "/cuoc-tro-chuyen/" + conversationId + "/da-doc",
+                { method: "PUT" }
+            );
+            const readResult = await readResponse.json();
+            if (
+                openVersion === conversationOpenVersion
+                && readResponse.ok
+                && readResult.success
+            ) {
+                const current = conversations.find(
+                    item => Number(item.CuocTroChuyenID) === conversationId
+                );
+                if (current) {
+                    current.SoTinChuaDoc = 0;
+                }
+                renderConversations(conversations);
+                if (typeof window.loadMessageUnreadBadge === "function") {
+                    window.loadMessageUnreadBadge();
+                }
+            }
+        } catch (error) {
+            console.error("Không đánh dấu được tin nhắn đã đọc:", error);
+        }
+    } catch (error) {
+        if (openVersion !== conversationOpenVersion) {
+            return;
+        }
+        activeConversation = null;
+        updateComposer(false, true);
+        document.getElementById("chatTitle").textContent = "Không mở được cuộc trò chuyện";
+        document.getElementById("messages").innerHTML =
+            '<div class="empty">' + esc(error.message) + '</div>';
+    }
+}
+
+
+function renderMessages(
+    data
+) {
+
+    const box =
+        document.getElementById(
+            "messages"
+        );
+
+    if (!data.length) {
+
+        box.innerHTML = `
+            <div class="empty">
+                Chưa có tin nhắn.
+                <br>
+                Hãy bắt đầu cuộc trò chuyện.
+            </div>
+        `;
+
+        return;
+    }
+
+    box.innerHTML =
+        data.map(item => {
+
+            const mine =
+                item.LaTinNhanCuaToi
+                === true;
+
+            return `
+                <div
+                    class="
+                        message-row
+                        ${mine ? "mine" : ""}
+                    "
+                >
+                    <div class="bubble">
+
+                        <div>
+                            ${esc(
+                                item.NoiDung
+                            )}
+                        </div>
+
+                        <div
+                            class="message-time"
+                        >
+                            ${esc(
+                                formatDate(
+                                    item.ThoiGianGui
+                                )
+                            )}
+                        </div>
+
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+    box.scrollTop =
+        box.scrollHeight;
+}
+
+
+
+async function loadOlderMessages() {
+
+    if (
+        !activeConversationId
+        || !messageHasMore
+        || !messageNextBeforeId
+        || isLoadingOlderMessages
+    ) {
+        return;
+    }
+
+    const box =
+        document.getElementById(
+            "messages"
+        );
+
+    const conversationId =
+        activeConversationId;
+
+    const previousScrollHeight =
+        box.scrollHeight;
+
+    isLoadingOlderMessages = true;
+
+    try {
+
+        const response =
+            await apiFetch(
+                "/cuoc-tro-chuyen/"
+                + conversationId
+                + "/tin-nhan"
+                + "?before_id="
+                + encodeURIComponent(
+                    messageNextBeforeId
+                )
+                + "&limit=30"
+            );
+
+        const result =
+            await response.json();
+
+        if (
+            !response.ok
+            || !result.success
+        ) {
+            throw new Error(
+                result.message
+                || "Khong tai duoc tin nhan cu."
+            );
+        }
+
+        // Neu nguoi dung da chuyen sang hoi thoai khac
+        // trong luc request dang chay thi bo ket qua cu.
+        if (
+            activeConversationId
+            !== conversationId
+        ) {
+            return;
+        }
+
+        const olderMessages =
+            result.data || [];
+
+        const existingIds =
+            new Set(
+                loadedMessages.map(
+                    item =>
+                        Number(
+                            item.TinNhanID
+                        )
+                )
+            );
+
+        const uniqueOlderMessages =
+            olderMessages.filter(
+                item =>
+                    !existingIds.has(
+                        Number(
+                            item.TinNhanID
+                        )
+                    )
+            );
+
+        loadedMessages = [
+            ...uniqueOlderMessages,
+            ...loadedMessages
+        ];
+
+        const pagination =
+            result.pagination || {};
+
+        messageHasMore =
+            pagination.has_more === true;
+
+        messageNextBeforeId =
+            pagination.next_before_id
+            ?? null;
+
+        if (
+            uniqueOlderMessages.length
+            > 0
+        ) {
+
+            renderMessages(
+                loadedMessages
+            );
+
+            const newScrollHeight =
+                box.scrollHeight;
+
+            // renderMessages tu cuon xuong day.
+            // Dat lai vi tri de man hinh khong bi giat.
+            box.scrollTop =
+                newScrollHeight
+                - previousScrollHeight;
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Load older messages error:",
+            error
+        );
+
+    } finally {
+
+        isLoadingOlderMessages = false;
+    }
+}
+
+
+function updateComposer(allowed, loading = false) {
+
+    const input = document.getElementById("messageInput");
+    const button = document.getElementById("sendButton");
+    const notice = document.getElementById("chatNotice");
+    input.disabled = !allowed;
+    button.disabled = !allowed || isSendingMessage;
+
+    if (allowed || loading) {
+        notice.style.display = "none";
+        notice.textContent = "";
+        return;
+    }
+
+    notice.style.display = "block";
+    notice.textContent = activeConversation?.TrangThaiDon === "RUT_HO_SO"
+        ? "Hồ sơ đã được rút. Bạn chỉ có thể xem lịch sử tin nhắn."
+        : "Bạn hiện không thể gửi tin nhắn trong cuộc trò chuyện này.";
+}
+
+
+async function sendMessage() {
+
+    if (
+        !activeConversationId
+        || activeConversation?.ChoPhepGuiTinNhan !== true
+        || isSendingMessage
+    ) {
+        return;
+    }
+
+    const input = document.getElementById("messageInput");
+    const noiDung = input.value.trim();
+    if (!noiDung) {
+        return;
+    }
+
+    const conversationId = activeConversationId;
+    const openVersion = conversationOpenVersion;
+    isSendingMessage = true;
+    updateComposer(true);
+
+    try {
+        const response = await apiFetch(
+            "/cuoc-tro-chuyen/" + conversationId + "/tin-nhan",
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ NoiDung: noiDung })
+            }
+        );
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Không gửi được tin nhắn.");
+        }
+
+        if (openVersion === conversationOpenVersion && input.value.trim() === noiDung) {
+            input.value = "";
+        }
+        // Refresh the list without replacing the selected conversation with
+        // the first item or the original deep link after sending a reply.
+        await loadConversations({ openSelection: false });
+        if (openVersion === conversationOpenVersion) {
+            await openConversation(conversationId);
+        }
+    } catch (error) {
+        alert(error.message || "Không gửi được tin nhắn.");
+    } finally {
+        isSendingMessage = false;
+        updateComposer(
+            activeConversation?.ChoPhepGuiTinNhan === true,
+            activeConversation === null
+        );
+    }
+}
+
+
+document.getElementById(
+    "messages"
+).addEventListener(
+    "scroll",
+    event => {
+
+        const box =
+            event.currentTarget;
+
+        if (
+            box.scrollTop <= 40
+        ) {
+            loadOlderMessages();
+        }
+    }
+);
+
+
+document.getElementById(
+    "sendButton"
+).addEventListener(
+    "click",
+    sendMessage
+);
+
+
+document.getElementById(
+    "messageInput"
+).addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Enter"
+            &&
+            !event.shiftKey
+        ) {
+            event.preventDefault();
+            sendMessage();
+        }
+    }
+);
+
+
+async function loadMoreConversations() {
+
+    if (
+        isLoadingMoreConversations
+        ||
+        !conversationHasMore
+        ||
+        !conversationNextBeforeTime
+        ||
+        !conversationNextBeforeId
+    ) {
+        return;
+    }
+
+    const requestVersion =
+        conversationSearchVersion;
+
+    const requestSearch =
+        currentConversationSearch;
+
+    const requestBeforeTime =
+        conversationNextBeforeTime;
+
+    const requestBeforeId =
+        conversationNextBeforeId;
+
+    isLoadingMoreConversations = true;
+
+    try {
+
+        let url =
+            "/cuoc-tro-chuyen"
+            + "?limit=30"
+            + "&before_time="
+            + encodeURIComponent(
+                requestBeforeTime
+            )
+            + "&before_id="
+            + encodeURIComponent(
+                requestBeforeId
+            );
+
+        if (requestSearch) {
+            url +=
+                "&q="
+                + encodeURIComponent(
+                    requestSearch
+                );
+        }
+
+        const response =
+            await apiFetch(url);
+
+        const result =
+            await response.json();
+
+        if (
+            !response.ok
+            ||
+            !result.success
+        ) {
+            throw new Error(
+                result.message
+                ||
+                "Khong tai them duoc cuoc tro chuyen."
+            );
+        }
+
+        if (
+            requestVersion
+            !== conversationSearchVersion
+            ||
+            requestSearch
+            !== currentConversationSearch
+        ) {
+            return;
+        }
+
+        const incoming =
+            result.data || [];
+
+        const existingIds =
+            new Set(
+                conversations.map(
+                    item =>
+                        Number(
+                            item.CuocTroChuyenID
+                        )
+                )
+            );
+
+        for (const item of incoming) {
+
+            const id =
+                Number(
+                    item.CuocTroChuyenID
+                );
+
+            if (!existingIds.has(id)) {
+                conversations.push(item);
+                existingIds.add(id);
+            }
+        }
+
+        const pagination =
+            result.pagination || {};
+
+        conversationHasMore =
+            pagination.has_more === true;
+
+        conversationNextBeforeTime =
+            pagination.next_before_time ?? null;
+
+        conversationNextBeforeId =
+            pagination.next_before_id ?? null;
+
+        const list =
+            document.getElementById(
+                "conversationList"
+            );
+
+        const oldScrollTop =
+            list.scrollTop;
+
+        renderConversations(
+            conversations
+        );
+
+        list.scrollTop =
+            oldScrollTop;
+
+    } catch (error) {
+
+        console.error(
+            "Loi tai them cuoc tro chuyen:",
+            error
+        );
+
+    } finally {
+
+        isLoadingMoreConversations =
+            false;
+    }
+}
+
+
+const conversationListElement =
+    document.getElementById(
+        "conversationList"
+    );
+
+conversationListElement.addEventListener(
+    "scroll",
+    () => {
+
+        const distanceToBottom =
+            conversationListElement.scrollHeight
+            - conversationListElement.scrollTop
+            - conversationListElement.clientHeight;
+
+        if (distanceToBottom <= 60) {
+            loadMoreConversations();
+        }
+    }
+);
+
+
+let searchConversationTimer = null;
+
+document.getElementById(
+    "searchConversation"
+).addEventListener(
+    "input",
+    event => {
+
+        const q =
+            event.target.value.trim();
+
+        clearTimeout(
+            searchConversationTimer
+        );
+
+        currentConversationSearch = q;
+        conversationSearchVersion += 1;
+
+        const searchVersion =
+            conversationSearchVersion;
+
+        conversationHasMore = false;
+        conversationNextBeforeTime = null;
+        conversationNextBeforeId = null;
+
+        searchConversationTimer =
+            setTimeout(
+                async () => {
+
+                    try {
+
+                        let url =
+                            "/cuoc-tro-chuyen?limit=30";
+
+                        if (q) {
+                            url +=
+                                "&q="
+                                + encodeURIComponent(q);
+                        }
+
+                        const response =
+                            await apiFetch(url);
+
+                        const result =
+                            await response.json();
+
+                        if (
+                            !response.ok
+                            ||
+                            !result.success
+                        ) {
+                            throw new Error(
+                                result.message
+                                ||
+                                "Khong tim duoc cuoc tro chuyen."
+                            );
+                        }
+
+                        if (
+                            searchVersion
+                            !== conversationSearchVersion
+                        ) {
+                            return;
+                        }
+
+                        conversations =
+                            result.data || [];
+
+                        const pagination =
+                            result.pagination || {};
+
+                        conversationHasMore =
+                            pagination.has_more === true;
+
+                        conversationNextBeforeTime =
+                            pagination.next_before_time ?? null;
+
+                        conversationNextBeforeId =
+                            pagination.next_before_id ?? null;
+
+                        renderConversations(
+                            conversations
+                        );
+
+                        document.getElementById(
+                            "conversationList"
+                        ).scrollTop = 0;
+
+                    } catch (error) {
+
+                        console.error(
+                            "Loi tim cuoc tro chuyen:",
+                            error
+                        );
+                    }
+
+                },
+                300
+            );
+    }
+);
+
+
+if (!token) {
+
+    document.getElementById(
+        "messages"
+    ).innerHTML = `
+        <div class="empty">
+            Bạn cần đăng nhập để sử dụng Tin nhắn.
+        </div>
+    `;
+
+} else {
+
+    loadConversations()
+        .catch(error => {
+
+            document.getElementById(
+                "messages"
+            ).innerHTML = `
+                <div class="empty">
+                    ${esc(
+                        error.message
+                    )}
+                </div>
+            `;
+        });
+}
+
+</script>
+
+
+<script id="recruiterMessageUnreadBadgeScript">
+(function () {
+
+    const badge =
+        document.getElementById(
+            "messageUnreadBadge"
+        );
+
+    if (!badge) {
+        return;
+    }
+
+    window.loadMessageUnreadBadge =
+        async function () {
+
+            const token =
+                localStorage.getItem(
+                    "access_token"
+                );
+
+            if (!token) {
+                badge.textContent = "";
+                badge.classList.remove("show");
+                return;
+            }
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/tin-nhan/chua-doc/tong",
+                        {
+                            headers: {
+                                "Authorization":
+                                    "Bearer " + token
+                            }
+                        }
+                    );
+
+                const result =
+                    await response.json();
+
+                if (
+                    !response.ok ||
+                    !result.success
+                ) {
+                    return;
+                }
+
+                const totalUnread =
+                    Number(
+                        (
+                            result.data
+                            && result.data.TongTinChuaDoc
+                        ) || 0
+                    );
+
+                if (totalUnread > 0) {
+
+                    badge.textContent =
+                        totalUnread > 99
+                            ? "99+"
+                            : String(totalUnread);
+
+                    badge.classList.add("show");
+
+                } else {
+
+                    badge.textContent = "";
+                    badge.classList.remove("show");
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Khong tai duoc badge tin nhan NTD:",
+                    error
+                );
+            }
+        };
+
+    window.loadMessageUnreadBadge();
+
+    if (!window.__messageBadgeInterval) {
+
+        window.__messageBadgeInterval =
+            setInterval(
+                window.loadMessageUnreadBadge,
+                15000
+            );
+    }
+
+})();
+</script>
+
+</body>
+</html>

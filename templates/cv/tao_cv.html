@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo CV trực tuyến - Hệ thống tuyển dụng</title>
+    <link rel="stylesheet" href="/static/css/candidate_sidebar.css">
+    <style>
+        *{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#1e293b;font-family:"Segoe UI",Arial,sans-serif}
+        .builder-main{margin-left:250px;padding:30px;max-width:1450px}h1{margin:0;font-size:28px}p{line-height:1.6}
+        .builder-top{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}.back-link{color:#2563eb;text-decoration:none}
+        .builder-card{padding:24px;margin:0 0 20px;background:white;border:1px solid #e2e8f0;border-radius:12px}.builder-card h2{font-size:19px;margin:0 0 12px}
+        .builder-help{color:#64748b;font-size:14px;margin:0 0 18px}.builder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+        label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600}input,textarea,select{font:inherit;font-weight:400;width:100%;min-height:42px;border:1px solid #cbd5e1;border-radius:7px;padding:10px;background:white;color:#1e293b}
+        input:focus,textarea:focus,select:focus{outline:2px solid #93c5fd;outline-offset:1px}textarea{min-height:90px;resize:vertical}.builder-wide{grid-column:1/-1}
+        button,.builder-button{font:inherit;border:1px solid #cbd5e1;border-radius:7px;background:white;color:#1e293b;padding:10px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+        button:disabled{opacity:.6;cursor:wait}.builder-primary{background:#2563eb;border-color:#2563eb;color:white}.builder-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+        .builder-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:18px;margin-bottom:14px}.builder-item-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}.builder-remove{font-size:13px;color:#b91c1c}.builder-check{display:flex;flex-direction:row;align-items:center}.builder-check input{width:18px;min-height:18px}
+        #builderMessage{border-radius:8px;padding:14px;margin-bottom:18px;white-space:pre-line}#builderMessage[data-type=error]{background:#fef2f2;color:#991b1b}#builderMessage[data-type=success]{background:#ecfdf5;color:#166534}#builderMessage[data-type=info]{background:#eff6ff;color:#1d4ed8}
+        #builderPhotoPreview{max-width:110px;max-height:140px;object-fit:contain;border-radius:7px}#builderPreview{width:100%;height:640px;border:1px solid #cbd5e1;border-radius:8px;margin-top:15px}#builderSuccess{background:#ecfdf5;border-color:#86efac}#builderSuccess h2{color:#166534;line-height:1.6}.builder-note{font-size:13px;color:#64748b}.builder-sticky{position:sticky;bottom:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;z-index:5}
+        [hidden]{display:none!important}@media(max-width:800px){.candidate-sidebar{display:none!important}.builder-main{margin:0;padding:18px}.builder-grid{grid-template-columns:1fr}.builder-top{align-items:flex-start;flex-direction:column}.builder-card{padding:18px}#builderPreview{height:500px}}
+    </style>
+</head>
+<body>
+{% include 'shared/candidate_sidebar.html' %}
+<main class="builder-main">
+    <div class="builder-top"><div><h1>Tạo CV trực tuyến</h1><p class="builder-help">Nhập thông tin của bạn, xem trước và lưu PDF vào Quản lý CV.</p></div><a class="back-link" href="/cv">← Quản lý CV</a></div>
+    <div id="builderMessage" role="status" aria-live="polite" hidden></div>
+    <section id="builderSuccess" class="builder-card" hidden>
+        <h2>CV đã được tạo thành công! CV đã được thêm vào mục quản lí CV</h2>
+        <p>CV mới chưa được đặt làm mặc định. Bạn có thể xem, kiểm tra tóm tắt hoặc chủ động đặt mặc định trong Quản lý CV.</p>
+        <div class="builder-actions"><button type="button" id="builderDownload" class="builder-primary">Tải PDF về máy</button><a class="builder-button" href="/cv">Đến Quản lý CV</a><a id="builderSummary" class="builder-button" href="/phan-tich-cv-page">Kiểm tra tóm tắt</a></div>
+    </section>
+    <form id="cvBuilderForm" novalidate>
+        <fieldset id="builderFields" style="border:0;padding:0;margin:0;min-width:0">
+            <section class="builder-card">
+                <h2>Thông tin cá nhân</h2><p class="builder-help">Chỉ tên CV và họ tên bắt buộc. Thông tin chưa có có thể để trống; dữ liệu này không sửa hồ sơ tài khoản của bạn.</p>
+                <div class="builder-grid">
+                    <label>Tên CV <span aria-hidden="true">*</span><input id="builderTitle" name="title" required maxlength="255" autocomplete="off" placeholder="Ví dụ: CV Kỹ sư phần mềm"></label>
+                    <label>Họ và tên <span aria-hidden="true">*</span><input id="builderFullName" name="full_name" required maxlength="200" autocomplete="name"></label>
+                    <label>Email<input id="builderEmail" name="email" type="email" maxlength="254" autocomplete="email"></label>
+                    <label>Số điện thoại<input id="builderPhone" name="phone" type="tel" maxlength="32" autocomplete="tel" placeholder="Giữ nguyên số 0 đầu hoặc dấu +"></label>
+                    <label class="builder-wide">Ngành nghề chuyên môn (nếu đã xác định)<input id="builderIndustry" name="industry" maxlength="200" placeholder="Thông tin do bạn khai, không phải dự đoán tự động"></label>
+                    <div class="builder-wide"><label>Ảnh cá nhân (không bắt buộc)<input id="builderPhoto" type="file" accept="image/jpeg,image/png"></label><p class="builder-note">JPEG/PNG, tối đa 3 MB, mỗi chiều 16–4096 pixel và tối đa 12 triệu pixel. Có thể chọn lại để đổi ảnh.</p><div class="builder-actions"><img id="builderPhotoPreview" alt="Ảnh bạn đã chọn" hidden><button type="button" id="builderRemovePhoto" hidden>Bỏ ảnh</button></div></div>
+                </div>
+            </section>
+            <div id="builderSections"></div>
+            <div class="builder-sticky"><div class="builder-actions"><button type="button" id="builderPreviewButton">Xem trước</button><button type="submit" id="builderSaveButton" class="builder-primary">Tạo và lưu CV</button><span id="builderBusy" role="status" hidden>Đang xử lý…</span></div><p class="builder-note">Xem trước chưa lưu CV. Lưu thành công sẽ thêm một CV mới, không tự phân tích hay thay CV mặc định.</p></div>
+        </fieldset>
+    </form>
+    <section id="builderPreviewPanel" class="builder-card" hidden><h2>Bản xem trước PDF</h2><p id="builderPreviewStatus" class="builder-help">Bản xem trước chưa được lưu.</p><iframe id="builderPreview" title="Xem trước CV PDF"></iframe></section>
+</main>
+<script src="/static/js/cv_builder.js" defer></script>
+</body>
+</html>

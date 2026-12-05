@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thành viên công ty - Hệ thống tuyển dụng</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_sidebar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_members.css') }}">
+    <script defer src="{{ url_for('static', filename='js/datetime_utils.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/recruiter_members.js') }}"></script>
+</head>
+<body class="recruiter-members-page">
+<div class="layout">
+    {% include 'shared/recruiter_sidebar.html' %}
+    <main class="main">
+        <header class="header">
+            <div class="header-title">Quản lý thành viên</div>
+            {% include 'shared/recruiter_account.html' %}
+        </header>
+        <section class="content">
+            <div class="breadcrumb">Nhà tuyển dụng / Thành viên</div>
+            <div class="page-heading">
+                <div>
+                    <h1>Thành viên công ty</h1>
+                    <p>Quản lý nhà tuyển dụng đang tham gia công ty của bạn.</p>
+                    <div id="membersCompanyName" class="members-company-name" hidden></div>
+                </div>
+                <button type="button" id="membersReloadButton" class="members-button members-button-secondary">Tải lại</button>
+            </div>
+
+            <div id="membersSuccess" class="members-notice members-notice-success" role="status" aria-live="polite" hidden></div>
+            <div id="membersLoading" class="members-state" role="status" aria-live="polite">
+                <span class="members-loading-mark" aria-hidden="true">···</span>
+                <h2>Đang tải danh sách thành viên...</h2>
+            </div>
+            <div id="membersError" class="members-state members-state-error" role="alert" hidden>
+                <h2 id="membersErrorTitle">Không thể tải danh sách thành viên</h2>
+                <p id="membersErrorMessage"></p>
+                <button type="button" id="membersRetryButton" class="members-button members-button-secondary">Thử lại</button>
+            </div>
+
+            <div id="membersData" aria-busy="true" hidden>
+                <section class="members-stats" aria-label="Thống kê thành viên">
+                    <article class="members-stat"><span>Tổng thành viên</span><strong id="membersTotal">0</strong><span class="members-stat-icon" aria-hidden="true">♧</span></article>
+                    <article class="members-stat"><span>Quản trị viên</span><strong id="membersAdminTotal">0</strong><span class="members-stat-icon members-stat-icon-admin" aria-hidden="true">★</span></article>
+                    <article class="members-stat"><span>Thành viên thường</span><strong id="membersRegularTotal">0</strong><span class="members-stat-icon members-stat-icon-regular" aria-hidden="true">♙</span></article>
+                </section>
+
+                <section class="members-panel" aria-labelledby="membersListHeading">
+                    <div class="members-toolbar">
+                        <div><h2 id="membersListHeading">Danh sách thành viên</h2><p id="membersResultCount" aria-live="polite"></p></div>
+                        <div class="members-search">
+                            <label class="members-sr-only" for="membersSearch">Tìm theo tên hoặc email</label>
+                            <span aria-hidden="true">⌕</span>
+                            <input type="search" id="membersSearch" placeholder="Tìm theo tên hoặc email..." autocomplete="off">
+                        </div>
+                    </div>
+                    <div id="membersEmpty" class="members-empty" role="status" hidden>Chưa có thành viên.</div>
+                    <div id="membersTableWrapper" class="members-table-wrapper">
+                        <table class="members-table">
+                            <thead><tr><th scope="col">Thành viên</th><th scope="col">Liên hệ</th><th scope="col">Chức vụ</th><th scope="col">Ngày tham gia</th><th scope="col">Quyền</th><th scope="col" class="members-actions-heading">Thao tác</th></tr></thead>
+                            <tbody id="membersTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            <noscript><p class="members-state">Vui lòng bật JavaScript để xem và quản lý thành viên công ty.</p></noscript>
+        </section>
+    </main>
+</div>
+
+<dialog id="memberActionDialog" class="members-dialog" aria-labelledby="memberActionTitle" aria-describedby="memberActionDescription">
+    <div class="members-dialog-heading">
+        <h2 id="memberActionTitle">Xác nhận thao tác</h2>
+        <button type="button" id="memberActionClose" class="members-dialog-close" aria-label="Đóng hộp xác nhận">×</button>
+    </div>
+    <p id="memberActionDescription" class="members-dialog-description"></p>
+    <div id="memberActionError" class="members-notice members-notice-error" role="alert" hidden></div>
+    <div class="members-dialog-actions">
+        <button type="button" id="memberActionCancel" class="members-button members-button-secondary">Không</button>
+        <button type="button" id="memberActionConfirm" class="members-button members-button-primary">Có</button>
+    </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hệ thống tuyển dụng - Phân tích CV</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            width: 250px;
+            background: #0f172a;
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            padding: 22px 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 28px;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: #2563eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 21px;
+        }
+
+        .logo-text {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: #60a5fa;
+        }
+
+        .menu-title {
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin: 25px 12px 10px;
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            list-style: none;
+        }
+
+        .menu li {
+            margin-bottom: 5px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 13px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .menu a:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        .menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .menu-icon {
+            width: 22px;
+            text-align: center;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+        }
+
+        .header {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .header h2 {
+            font-size: 20px;
+        }
+
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .user-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .user-info span {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .breadcrumb {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* ================= ANALYZE ================= */
+
+        .analyze-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        .analyze-card h3 {
+            margin-bottom: 5px;
+        }
+
+        .analyze-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 12px;
+        }
+
+        select {
+            height: 44px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0 12px;
+            outline: none;
+            font-size: 13px;
+            background: white;
+        }
+
+        .btn {
+            height: 44px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .analysis-warning {
+            margin-bottom: 16px;
+            padding: 14px;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            background: #fffbeb;
+            color: #92400e;
+            white-space: pre-line;
+            line-height: 1.6;
+        }
+
+        /* ================= RESULT ================= */
+
+        .result {
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h3 {
+            margin-bottom: 15px;
+        }
+
+        [hidden] { display: none !important; }
+        .summary-actions { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 16px; }
+        .summary-actions .secondary, .controls .secondary { background:white; border:1px solid #cbd5e1; color:#334155; }
+        .summary-context { margin-bottom:14px; color:#64748b; font-size:13px; line-height:1.6; }
+        .summary-editor { margin-bottom:20px; padding:18px; border:1px solid #cbd5e1; border-radius:12px; background:white; }
+        .summary-edit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+        .summary-field { display:flex; flex-direction:column; gap:6px; color:#334155; font-size:13px; }
+        .summary-field input, .summary-field textarea, .summary-field select { width:100%; min-width:0; padding:10px; border:1px solid #cbd5e1; border-radius:7px; font:inherit; background:white; }
+        .summary-field textarea { min-height:110px; resize:vertical; }
+        .summary-field input:focus, .summary-field textarea:focus { outline:2px solid #93c5fd; outline-offset:1px; }
+        .summary-record { margin:14px 0; padding:14px; border:1px solid #e2e8f0; border-radius:8px; }
+        .summary-record legend { padding:0 5px; font-size:14px; font-weight:600; }
+        .summary-small-btn { margin-top:10px; padding:8px 12px; border:1px solid #cbd5e1; border-radius:7px; background:white; color:#334155; cursor:pointer; }
+        .summary-help { margin:7px 0 14px; color:#64748b; font-size:12px; line-height:1.6; }
+        .summary-editor h4 { margin-top:18px; }
+        @media(max-width:650px) { .summary-edit-grid { grid-template-columns:1fr; } }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .result-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .result-card h4 {
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .result-value {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        @media(max-width:800px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .education-info {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .education-info + .education-info {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .education-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .education-school {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+        }   
+
+        .education-major {
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .education-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .education-meta span {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        /* =========================
+            SKILL CHIPS
+        ========================= */
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 11px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* =========================
+            CERTIFICATE CHIPS
+        ========================= */
+
+        .certificate-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .certificate-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 11px;
+            background: #fefce8;
+            color: #854d0e;
+            border: 1px solid #fde68a;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+    
+        /* BADGE TIN NHAN CHUA DOC */
+
+        .message-menu-link {
+            display: flex !important;
+            align-items: center;
+            width: 100%;
+        }
+
+        .message-unread-badge {
+            margin-left: auto;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: #ef4444;
+            color: #ffffff;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .message-unread-badge.show {
+            display: inline-flex;
+        }
+
+
+
+        /* ===== CANDIDATE LOGOUT START ===== */
+
+        .logout-btn {
+            margin-left: 10px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #475569;
+            border-radius: 8px;
+            padding: 9px 13px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .logout-btn:hover {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #dc2626;
+        }
+
+        /* ===== CANDIDATE LOGOUT END ===== */
+
+</style>
+    <link rel="stylesheet" href="/static/css/candidate_account.css">
+    <link rel="stylesheet" href="/static/css/candidate_sidebar.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    {% include 'shared/candidate_sidebar.html' %}
+
+
+    <main class="main">
+
+        <header class="header">
+
+            <h2>Phân tích CV</h2>
+
+            <div class="user">
+
+                <div class="avatar" id="userAvatar">
+                    U
+                </div>
+
+                <div class="user-info">
+                    <strong id="userName">Người dùng</strong>
+                    <span id="userRole">Tài khoản</span>
+                </div>
+                    <button
+                        class="logout-btn"
+                        type="button"
+                        onclick="logoutCandidate()"
+                        title="Đăng xuất khỏi tài khoản"
+                    >
+                        Đăng xuất
+                    </button>
+
+
+            </div>
+
+        </header>
+
+
+        <section class="content">
+
+            <div class="breadcrumb">
+                Dashboard / Phân tích CV
+            </div>
+
+            <div class="heading">
+
+                <h1>Phân tích CV bằng AI</h1>
+
+                <p>
+                    Chọn một CV của bạn để hệ thống phân tích kỹ năng,
+                    kinh nghiệm, học vấn, chứng chỉ và ngành nghề.
+                </p>
+
+            </div>
+
+
+            <div class="analyze-card">
+
+                <h3>Chọn CV cần phân tích</h3>
+
+                <p>
+                    Hệ thống sử dụng CV Parser hiện tại để phân tích hồ sơ.
+                </p>
+
+                <div class="controls">
+
+                    <select id="cvSelect" onchange="changeAnalysisCV()">
+                        <option value="">
+                            Đang tải danh sách CV...
+                        </option>
+                    </select>
+
+                    <button
+                        class="btn"
+                        id="analyzeButton"
+                        onclick="analyzeCV()"
+                    >
+                        ✦ Phân tích AI
+                    </button>
+                    <button type="button" class="btn secondary" id="reloadSummaryButton" onclick="reloadSummary()" title="Tải lại bản đã lưu và bỏ chỉnh sửa chưa lưu">Tải lại tóm tắt</button>
+
+                </div>
+
+                <div
+                    id="message"
+                    class="message"
+                ></div>
+
+            </div>
+
+
+            <div id="resultArea" class="result">
+
+                <h3>Kết quả phân tích</h3>
+
+                <p id="summaryContext" class="summary-context"></p>
+                <div class="summary-actions">
+                    <button type="button" class="btn" id="editSummaryButton" onclick="editSummary()" hidden>Chỉnh sửa</button>
+                    <button type="button" class="btn" id="saveSummaryButton" onclick="saveSummary()" hidden>Lưu thay đổi</button>
+                    <button type="button" class="btn secondary" id="cancelSummaryButton" onclick="cancelSummaryEdit()" hidden>Hủy</button>
+                </div>
+                <div id="summaryEditor" class="summary-editor" hidden>
+                    <p class="summary-help">Sửa thông tin cần thiết rồi chọn Lưu thay đổi. Để trống thông tin chưa xác định; nhập 0 nếu bạn xác nhận có 0 năm kinh nghiệm.</p>
+                    <div class="summary-edit-grid">
+                        <label class="summary-field">Họ tên<input id="editSummaryName" maxlength="255"></label>
+                        <label class="summary-field">Ngành nghề chuyên môn<input id="editSummaryIndustry" maxlength="255"></label>
+                        <label class="summary-field">Số năm kinh nghiệm<input id="editSummaryExperience" type="number" min="0" max="100" step="0.01"></label>
+                    </div>
+                    <h4>Học vấn</h4>
+                    <div id="editSummaryEducation"></div>
+                    <button type="button" class="summary-small-btn" onclick="addSummaryEducation()">+ Thêm trường / bằng cấp</button>
+                    <div class="summary-edit-grid" style="margin-top:18px">
+                        <label class="summary-field">Kỹ năng (mỗi dòng một kỹ năng)<textarea id="editSummarySkills"></textarea></label>
+                        <label class="summary-field">Chứng chỉ (mỗi dòng một chứng chỉ)<textarea id="editSummaryCertificates"></textarea></label>
+                    </div>
+                    <h4>Ngoại ngữ</h4>
+                    <div id="editSummaryLanguages"></div>
+                    <button type="button" class="summary-small-btn" onclick="addSummaryLanguage()">+ Thêm ngoại ngữ</button>
+                </div>
+
+                <div id="resultWarnings" class="analysis-warning" hidden role="status"></div>
+
+                <div class="result-grid" id="summaryReadOnly">
+
+                    <div class="result-card">
+                        <h4>Họ tên</h4>
+                        <div
+                            class="result-value"
+                            id="resultName"
+                        >
+                            --
+                        </div>
+                    </div>
+
+
+                    <div class="result-card">
+                        <h4>Kinh nghiệm</h4>
+                        <div
+                            class="result-value"
+                            id="resultExperience"
+                        >
+                            --
+                        </div>
+                    </div>
+
+
+                    <div class="result-card full">
+                        <h4>Ngành nghề chuyên môn</h4>
+                        <div
+                            class="result-value"
+                            id="resultIndustry"
+                        >
+                            --
+                        </div>
+                    </div>
+
+
+                    <div class="result-card full">
+                        <h4>Kỹ năng</h4>
+                        <div
+                            class="result-value"
+                            id="resultSkills"
+                        >
+                            --
+                        </div>
+                    </div>
+
+
+                    <div class="result-card">
+                        <h4>Học vấn</h4>
+                        <div
+                            class="result-value"
+                            id="resultEducation"
+                        >
+                            --
+                        </div>
+                    </div>
+
+
+                    <div class="result-card">
+                        <h4>Chứng chỉ</h4>
+                        <div
+                            class="result-value"
+                            id="resultCertificates"
+                        >
+                            --
+                        </div>
+                    </div>
+
+                    <div class="result-card full">
+                        <h4>Ngoại ngữ</h4>
+                        <div class="result-value" id="resultLanguages">--</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    let cvData = [];
+    let summaryState = null;
+    let summaryRequest = 0;
+    let summaryEditing = false;
+    let summaryBusy = false;
+    let summaryEducationInputs = [];
+    let summaryLanguageInputs = [];
+
+
+    function getToken() {
+
+        return localStorage.getItem(
+            "access_token"
+        );
+
+    }
+
+
+    function showMessage(
+        text,
+        type = "success"
+    ) {
+
+        const box =
+            document.getElementById(
+                "message"
+            );
+
+        box.textContent = text;
+
+        box.className =
+            "message show " + type;
+
+    }
+
+
+    async function loadCV() {
+
+        const select =
+            document.getElementById(
+                "cvSelect"
+            );
+
+        const token = getToken();
+
+
+        if (!token) {
+
+            select.innerHTML =
+                `<option value="">
+                    Chưa đăng nhập
+                </option>`;
+
+            return;
+        }
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/cv",
+                    {
+                        headers: {
+                            Authorization:
+                                "Bearer " + token
+                        }
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            if (
+                !response.ok ||
+                !result.success
+            ) {
+
+                throw new Error(
+                    result.message ||
+                    "Không thể tải CV"
+                );
+
+            }
+
+
+            cvData =
+                result.data || [];
+
+
+            if (!cvData.length) {
+
+                select.innerHTML =
+                    `<option value="">
+                        Bạn chưa có CV
+                    </option>`;
+
+                return;
+            }
+
+
+            select.textContent = "";
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = "-- Chọn CV --";
+            select.appendChild(placeholder);
+            for (const cv of cvData) {
+                const option = document.createElement("option");
+                option.value = String(cv.CVID);
+                option.textContent = (cv.TieuDeCV || "CV #" + cv.CVID) + (cv.LaCVMacDinh ? " ★" : "");
+                select.appendChild(option);
+            }
+
+
+            const defaultCV =
+                cvData.find(
+                    cv =>
+                        cv.LaCVMacDinh === true ||
+                        cv.LaCVMacDinh === 1
+                );
+
+
+            const query = typeof URLSearchParams === "function"
+                ? new URLSearchParams(window.location?.search || "") : null;
+            const requested = query?.getAll("CVID") || [];
+            if (requested.length) {
+                const valid = requested.length === 1 && /^[1-9]\d{0,9}$/.test(requested[0])
+                    && Number(requested[0]) <= 2147483647
+                    && cvData.some(cv => Number(cv.CVID) === Number(requested[0]));
+                select.value = valid ? requested[0] : "";
+                if (!valid) {
+                    showMessage("Không tìm thấy CV được chọn trong phạm vi của bạn.", "error");
+                    return;
+                }
+            } else if (defaultCV) select.value = String(defaultCV.CVID);
+            if (select.value) await reloadSummary();
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            select.innerHTML =
+                `<option value="">
+                    Không thể tải CV
+                </option>`;
+
+            showMessage(
+                error.message,
+                "error"
+            );
+
+        }
+
+    }
+
+
+    function selectedAnalysisCVID() {
+        const value = document.getElementById("cvSelect").value;
+        return /^[1-9]\d{0,9}$/.test(value) && Number(value) <= 2147483647 ? Number(value) : null;
+    }
+
+    function updateSummaryControls() {
+        const editable = summaryState?.Status === "FRESH";
+        document.getElementById("cvSelect").disabled = summaryBusy || summaryEditing;
+        document.getElementById("analyzeButton").disabled = summaryBusy || summaryEditing;
+        document.getElementById("editSummaryButton").hidden = !editable || summaryEditing;
+        document.getElementById("saveSummaryButton").hidden = !summaryEditing;
+        document.getElementById("cancelSummaryButton").hidden = !summaryEditing;
+        document.getElementById("saveSummaryButton").disabled = summaryBusy;
+        document.getElementById("cancelSummaryButton").disabled = summaryBusy;
+        document.getElementById("reloadSummaryButton").disabled = summaryBusy || !selectedAnalysisCVID();
+        document.getElementById("summaryEditor").hidden = !summaryEditing;
+        document.getElementById("summaryEditor").inert = summaryBusy;
+        document.getElementById("summaryReadOnly").hidden = summaryEditing;
+    }
+
+    function clearAnalysisSummary() {
+        summaryState = null;
+        summaryEditing = false;
+        document.getElementById("resultArea").classList.remove("show");
+        renderAnalysisWarnings({});
+        updateSummaryControls();
+    }
+
+    function renderSummarySnapshot(data) {
+        const cvID = selectedAnalysisCVID();
+        if (!data || data.CVID !== cvID || typeof data.Status !== "string") {
+            throw new Error("Máy chủ trả tóm tắt không đúng CV được chọn.");
+        }
+        const context = document.getElementById("summaryContext");
+        const selectedCV = cvData.find(cv => Number(cv.CVID) === cvID);
+        context.textContent = selectedCV?.TieuDeCV || "CV #" + cvID;
+        if (data.Status !== "FRESH") {
+            summaryState = data;
+            summaryEditing = false;
+            document.getElementById("resultArea").classList.remove("show");
+            const messages = {
+                STALE: "File CV đã thay đổi. Hãy phân tích lại để xem tóm tắt đúng với file hiện tại.",
+                NOT_ANALYZED: "CV này chưa có kết quả phân tích. Chọn Phân tích AI để bắt đầu.",
+                UNAVAILABLE: "Không thể đọc file PDF nguồn của CV này. Chưa thể xác nhận tóm tắt hiện tại."
+            };
+            showMessage(messages[data.Status] || "Chưa thể tải tóm tắt hiện tại của CV này.", data.Status === "NOT_ANALYZED" ? "success" : "error");
+            updateSummaryControls();
+            return;
+        }
+        if (!data.KetQua || typeof data.KetQua !== "object" || Array.isArray(data.KetQua)
+            || !data.TomTat || typeof data.TomTat !== "object" || Array.isArray(data.TomTat)
+            || typeof data.Revision !== "string" || !data.Revision
+            || typeof data.SourceToken !== "string" || !data.SourceToken) {
+            throw new Error("Máy chủ chưa trả tóm tắt hợp lệ. Vui lòng tải lại.");
+        }
+        summaryState = data;
+        summaryEditing = false;
+        const result = data.KetQua;
+        document.getElementById("resultName").textContent = analysisDisplayText(result.HoTen) || "Chưa xác định";
+        document.getElementById("resultExperience").textContent = analysisExperienceText(result);
+        renderAnalysisIndustry(result);
+        renderAnalysisSkills(result);
+        renderAnalysisEducation(Array.isArray(result.HocVanChiTiet) ? result.HocVanChiTiet : result.HocVan);
+        renderAnalysisLanguages(result.NgoaiNgu);
+        renderAnalysisWarnings(result);
+        renderAnalysisCertificateResult(result);
+        context.textContent += data.DaChinhSua ? " · Tóm tắt đã lưu chỉnh sửa của bạn"
+            : data.SourceKind === "ONLINE_FORM" ? " · Thông tin đã nhập khi tạo CV"
+                : " · Tóm tắt từ kết quả phân tích CV";
+        document.getElementById("resultArea").classList.add("show");
+        updateSummaryControls();
+    }
+
+    async function reloadSummary() {
+        if (summaryBusy) return false;
+        const cvID = selectedAnalysisCVID(), token = getToken();
+        const requestID = ++summaryRequest;
+        clearAnalysisSummary();
+        if (!cvID || !token) return false;
+        summaryBusy = true;
+        updateSummaryControls();
+        try {
+            const response = await fetch(`/api/cv/${cvID}/tom-tat`, {headers: {Authorization: "Bearer " + token}});
+            const result = await response.json();
+            if (requestID !== summaryRequest || selectedAnalysisCVID() !== cvID) return false;
+            if (!response.ok || !result?.success) throw new Error(result?.message || "Không thể tải tóm tắt CV.");
+            renderSummarySnapshot(result.data);
+            if (result.data.Status === "FRESH") showMessage("Đã tải tóm tắt CV đã lưu.");
+            return true;
+        } catch (error) {
+            if (requestID === summaryRequest && selectedAnalysisCVID() === cvID) {
+                clearAnalysisSummary();
+                showMessage(error.message || "Không thể tải tóm tắt CV.", "error");
+            }
+            return false;
+        } finally {
+            if (requestID === summaryRequest) { summaryBusy = false; updateSummaryControls(); }
+        }
+    }
+
+    function changeAnalysisCV() {
+        if (summaryEditing || summaryBusy) {
+            if (summaryState) document.getElementById("cvSelect").value = String(summaryState.CVID);
+            return;
+        }
+        return reloadSummary();
+    }
+
+    function summaryInput(parent, label, value, key) {
+        const wrapper = document.createElement("label");
+        wrapper.className = "summary-field";
+        const title = document.createElement("span");
+        title.textContent = label;
+        const input = document.createElement(key === "TrangThaiTotNghiep" ? "select" : "input");
+        if (key === "TrangThaiTotNghiep") {
+            const options = [["", "Chưa xác định"], ["DA_TOT_NGHIEP", "Đã tốt nghiệp"], ["DANG_HOC", "Đang học"], ["CHUA_TOT_NGHIEP", "Chưa tốt nghiệp"]];
+            const current = analysisDisplayText(value);
+            if (current && !options.some(([code]) => code === current)) options.push([current, current]);
+            for (const [code, text] of options) {
+                const option = document.createElement("option");
+                option.value = code;
+                option.textContent = text;
+                input.appendChild(option);
+            }
+        } else {
+            input.type = "text";
+            input.maxLength = 500;
+        }
+        input.value = analysisDisplayText(value);
+        wrapper.appendChild(title);
+        wrapper.appendChild(input);
+        parent.appendChild(wrapper);
+        return input;
+    }
+
+    function renderSummaryRecordInputs(kind) {
+        const education = kind === "education";
+        const records = education ? summaryEducationInputs : summaryLanguageInputs;
+        const box = document.getElementById(education ? "editSummaryEducation" : "editSummaryLanguages");
+        box.textContent = "";
+        records.forEach((record, index) => {
+            const fieldset = document.createElement("fieldset");
+            fieldset.className = "summary-record";
+            const legend = document.createElement("legend");
+            legend.textContent = (education ? "Trường / bằng cấp " : "Ngoại ngữ ") + (index + 1);
+            fieldset.appendChild(legend);
+            const grid = document.createElement("div");
+            grid.className = "summary-edit-grid";
+            const fields = education ? [["Truong", "Trường"], ["TrinhDo", "Trình độ"], ["ChuyenNganh", "Chuyên ngành học"],
+                ["GPA", "GPA / điểm trung bình"], ["ThangDiem", "Thang điểm"], ["ThoiGian", "Thời gian học"],
+                ["TrangThaiTotNghiep", "Trạng thái tốt nghiệp"], ["XepLoai", "Xếp loại"]]
+                : [["Ten", "Tên ngoại ngữ"], ["TrinhDo", "Trình độ ghi trong CV"]];
+            for (const [key, label] of fields) {
+                const value = record[key] && typeof record[key] === "object" ? record[key].value : record[key];
+                record[key] = summaryInput(grid, label, value, key);
+            }
+            fieldset.appendChild(grid);
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "summary-small-btn";
+            remove.textContent = education ? "Xóa trường / bằng cấp này" : "Xóa ngoại ngữ này";
+            remove.onclick = () => { if (!summaryBusy) { records.splice(index, 1); renderSummaryRecordInputs(kind); } };
+            fieldset.appendChild(remove);
+            box.appendChild(fieldset);
+        });
+    }
+
+    function addSummaryEducation() {
+        if (!summaryEditing || summaryBusy) return;
+        summaryEducationInputs.push({});
+        renderSummaryRecordInputs("education");
+    }
+
+    function addSummaryLanguage() {
+        if (!summaryEditing || summaryBusy) return;
+        summaryLanguageInputs.push({});
+        renderSummaryRecordInputs("language");
+    }
+
+    function editSummary() {
+        if (summaryBusy || summaryState?.Status !== "FRESH" || summaryState.CVID !== selectedAnalysisCVID()) return;
+        const value = summaryState.TomTat;
+        document.getElementById("editSummaryName").value = analysisDisplayText(value.HoTen);
+        document.getElementById("editSummaryIndustry").value = analysisDisplayText(value.NganhPhuHopNhat);
+        document.getElementById("editSummaryExperience").value = value.KinhNghiemNam == null ? "" : String(value.KinhNghiemNam);
+        document.getElementById("editSummarySkills").value = (value.KyNang || []).join("\n");
+        document.getElementById("editSummaryCertificates").value = (value.ChungChi || []).join("\n");
+        summaryEducationInputs = (value.HocVanChiTiet || []).map(record => ({...record}));
+        summaryLanguageInputs = (value.NgoaiNgu || []).map(record => ({...record}));
+        renderSummaryRecordInputs("education");
+        renderSummaryRecordInputs("language");
+        summaryEditing = true;
+        updateSummaryControls();
+        document.getElementById("editSummaryName").focus?.();
+    }
+
+    function cancelSummaryEdit() {
+        if (summaryBusy) return;
+        summaryEditing = false;
+        updateSummaryControls();
+        showMessage("Đã hủy thay đổi chưa lưu.");
+    }
+
+    function collectSummaryDraft() {
+        const nullable = value => value.trim() || null;
+        const lines = id => Array.from(new Set(document.getElementById(id).value.split(/\r?\n/).map(value => value.trim()).filter(Boolean)));
+        const rawYears = document.getElementById("editSummaryExperience").value.trim();
+        if (rawYears && (!Number.isFinite(Number(rawYears)) || Number(rawYears) < 0 || Number(rawYears) > 100)) {
+            throw new Error("Số năm kinh nghiệm phải là số từ 0 đến 100 hoặc để trống.");
+        }
+        const records = inputs => inputs.map(record => Object.fromEntries(Object.entries(record).map(([key, input]) => [key, nullable(input.value)])))
+            .filter(record => Object.values(record).some(value => value !== null));
+        const languages = records(summaryLanguageInputs);
+        if (languages.some(value => !value.Ten)) throw new Error("Vui lòng nhập tên cho mỗi ngoại ngữ hoặc xóa dòng trống.");
+        return {
+            HoTen: nullable(document.getElementById("editSummaryName").value),
+            NganhPhuHopNhat: nullable(document.getElementById("editSummaryIndustry").value),
+            KinhNghiemNam: rawYears ? Number(rawYears) : null,
+            HocVanChiTiet: records(summaryEducationInputs),
+            KyNang: lines("editSummarySkills"), ChungChi: lines("editSummaryCertificates"), NgoaiNgu: languages
+        };
+    }
+
+    async function saveSummary() {
+        if (summaryBusy || !summaryEditing || summaryState?.Status !== "FRESH") return;
+        const snapshot = summaryState, cvID = selectedAnalysisCVID(), token = getToken();
+        if (snapshot.CVID !== cvID || !token) { showMessage("Phiên chỉnh sửa không còn hợp lệ. Vui lòng tải lại tóm tắt.", "error"); return; }
+        let draft;
+        try { draft = collectSummaryDraft(); } catch (error) { showMessage(error.message, "error"); return; }
+        summaryBusy = true;
+        updateSummaryControls();
+        try {
+            const response = await fetch(`/api/cv/${cvID}/tom-tat`, {
+                method: "PUT", headers: {Authorization: "Bearer " + token, "Content-Type": "application/json"},
+                body: JSON.stringify({CVID: cvID, Revision: snapshot.Revision, SourceToken: snapshot.SourceToken, TomTat: draft})
+            });
+            const result = await response.json();
+            if (!response.ok || !result?.success) {
+                const message = response.status === 409
+                    ? "CV hoặc tóm tắt đã thay đổi. Các chỉnh sửa của bạn chưa được lưu; chọn Tải lại tóm tắt để xem bản mới trước khi sửa lại."
+                    : result?.message || "Chưa xác nhận lưu tóm tắt thành công. Chỉnh sửa của bạn vẫn được giữ; hãy tải lại để kiểm tra trước khi lưu lại.";
+                throw new Error(message);
+            }
+            if (selectedAnalysisCVID() !== cvID) throw new Error("CV được chọn đã thay đổi. Vui lòng tải lại tóm tắt.");
+            if (result.data?.Status !== "FRESH") throw new Error("Chưa thể xác nhận tóm tắt hiện tại sau khi lưu. Vui lòng tải lại.");
+            renderSummarySnapshot(result.data);
+            showMessage("Đã lưu tóm tắt CV thành công.");
+        } catch (error) {
+            showMessage(error.message || "Không thể lưu tóm tắt CV.", "error");
+        } finally {
+            summaryBusy = false;
+            updateSummaryControls();
+        }
+    }
+
+    function analysisDisplayText(value) {
+        if (typeof value === "string") return value.trim();
+        if (typeof value === "number" && Number.isFinite(value)) return String(value);
+        return "";
+    }
+
+
+    function renderAnalysisIndustry(data) {
+        const industryName = value => {
+            if (typeof value === "string") return value.trim();
+            if (value && !Array.isArray(value) && typeof value === "object") {
+                return analysisDisplayText(value.Nganh);
+            }
+            return "";
+        };
+        // An explicit unknown result must not be replaced by a weak candidate
+        // ranking. The fallback is only for legacy responses without this key.
+        const name = Object.prototype.hasOwnProperty.call(data, "NganhPhuHopNhat")
+            ? industryName(data.NganhPhuHopNhat)
+            : industryName(Array.isArray(data.NganhNghe) ? data.NganhNghe[0] : null);
+        document.getElementById("resultIndustry").textContent =
+            name || "Không tìm thấy thông tin";
+    }
+
+
+    function renderAnalysisEducation(value) {
+        const box = document.getElementById("resultEducation");
+        const missing = "Không tìm thấy thông tin";
+        const fields = ["Truong", "TrinhDo", "ChuyenNganh", "GPA", "ThoiGian", "TrangThaiTotNghiep", "XepLoai"];
+        const records = (Array.isArray(value) ? value : [value]).map(item => {
+            // Old snapshots sometimes contain a plain degree description.
+            if (typeof item === "string" && item.trim()) return { TrinhDo: item.trim() };
+            if (item && typeof item === "object" && !Array.isArray(item)
+                && fields.some(key => analysisDisplayText(item[key]))) return item;
+            return null;
+        }).filter(Boolean);
+        box.textContent = "";
+        if (!records.length) {
+            box.textContent = missing;
+            return;
+        }
+        const completionLabels = {
+            DA_TOT_NGHIEP: "Đã tốt nghiệp",
+            DANG_HOC: "Đang học",
+            CHUA_TOT_NGHIEP: "Chưa tốt nghiệp"
+        };
+        for (const record of records) {
+            const card = document.createElement("div");
+            card.className = "education-info";
+            const addField = (label, content, className = "") => {
+                const row = document.createElement("div");
+                row.className = className;
+                const title = document.createElement("span");
+                title.className = "education-label";
+                title.textContent = label + ": ";
+                const text = document.createElement("span");
+                text.textContent = analysisDisplayText(content) || missing;
+                row.appendChild(title);
+                row.appendChild(text);
+                card.appendChild(row);
+            };
+            let gpa = analysisDisplayText(record.GPA);
+            const scale = analysisDisplayText(record.ThangDiem);
+            if (gpa && scale && !gpa.includes("/")) gpa += "/" + scale;
+            const completion = analysisDisplayText(record.TrangThaiTotNghiep);
+            addField("Trường", record.Truong, "education-school");
+            addField("Trình độ", record.TrinhDo);
+            addField("Chuyên ngành học", record.ChuyenNganh, "education-major");
+            addField("GPA", gpa);
+            addField("Thời gian học", record.ThoiGian);
+            addField("Trạng thái", completionLabels[completion] || completion);
+            if (analysisDisplayText(record.XepLoai)) addField("Xếp loại", record.XepLoai);
+            if (analysisDisplayText(record.GPA_Goc)) addField("GPA nguyên văn cần kiểm tra", record.GPA_Goc);
+            box.appendChild(card);
+        }
+    }
+
+
+    function analysisExperienceText(data) {
+        const years = data.KinhNghiemNam;
+        if (typeof years !== "number" || !Number.isFinite(years) || years < 0) {
+            return "Không tìm thấy thông tin";
+        }
+        const details = data.KinhNghiemDanhGia;
+        const status = details && details.DurationEvidenceStatus;
+        if (status === "USER_EDITED") return years + " năm";
+        if (status === "NOT_FOUND") return "Không tìm thấy thông tin";
+        if (status === "INSUFFICIENT_DATES") return "Chưa xác định thời lượng kinh nghiệm từ CV";
+        if (status === "DECLARED_SUMMARY") {
+            const summary = details.DeclaredSummary;
+            const source = summary && analysisDisplayText(summary.Source);
+            return summary && summary.Years === years && source
+                ? years + " năm (theo tổng số năm CV khai; nội dung gốc: " + source + ")"
+                : "Chưa xác minh thời lượng kinh nghiệm";
+        }
+        const periods = details && Array.isArray(details.SourcePeriods)
+            ? details.SourcePeriods.map(analysisDisplayText).filter(Boolean) : [];
+        const precision = details && details.DatePrecision;
+        // Old snapshots can still carry source ranges without the new status.
+        const dated = (!status || status === "DATE_PERIODS") && periods.length > 0
+            && ["YEAR", "MIXED", "MONTH_OR_DAY"].includes(precision);
+        if (dated && ["YEAR", "MIXED"].includes(precision)) {
+            return years + " năm (theo quy ước khoảng chỉ ghi năm; chưa xác định thời lượng thực tế theo tháng/ngày)";
+        }
+        if (details && details.ActualDurationUnknown === true) {
+            return "Chưa xác định thời lượng kinh nghiệm từ CV";
+        }
+        // A legacy numeric zero can be the parser default, not a statement in CV.
+        if (years === 0 && !dated) return "Chưa xác minh thời lượng kinh nghiệm";
+        return years + " năm";
+    }
+
+
+    function renderAnalysisCertificates(values) {
+        const box = document.getElementById("resultCertificates");
+        box.textContent = "";
+        const certificates = (Array.isArray(values) ? values : [])
+            .map(analysisDisplayText).filter(Boolean);
+        if (!certificates.length) {
+            // An empty extraction does not prove that the person owns no certificate.
+            box.textContent = "Không tìm thấy thông tin";
+            return;
+        }
+        const list = document.createElement("div");
+        list.className = "certificate-list";
+        for (const value of certificates) {
+            const chip = document.createElement("span");
+            chip.className = "certificate-chip";
+            chip.textContent = value;
+            list.appendChild(chip);
+        }
+        box.appendChild(list);
+    }
+
+
+    function renderAnalysisSkills(data) {
+        const box = document.getElementById("resultSkills");
+        const skills = (Array.isArray(data.KyNang) ? data.KyNang : []).map(analysisDisplayText).filter(Boolean);
+        const found = Array.from(new Set(skills)).join("\n") || "Không tìm thấy thông tin";
+        box.textContent = found;
+        box.style.whiteSpace = "pre-wrap";
+        box.style.lineHeight = "1.7";
+    }
+
+
+    function renderAnalysisCertificateResult(data) {
+        renderAnalysisCertificates(data.ChungChi);
+        if (data.UserSummaryEdited === true) return;
+        const source = (Array.isArray(data.ChungChiHienThi) ? data.ChungChiHienThi : []).map(analysisDisplayText).filter(Boolean);
+        if (!source.length) return;
+        const box = document.getElementById("resultCertificates");
+        const note = document.createElement("div");
+        note.style.whiteSpace = "pre-line";
+        note.textContent = "\nNội dung nguyên văn mục chứng chỉ (không đồng nghĩa đã có chứng chỉ):\n" + source.join("\n");
+        box.appendChild(note);
+    }
+
+
+    function renderAnalysisLanguages(values) {
+        const box = document.getElementById("resultLanguages");
+        const languages = (Array.isArray(values) ? values : []).map(value => {
+            if (typeof value === "string") return value.trim();
+            if (!value || typeof value !== "object" || Array.isArray(value)) return "";
+            const name = analysisDisplayText(value.Ten);
+            const level = analysisDisplayText(value.TrinhDo);
+            const evidence = analysisDisplayText(value.BangChung);
+            return name ? name + (level ? ": " + level : " — Chưa xác định trình độ")
+                + (evidence ? "\nNội dung gốc: " + evidence : "") : "";
+        }).filter(Boolean);
+        box.textContent = languages.join("\n") || "Không tìm thấy thông tin";
+        box.style.whiteSpace = "pre-line";
+    }
+
+
+    function renderAnalysisWarnings(data) {
+        const box = document.getElementById("resultWarnings");
+        const warnings = (Array.isArray(data.FieldValidationWarnings) ? data.FieldValidationWarnings : [])
+            .map(value => typeof value === "string" ? value.trim()
+                : (value && typeof value === "object" ? analysisDisplayText(value.Message)
+                    + (analysisDisplayText(value.Source) ? "\nNội dung gốc: " + analysisDisplayText(value.Source) : "") : ""))
+            .filter(Boolean);
+        const experienceWarnings = data.KinhNghiemDanhGia && data.KinhNghiemDanhGia.Warnings;
+        if (Array.isArray(experienceWarnings)) warnings.push(...experienceWarnings.map(analysisDisplayText).filter(Boolean));
+        if (data.IndustryNeedsConfirmation === true) {
+            warnings.push("Ngành nghề là kết quả suy luận hoặc chưa đủ bằng chứng; cần bạn kiểm tra, không phải thông tin được xác nhận từ CV.");
+        }
+        const pdf = data.PDFExtraction;
+        if (pdf && typeof pdf === "object" && !Array.isArray(pdf)) {
+            if (pdf.Complete === false) warnings.push("Chưa đọc được đầy đủ nội dung PDF; không dùng kết quả này để khẳng định CV đã được phân tích đầy đủ.");
+            const pages = Array.isArray(pdf.Pages) ? pdf.Pages : [];
+            if ((Array.isArray(pdf.Warnings) && pdf.Warnings.length)
+                || pages.some(page => page && Array.isArray(page.Warnings) && page.Warnings.length)) {
+                warnings.push("Hệ thống có thể mắc lỗi, hãy kiểm tra và sửa lại những thông tin quan trọng.");
+            }
+        }
+        box.textContent = warnings.length
+            ? "Thông tin cần kiểm tra lại:\n" + Array.from(new Set(warnings)).join("\n") : "";
+        box.hidden = warnings.length === 0;
+    }
+
+
+    async function analyzeCV() {
+
+        if (summaryBusy || summaryEditing) return;
+
+        const token = getToken();
+
+        const select =
+            document.getElementById(
+                "cvSelect"
+            );
+
+        const button =
+            document.getElementById(
+                "analyzeButton"
+            );
+
+        const cvID = selectedAnalysisCVID();
+
+
+        if (!token) {
+
+            showMessage(
+                "Bạn chưa đăng nhập.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        if (!cvID) {
+
+            showMessage(
+                "Vui lòng chọn CV cần phân tích.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        try {
+
+            // A failed analysis of another file must not leave the old CV visible.
+            clearAnalysisSummary();
+            summaryBusy = true;
+            updateSummaryControls();
+
+            button.disabled = true;
+
+            button.textContent =
+                "Đang phân tích...";
+
+
+            const response =
+                await fetch(
+                    `/api/cv/${cvID}/phan-tich`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            Authorization:
+                                "Bearer " + token
+                        }
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            if (
+                !response.ok ||
+                !result.success
+            ) {
+
+                throw new Error(
+                    result.message ||
+                    "Không thể phân tích CV"
+                );
+
+            }
+
+
+            const data = result.data?.KetQua;
+            if (!data || typeof data !== "object" || Array.isArray(data)) {
+                throw new Error("Máy chủ chưa trả kết quả phân tích hợp lệ. Vui lòng kiểm tra lại CV.");
+            }
+
+
+            summaryBusy = false;
+            if (selectedAnalysisCVID() === Number(cvID) && await reloadSummary()
+                && summaryState?.Status === "FRESH") {
+                showMessage(summaryState.DaChinhSua
+                    ? "Đã phân tích lại CV. Tóm tắt vẫn giữ các chỉnh sửa bạn đã lưu."
+                    : result.message || "Phân tích CV thành công.", "success");
+            }
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            showMessage(
+                error.message ||
+                "Có lỗi khi phân tích CV.",
+                "error"
+            );
+
+
+        } finally {
+
+            summaryBusy = false;
+            updateSummaryControls();
+            button.disabled = false;
+
+            button.textContent =
+                "✦ Phân tích AI";
+
+        }
+
+    }
+
+
+
+        async function logoutCandidate() {
+
+            const confirmed =
+                window.confirm(
+                    "B\u1ea1n c\u00f3 ch\u1eafc mu\u1ed1n \u0111\u0103ng xu\u1ea5t kh\u1ecfi t\u00e0i kho\u1ea3n?"
+                );
+
+            if (!confirmed) {
+                return;
+            }
+
+            const accessToken =
+                localStorage.getItem(
+                    "access_token"
+                );
+
+            const refreshToken =
+                localStorage.getItem(
+                    "refresh_token"
+                );
+
+            try {
+
+                if (
+                    accessToken
+                    &&
+                    refreshToken
+                ) {
+
+                    await fetch(
+                        "/logout",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json",
+
+                                Authorization:
+                                    "Bearer "
+                                    +
+                                    accessToken
+                            },
+
+                            body: JSON.stringify({
+                                RefreshToken:
+                                    refreshToken
+                            })
+                        }
+                    );
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Khong the thu hoi refresh token:",
+                    error
+                );
+
+            } finally {
+
+                localStorage.removeItem(
+                    "access_token"
+                );
+
+                localStorage.removeItem(
+                    "refresh_token"
+                );
+
+                localStorage.removeItem(
+                    "user"
+                );
+
+                window.location.replace("/");
+            }
+        }
+
+
+    function loadUserInfo() {
+
+        const userRaw =
+            localStorage.getItem(
+                "user"
+            );
+
+
+        if (!userRaw) return;
+
+
+        try {
+
+            const user =
+                JSON.parse(
+                    userRaw
+                );
+
+
+            const hoTen =
+                user.HoTen ||
+                user.Email ||
+                "Người dùng";
+
+
+            const vaiTro =
+                user.VaiTro ||
+                "";
+
+
+            document
+                .getElementById(
+                    "userName"
+                )
+                .textContent =
+                hoTen;
+
+
+            const labels = {
+
+                UngVien:
+                    "Tài khoản ứng viên",
+
+                NhaTuyenDung:
+                    "Tài khoản nhà tuyển dụng",
+
+                Admin:
+                    "Tài khoản quản trị viên"
+
+            };
+
+
+            document
+                .getElementById(
+                    "userRole"
+                )
+                .textContent =
+                labels[vaiTro] ||
+                vaiTro ||
+                "Tài khoản";
+
+
+            const words =
+                hoTen
+                    .trim()
+                    .split(/\s+/);
+
+
+            let avatar;
+
+
+            if (
+                words.length >= 2
+            ) {
+
+                avatar =
+                    words[
+                        words.length - 2
+                    ].charAt(0)
+
+                    +
+
+                    words[
+                        words.length - 1
+                    ].charAt(0);
+
+            } else {
+
+                avatar =
+                    hoTen.charAt(0);
+
+            }
+
+
+            document
+                .getElementById(
+                    "userAvatar"
+                )
+                .textContent =
+                avatar.toUpperCase();
+
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    loadUserInfo();
+
+    loadCV();
+
+</script>
+
+
+<script id="messageUnreadBadgeScript">
+(function () {
+
+    const badge =
+        document.getElementById(
+            "messageUnreadBadge"
+        );
+
+    if (!badge) {
+        return;
+    }
+
+    window.loadMessageUnreadBadge =
+        async function () {
+
+            const token =
+                localStorage.getItem(
+                    "access_token"
+                );
+
+            if (!token) {
+                badge.textContent = "";
+                badge.classList.remove("show");
+                return;
+            }
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/tin-nhan/chua-doc/tong",
+                        {
+                            headers: {
+                                "Authorization":
+                                    "Bearer " + token
+                            }
+                        }
+                    );
+
+                const result =
+                    await response.json();
+
+                if (
+                    !response.ok ||
+                    !result.success
+                ) {
+                    return;
+                }
+
+                const totalUnread =
+                    Number(
+                        (
+                            result.data
+                            && result.data.TongTinChuaDoc
+                        ) || 0
+                    );
+
+                if (totalUnread > 0) {
+
+                    badge.textContent =
+                        totalUnread > 99
+                            ? "99+"
+                            : String(totalUnread);
+
+                    badge.classList.add(
+                        "show"
+                    );
+
+                } else {
+
+                    badge.textContent = "";
+                    badge.classList.remove(
+                        "show"
+                    );
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Khong tai duoc badge tin nhan:",
+                    error
+                );
+            }
+        };
+
+    window.loadMessageUnreadBadge();
+
+    if (!window.__messageBadgeInterval) {
+
+        window.__messageBadgeInterval =
+            setInterval(
+                window.loadMessageUnreadBadge,
+                15000
+            );
+    }
+
+})();
+</script>
+
+    <script src="/static/js/candidate_province_select.js"></script>
+<script src="/static/js/candidate_account.js"></script>
+    <script src="/static/js/candidate_notification_badge.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,396 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Nhà tuyển dụng - Hệ thống tuyển dụng</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/recruiter_sidebar.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/recruiter_dashboard.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="layout">
+
+    {% include 'shared/recruiter_sidebar.html' %}
+
+    <main class="main">
+
+        <!-- =====================================================
+             HEADER
+        ====================================================== -->
+        <header class="header">
+
+            <div class="header-left">
+                <div class="header-title">
+                    Dashboard Nhà tuyển dụng
+                </div>
+            </div>
+
+            {% include 'shared/recruiter_account.html' %}
+
+        </header>
+
+
+        <!-- =====================================================
+             CONTENT
+        ====================================================== -->
+        <section class="content">
+
+            <div class="breadcrumb">
+                Nhà tuyển dụng / Dashboard
+            </div>
+
+
+            <!-- =================================================
+                 WELCOME
+            ================================================== -->
+            <div class="page-heading">
+
+                <div>
+                    <h1>
+                        Xin chào,
+                        <span id="welcomeName">Nhà tuyển dụng</span>
+                    </h1>
+
+                    <p id="companyWelcome">
+                        Theo dõi hoạt động tuyển dụng của bạn.
+                    </p>
+                </div>
+
+                <a
+                    href="/nha-tuyen-dung/dang-tin-page"
+                    class="btn-primary"
+                >
+                    <span class="btn-plus">+</span>
+                    Đăng tin tuyển dụng
+                </a>
+
+            </div>
+
+
+            <div
+                id="dashboardMessage"
+                class="dashboard-message"
+                role="status"
+            ></div>
+
+            <section id="personalRecruiterSetup" class="personal-recruiter-setup" hidden>
+                <div>
+                    <strong>Tuyển dụng cá nhân</strong>
+                    <p id="personalRecruiterSetupStatus"></p>
+                </div>
+                <a href="/nha-tuyen-dung/onboarding-page" class="btn-small">Thiết lập công ty (tùy chọn)</a>
+            </section>
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+            <div class="overview-grid">
+
+                <!-- TỔNG TIN TUYỂN DỤNG -->
+                <section class="job-stat-card">
+
+                    <div class="job-stat-header">
+
+                        <div>
+                            <div class="stat-label">
+                                Tổng số tin tuyển dụng
+                            </div>
+
+                            <div
+                                id="statTotalJobs"
+                                class="stat-main-number"
+                            >
+                                0
+                            </div>
+                        </div>
+
+                        <div class="stat-icon blue">
+                            &#128188;
+                        </div>
+
+                    </div>
+
+
+                    <div class="job-status-grid">
+
+                        <a
+                            href="/nha-tuyen-dung/viec-lam-page?trang_thai=DANG_TUYEN"
+                            data-dashboard-job-list data-job-status="DANG_TUYEN"
+                            class="job-status-item"
+                        >
+                            <div class="status-dot active"></div>
+
+                            <div>
+                                <span>Đang tuyển</span>
+
+                                <strong id="statActiveJobs">
+                                    0
+                                </strong>
+                            </div>
+                        </a>
+
+
+                        <a
+                            href="/nha-tuyen-dung/viec-lam-page?trang_thai=TAM_DUNG"
+                            data-dashboard-job-list data-job-status="TAM_DUNG"
+                            class="job-status-item"
+                        >
+                            <div class="status-dot paused"></div>
+
+                            <div>
+                                <span>Tạm dừng</span>
+
+                                <strong id="statPausedJobs">
+                                    0
+                                </strong>
+                            </div>
+                        </a>
+
+
+                        <a
+                            href="/nha-tuyen-dung/viec-lam-page?trang_thai=DA_KET_THUC"
+                            data-dashboard-job-list data-job-status="DA_KET_THUC"
+                            class="job-status-item"
+                        >
+                            <div class="status-dot ended"></div>
+
+                            <div>
+                                <span>Đã kết thúc</span>
+
+                                <strong id="statEndedJobs">
+                                    0
+                                </strong>
+                            </div>
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- TỔNG ỨNG VIÊN -->
+                <a
+                    href="/nha-tuyen-dung/ung-vien-page"
+                    class="small-stat-card"
+                >
+                    <div class="small-stat-content">
+
+                        <div class="stat-label">
+                            Tổng ứng viên
+                        </div>
+
+                        <div
+                            id="statTotalCandidates"
+                            class="small-stat-number"
+                        >
+                            0
+                        </div>
+
+                        <div id="candidateScopeDescription" class="stat-description">
+                            Hồ sơ ứng tuyển bạn được quản lý
+                        </div>
+
+                    </div>
+
+                    <div class="stat-icon violet">
+                        &#128101;
+                    </div>
+                </a>
+
+
+                <!-- HỒ SƠ MỚI -->
+                <a
+                    href="/nha-tuyen-dung/ung-vien-page"
+                    class="small-stat-card"
+                >
+                    <div class="small-stat-content">
+
+                        <div class="stat-label">
+                            Hồ sơ mới
+                        </div>
+
+                        <div
+                            id="statNewCandidates"
+                            class="small-stat-number"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            Hồ sơ đang chờ xem xét
+                        </div>
+
+                    </div>
+
+                    <div class="stat-icon orange">
+                        &#128196;
+                    </div>
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 MAIN DASHBOARD GRID
+            ================================================== -->
+            <div class="dashboard-grid">
+
+                <!-- =============================================
+                     TIN TUYỂN DỤNG GẦN ĐÂY
+                ============================================== -->
+                <section class="panel recent-jobs-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Tin tuyển dụng gần đây</h2>
+
+                            <p id="recentJobsDescription">
+                                Các vị trí tuyển dụng mới nhất trong phạm vi của bạn.
+                            </p>
+                        </div>
+
+                        <a
+                            href="/nha-tuyen-dung/viec-lam-page"
+                            data-dashboard-job-list
+                            class="view-all"
+                        >
+                            Xem tất cả
+                            <span>&rarr;</span>
+                        </a>
+
+                    </div>
+
+                    <div
+                        id="recentJobs"
+                        class="recent-list"
+                    >
+                        <div class="dashboard-loading">
+                            Đang tải tin tuyển dụng...
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     THÔNG BÁO GẦN ĐÂY
+                ============================================== -->
+                <section class="panel notification-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Thông báo gần đây</h2>
+
+                            <p>
+                                Các cập nhật mới nhất dành cho bạn.
+                            </p>
+                        </div>
+
+                        <a
+                            href="/nha-tuyen-dung/thong-bao-page"
+                            class="view-all"
+                        >
+                            Xem tất cả
+                        </a>
+
+                    </div>
+
+                    <div
+                        id="recentNotifications"
+                        class="notification-list"
+                    >
+                        <div class="dashboard-loading">
+                            Đang tải thông báo...
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 HỒ SƠ ỨNG VIÊN MỚI
+            ================================================== -->
+            <section class="panel candidates-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Hồ sơ ứng viên mới</h2>
+
+                        <p>
+                            Những hồ sơ ứng tuyển mới nhất cần bạn quan tâm.
+                        </p>
+                    </div>
+
+                    <a
+                        href="/nha-tuyen-dung/ung-vien-page"
+                        class="view-all"
+                    >
+                        Xem tất cả
+                        <span>&rarr;</span>
+                    </a>
+
+                </div>
+
+
+                <div class="candidate-table-wrap">
+
+                    <table class="candidate-table">
+
+                        <thead>
+                        <tr>
+                            <th>Ứng viên</th>
+                            <th>Vị trí ứng tuyển</th>
+                            <th>Ngày ứng tuyển</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="recentCandidates">
+
+                        <tr>
+                            <td colspan="5">
+                                <div class="dashboard-loading">
+                                    Đang tải hồ sơ ứng viên...
+                                </div>
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/datetime_utils.js') }}"></script>
+<script
+    src="{{ url_for('static', filename='js/recruiter_dashboard.js') }}"
+></script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin công ty - Hệ thống tuyển dụng</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_sidebar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_company.css') }}">
+    <script defer src="{{ url_for('static', filename='js/recruiter_company.js') }}"></script>
+</head>
+<body class="recruiter-company-page">
+<div class="layout">
+    {% include 'shared/recruiter_sidebar.html' %}
+    <main class="main">
+        <header class="header">
+            <div class="header-title">Thông tin doanh nghiệp</div>
+            {% include 'shared/recruiter_account.html' %}
+        </header>
+        <section class="content">
+            <div class="breadcrumb">Nhà tuyển dụng / Thông tin công ty</div>
+            <div class="page-heading">
+                <div>
+                    <h1>Thông tin công ty</h1>
+                    <p>Thông tin doanh nghiệp mà bạn đang tham gia.</p>
+                </div>
+            </div>
+
+            <div id="companyLoading" class="company-state" role="status" aria-live="polite">
+                <span class="company-loading-mark" aria-hidden="true">···</span>
+                <h2>Đang tải thông tin công ty...</h2>
+                <p>Vui lòng đợi trong giây lát.</p>
+            </div>
+            <div id="companyError" class="company-state company-error" role="alert" hidden>
+                <h2 id="companyErrorTitle">Không thể tải thông tin công ty</h2>
+                <p id="companyErrorMessage"></p>
+                <button type="button" id="companyRetryButton" class="company-retry">Thử lại</button>
+            </div>
+
+            <div id="companyDetails" aria-busy="true" hidden>
+                <section class="company-summary" aria-labelledby="companyName">
+                    <div class="company-logo">
+                        <span id="companyLogoFallback" aria-hidden="true">CT</span>
+                        <img id="companyLogo" alt="" referrerpolicy="no-referrer" hidden>
+                    </div>
+                    <div class="company-summary-info">
+                        <div class="company-summary-heading">
+                            <h2 id="companyName">Chưa cập nhật</h2>
+                            <span id="companyVerificationBadge" class="company-badge">Chưa cập nhật</span>
+                        </div>
+                        <p class="company-tax-number">Mã số thuế: <span id="companyTaxNumber">Chưa cập nhật</span></p>
+                        <span id="companyAdminBadge" class="company-admin-badge" hidden>Quản trị viên công ty</span>
+                    </div>
+                </section>
+
+                <div class="company-information-grid">
+                    <section class="company-panel" aria-labelledby="companyGeneralHeading">
+                        <div class="company-panel-heading">
+                            <span class="company-panel-icon" aria-hidden="true">▦</span>
+                            <div>
+                                <h2 id="companyGeneralHeading">Thông tin chung</h2>
+                                <p>Thông tin cơ bản của doanh nghiệp</p>
+                            </div>
+                        </div>
+                        <dl class="company-fields">
+                            <div><dt>Tên công ty</dt><dd id="companyGeneralName">Chưa cập nhật</dd></div>
+                            <div><dt>Mã số thuế</dt><dd id="companyGeneralTaxNumber">Chưa cập nhật</dd></div>
+                            <div><dt>Lĩnh vực</dt><dd id="companyIndustry">Chưa cập nhật</dd></div>
+                            <div><dt>Quy mô</dt><dd id="companySize">Chưa cập nhật</dd></div>
+                            <div><dt>Năm thành lập</dt><dd id="companyFoundedYear">Chưa cập nhật</dd></div>
+                        </dl>
+                    </section>
+
+                    <section class="company-panel" aria-labelledby="companyContactHeading">
+                        <div class="company-panel-heading">
+                            <span class="company-panel-icon" aria-hidden="true">↗</span>
+                            <div>
+                                <h2 id="companyContactHeading">Liên hệ</h2>
+                                <p>Các kênh liên hệ của công ty</p>
+                            </div>
+                        </div>
+                        <dl class="company-fields">
+                            <div><dt>Địa chỉ</dt><dd id="companyAddress">Chưa cập nhật</dd></div>
+                            <div><dt>Email</dt><dd id="companyEmail">Chưa cập nhật</dd></div>
+                            <div><dt>Số điện thoại</dt><dd id="companyPhone">Chưa cập nhật</dd></div>
+                            <div><dt>Website</dt><dd id="companyWebsite">Chưa cập nhật</dd></div>
+                        </dl>
+                    </section>
+                </div>
+
+                <section class="company-panel company-about" aria-labelledby="companyAboutHeading">
+                    <div class="company-panel-heading">
+                        <span class="company-panel-icon" aria-hidden="true">≡</span>
+                        <div>
+                            <h2 id="companyAboutHeading">Giới thiệu công ty</h2>
+                            <p>Tìm hiểu về doanh nghiệp của bạn</p>
+                        </div>
+                    </div>
+                    <p id="companyDescription" class="company-description">Chưa cập nhật</p>
+                </section>
+            </div>
+            <noscript><p class="company-state">Vui lòng bật JavaScript để xem thông tin công ty.</p></noscript>
+        </section>
+    </main>
+</div>
+</body>
+</html>

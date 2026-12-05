@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+{% set is_mine = jobs_scope|default('company') == 'mine' %}
+{% set jobs_page_title = 'Tin của tôi' if is_mine else 'Tin tuyển dụng' %}
+<html lang="vi">
+<head>
+    <link rel="stylesheet" href="/static/css/matching_display.css">
+    <script src="/static/js/matching_display.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ jobs_page_title }} - Hệ thống tuyển dụng</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_sidebar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_jobs.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vietnam_date_input.css') }}">
+    <script defer src="{{ url_for('static', filename='js/datetime_utils.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/vietnam_date_input.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/recruiter_job_certificates.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/recruiter_jobs.js') }}"></script>
+</head>
+<body class="recruiter-jobs-page" data-jobs-scope="{{ 'mine' if is_mine else 'company' }}">
+<div class="layout">
+    {% include 'shared/recruiter_sidebar.html' %}
+    <main class="main">
+        <header class="header">
+            <div class="header-title">Quản lý tuyển dụng</div>
+            {% include 'shared/recruiter_account.html' %}
+        </header>
+        <section class="content">
+            <div id="jobsBreadcrumb" class="breadcrumb">Nhà tuyển dụng / {{ jobs_page_title }}</div>
+            <div class="page-heading jobs-heading">
+                <div>
+                    <h1 id="jobsPageTitle">{{ jobs_page_title }}</h1>
+                    <p id="jobsPageDescription">{{ 'Theo dõi và quản lý các tin tuyển dụng do bạn đăng.' if is_mine else 'Theo dõi và quản lý các vị trí tuyển dụng của công ty bạn.' }}</p>
+                    <div id="companyName" class="jobs-company" hidden></div>
+                </div>
+                <button type="button" id="createJobButton" class="btn-primary" disabled>+ Đăng tin tuyển dụng</button>
+            </div>
+
+            <div id="pageMessage" class="jobs-notice" role="status" aria-live="polite" hidden></div>
+            <div id="candidateSessionMessage" class="jobs-notice" role="status" aria-live="polite" hidden></div>
+            <p id="permissionNote" class="jobs-permission-note" hidden>Bạn chỉ có thể quản lý tin do mình đăng. Quyền thao tác sẽ được kiểm tra khi bạn gửi thay đổi.</p>
+
+            <div id="jobsStats" class="jobs-stats" aria-label="{{ 'Thống kê tin do bạn đăng' if is_mine else 'Thống kê tin của công ty' }}">
+                <button type="button" class="jobs-stat is-selected" data-filter="ALL" aria-pressed="true" disabled>
+                    <span class="jobs-stat-icon blue" aria-hidden="true">▤</span>
+                    <span class="jobs-stat-label">Tổng số tin</span>
+                    <strong class="jobs-stat-value" id="statTotal">—</strong>
+                    <small id="statTotalDescription">{{ 'Tất cả tin do bạn đăng' if is_mine else 'Tất cả tin của công ty' }}</small>
+                </button>
+                <button type="button" class="jobs-stat" data-filter="DANG_TUYEN" aria-pressed="false" disabled>
+                    <span class="jobs-stat-icon green" aria-hidden="true">↗</span>
+                    <span class="jobs-stat-label">Đang tuyển</span>
+                    <strong class="jobs-stat-value" id="statActive">—</strong>
+                    <small>{{ 'Tin đang ở trạng thái đang tuyển' if is_mine else 'Đang mở và còn hạn' }}</small>
+                </button>
+                <button type="button" class="jobs-stat" data-filter="TAM_DUNG" aria-pressed="false" disabled>
+                    <span class="jobs-stat-icon amber" aria-hidden="true">Ⅱ</span>
+                    <span class="jobs-stat-label">Tạm dừng</span>
+                    <strong class="jobs-stat-value" id="statPaused">—</strong>
+                    <small>{{ 'Tin đang ở trạng thái tạm dừng' if is_mine else 'Tạm ngưng và còn hạn' }}</small>
+                </button>
+                <button type="button" class="jobs-stat" data-filter="DA_KET_THUC" aria-pressed="false" disabled>
+                    <span class="jobs-stat-icon slate" aria-hidden="true">✓</span>
+                    <span class="jobs-stat-label">Đã kết thúc</span>
+                    <strong class="jobs-stat-value" id="statEnded">—</strong>
+                    <small>Đã đóng hoặc hết hạn</small>
+                </button>
+            </div>
+
+            <div class="jobs-toolbar">
+                <label class="jobs-search" for="jobSearch">
+                    <span>Tìm tin tuyển dụng</span>
+                    <input type="search" id="jobSearch" placeholder="Tiêu đề, ngành nghề, địa điểm..." disabled>
+                </label>
+                <label class="jobs-filter" for="statusFilter">
+                    <span>Trạng thái</span>
+                    <select id="statusFilter" disabled>
+                        <option value="ALL">Tất cả</option>
+                        <option value="DANG_TUYEN">Đang tuyển</option>
+                        <option value="TAM_DUNG">Tạm dừng</option>
+                        <option value="DA_KET_THUC">Đã kết thúc</option>
+                    </select>
+                </label>
+                <button type="button" id="reloadJobsButton" class="jobs-button" disabled>Tải lại</button>
+            </div>
+            <div class="jobs-list-header">
+                <h2>Danh sách tin tuyển dụng</h2>
+                <p id="resultsSummary" aria-live="polite">Đang xác định hồ sơ Nhà tuyển dụng của bạn...</p>
+            </div>
+            <div id="jobsList" class="jobs-list" aria-busy="true">
+                <div class="jobs-state"><h3>Đang tải tin tuyển dụng</h3><p>Vui lòng đợi trong giây lát.</p></div>
+            </div>
+            <noscript><p class="jobs-notice error">Vui lòng bật JavaScript để xem và quản lý tin tuyển dụng.</p></noscript>
+        </section>
+    </main>
+</div>
+
+<dialog id="jobDialog" class="jobs-dialog" aria-labelledby="jobDialogTitle" aria-describedby="jobDialogDescription">
+    <form id="jobForm" class="jobs-form" novalidate>
+        <div class="jobs-dialog-header">
+            <div>
+                <h2 id="jobDialogTitle">Đăng tin tuyển dụng</h2>
+                <p id="jobDialogDescription">Tin tuyển dụng được đăng cho công ty bạn đang tham gia.</p>
+            </div>
+            <button type="button" class="jobs-icon-button" data-close-dialog aria-label="Đóng form">×</button>
+        </div>
+        <div id="formMessage" class="jobs-notice" role="alert" hidden></div>
+        <fieldset id="jobFields" class="jobs-form-grid">
+            <label class="jobs-field jobs-field-wide">
+                <span>Tiêu đề <span aria-hidden="true">*</span></span>
+                <input name="TieuDe" required autocomplete="off" placeholder="Ví dụ: Lập trình viên Python Flask">
+            </label>
+            <label class="jobs-field">
+                <span>Ngành nghề</span>
+                <select name="NganhNgheID"><option value="">Chưa chọn ngành nghề</option></select>
+                <small id="industryHelp" aria-live="polite"></small>
+            </label>
+            <label class="jobs-field">
+                <span>Địa điểm làm việc <span aria-hidden="true">*</span></span>
+                <input name="DiaDiem" required maxlength="255" aria-describedby="editWorkplaceHelp editWorkplaceError" placeholder="Ví dụ: Cầu Giấy, Hà Nội">
+                <small id="editWorkplaceHelp">Nơi làm việc thực tế của tin; không tự lấy địa chỉ trụ sở công ty.</small>
+                <small id="editWorkplaceError" class="job-field-error" role="alert" hidden></small>
+            </label>
+            <label class="jobs-field">
+                <span>Hình thức làm việc</span>
+                <select name="HinhThucLamViec">
+                    <option value="ToanThoiGian">Toàn thời gian</option>
+                    <option value="BanThoiGian">Bán thời gian</option>
+                    <option value="ThucTap">Thực tập</option>
+                    <option value="TuXa">Từ xa</option>
+                </select>
+            </label>
+            <label class="jobs-field">
+                <span>Số lượng tuyển <span aria-hidden="true">*</span></span>
+                <input name="SoLuongTuyen" type="number" min="1" step="1" value="1" required>
+            </label>
+            <div class="jobs-field">
+                <label for="editDeadlineDisplay" class="vietnam-date-label">Hạn ứng tuyển <span aria-hidden="true">*</span></label>
+                <input id="editDeadline" name="HanUngTuyen" type="hidden" required aria-describedby="editDeadlineHelp editDeadlineServerError">
+                <small id="editDeadlineHelp">Bắt buộc nhập dd/mm/yyyy hoặc chọn bằng lịch. Khi lưu, hạn ứng tuyển phải từ hôm nay trở đi.</small>
+                <small id="editDeadlineServerError" class="job-field-error" role="alert" hidden></small>
+            </div>
+            <label class="jobs-field">
+                <span>Kinh nghiệm tối thiểu (năm)</span>
+                <input name="KinhNghiemToiThieu" type="number" min="0" max="99.99" step="0.01" aria-describedby="editExperienceHelp editExperienceError" placeholder="Ví dụ: 0,5 năm = 6 tháng">
+                <small id="editExperienceHelp">Để trống khi chưa xác định; nhập 0 nếu không yêu cầu kinh nghiệm. Có thể nhập 0,5 năm cho 6 tháng. Khi ô nhập và nội dung yêu cầu mâu thuẫn, hãy sửa cho thống nhất; hệ thống không tự chọn nguồn. Số 0 trong tin cũ có thể từng được điền mặc định; vui lòng kiểm tra lại yêu cầu thực tế trước khi lưu.</small>
+                <small id="editExperienceError" class="job-field-error" role="alert" hidden></small>
+            </label>
+            <label class="jobs-field jobs-field-wide">
+                <span>Mức lương</span>
+                <input name="MucLuongHienThi" maxlength="200" placeholder="Ví dụ: 15 - 20 triệu / Thỏa thuận / Theo năng lực">
+                <small>Nhà tuyển dụng có thể nhập khoảng lương hoặc các hình thức như "Thỏa thuận", "Theo năng lực".</small>
+            </label>
+            <label class="jobs-field jobs-field-wide">
+                <span>Trình độ tối thiểu</span>
+                <input name="TrinhDoToiThieu" placeholder="Ví dụ: Đại học">
+                <small>Ghi bậc bằng cấp nếu có yêu cầu. Chuyên ngành được ghi riêng trong nội dung yêu cầu; không suy bậc bằng cấp từ chuyên ngành.</small>
+            </label>
+            <label class="jobs-field jobs-field-wide">
+                <span>Mô tả công việc</span>
+                <textarea name="MoTa" rows="4"></textarea>
+            </label>
+            <label class="jobs-field jobs-field-wide">
+                <span>Yêu cầu ứng viên</span>
+                <textarea name="YeuCau" rows="4"></textarea>
+            </label>
+            <label class="jobs-field jobs-field-wide">
+                <span>Quyền lợi</span>
+                <textarea name="QuyenLoi" rows="3"></textarea>
+            </label>
+            <div class="jobs-field jobs-field-wide job-certificates">
+                <label for="editCertificateDraft">Chứng chỉ yêu cầu <small>(không bắt buộc)</small></label>
+                <div class="job-certificate-entry">
+                    <input id="editCertificateDraft" maxlength="200" list="editCertificateExamples" autocomplete="off" aria-describedby="editCertificateHelp editCertificateError" placeholder="Ví dụ: TOEIC, IELTS, AWS Certified Developer">
+                    <button id="editCertificateAdd" type="button" class="jobs-button">Thêm</button>
+                </div>
+                <datalist id="editCertificateExamples"><option value="TOEIC"><option value="IELTS"><option value="AWS Certified Developer"></datalist>
+                <small id="editCertificateHelp">Chọn gợi ý hoặc nhập tên rồi nhấn Thêm/Enter. Tối đa 20 chứng chỉ; được lưu cùng phần yêu cầu ứng viên.</small>
+                <ul id="editCertificateList" class="job-certificate-list" aria-label="Chứng chỉ đã thêm"></ul>
+                <small id="editCertificateError" class="job-field-error" role="alert" hidden></small>
+            </div>
+        </fieldset>
+        <div class="jobs-dialog-footer">
+            <button type="button" class="jobs-button" data-close-dialog>Hủy</button>
+            <button type="submit" class="jobs-button primary" id="saveJobButton">Đăng tin tuyển dụng</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="jobDetailDialog" class="jobs-dialog jobs-detail-dialog" aria-labelledby="jobDetailDialogTitle">
+    <div class="jobs-detail-content">
+        <div class="jobs-dialog-header">
+            <h2 id="jobDetailDialogTitle">Chi tiết bài tuyển dụng</h2>
+            <button type="button" class="jobs-icon-button" data-close-job-detail aria-label="Đóng chi tiết bài tuyển dụng" autofocus>×</button>
+        </div>
+        <div id="jobDetailContent"></div>
+        <div class="jobs-dialog-footer">
+            <button type="button" class="jobs-button" data-close-job-detail>Đóng</button>
+        </div>
+    </div>
+</dialog>
+<dialog id="suitableCandidateAnalysisDialog" class="jobs-dialog jobs-analysis-dialog" aria-labelledby="suitableCandidateAnalysisTitle">
+    <div class="jobs-detail-content">
+        <div class="jobs-dialog-header">
+            <h2 id="suitableCandidateAnalysisTitle">Phân tích CV ứng viên</h2>
+            <button type="button" class="jobs-icon-button" data-close-candidate-analysis aria-label="Đóng phân tích CV ứng viên" autofocus>×</button>
+        </div>
+        <div id="suitableCandidateAnalysisStatus" class="jobs-notice" role="status" aria-live="polite" hidden></div>
+        <div id="suitableCandidateAnalysisContent" aria-live="polite" aria-busy="false"></div>
+        <div class="jobs-dialog-footer">
+            <button type="button" class="jobs-button" data-reload-candidate-analysis>Đọc lại kết quả đã lưu</button>
+            <button type="button" class="jobs-button" data-close-candidate-analysis>Đóng</button>
+        </div>
+    </div>
+</dialog>
+</body>
+</html>

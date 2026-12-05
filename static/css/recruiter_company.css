@@ -1,0 +1,316 @@
+.recruiter-company-page [hidden] {
+    display: none !important;
+}
+
+.recruiter-company-page .main,
+.recruiter-company-page .content,
+.recruiter-company-page .company-summary-info {
+    min-width: 0;
+}
+
+.recruiter-company-page .page-heading p {
+    line-height: 1.65;
+}
+
+.recruiter-company-page .company-summary,
+.recruiter-company-page .company-panel,
+.recruiter-company-page .company-state {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
+}
+
+.recruiter-company-page .company-summary {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 28px;
+    border-top: 3px solid #3b82f6;
+}
+
+.recruiter-company-page .company-logo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 29px;
+    font-weight: 750;
+}
+
+.recruiter-company-page .company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+}
+
+.recruiter-company-page .company-summary-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.recruiter-company-page .company-summary h2 {
+    font-size: 23px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.recruiter-company-page .company-badge,
+.recruiter-company-page .company-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 6px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.recruiter-company-page .company-badge.verified {
+    border-color: #bbf7d0;
+    background: #ecfdf5;
+    color: #15803d;
+}
+
+.recruiter-company-page .company-badge.pending {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #a16207;
+}
+
+.recruiter-company-page .company-badge.rejected {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.recruiter-company-page .company-tax-number {
+    margin-top: 10px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.recruiter-company-page .company-tax-number span {
+    color: #334155;
+    font-weight: 550;
+}
+
+.recruiter-company-page .company-admin-badge {
+    margin-top: 12px;
+    border-color: #dbeafe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.recruiter-company-page .company-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.recruiter-company-page .company-panel {
+    min-width: 0;
+    padding: 24px;
+}
+
+.recruiter-company-page .company-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.recruiter-company-page .company-panel-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 22px;
+}
+
+.recruiter-company-page .company-panel-heading h2 {
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.recruiter-company-page .company-panel-heading p {
+    margin-top: 4px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.recruiter-company-page .company-fields > div {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 16px;
+    padding: 15px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.recruiter-company-page .company-fields > div:first-child {
+    padding-top: 0;
+}
+
+.recruiter-company-page .company-fields > div:not(:last-child) {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.recruiter-company-page .company-fields > div:last-child {
+    padding-bottom: 0;
+}
+
+.recruiter-company-page .company-fields dt {
+    color: #64748b;
+}
+
+.recruiter-company-page .company-fields dd {
+    min-width: 0;
+    color: #0f172a;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.recruiter-company-page .company-fields a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.recruiter-company-page .company-fields a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.recruiter-company-page .company-description {
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.recruiter-company-page .company-state {
+    padding: 46px 24px;
+    text-align: center;
+}
+
+.recruiter-company-page .company-loading-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+    border-radius: 15px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+.recruiter-company-page .company-state h2 {
+    margin-bottom: 8px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.recruiter-company-page .company-state p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.recruiter-company-page .company-error {
+    border-color: #fecaca;
+}
+
+.recruiter-company-page .company-retry {
+    margin-top: 20px;
+    padding: 10px 18px;
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease;
+}
+
+.recruiter-company-page .company-retry:hover:not(:disabled) {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.recruiter-company-page button:focus-visible,
+.recruiter-company-page a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+    .recruiter-company-page .company-information-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .recruiter-company-page .header-title {
+        font-size: 16px;
+    }
+
+    .recruiter-company-page .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .recruiter-company-page .company-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .recruiter-company-page .company-summary h2 {
+        font-size: 20px;
+    }
+
+    .recruiter-company-page .company-logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .recruiter-company-page .company-panel {
+        padding: 20px;
+    }
+
+    .recruiter-company-page .company-fields > div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

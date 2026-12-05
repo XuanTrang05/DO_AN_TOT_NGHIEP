@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yêu cầu tham gia - Hệ thống tuyển dụng</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_sidebar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter_join_requests.css') }}">
+    <script defer src="{{ url_for('static', filename='js/datetime_utils.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/recruiter_join_requests.js') }}"></script>
+</head>
+<body class="recruiter-join-requests-page">
+<div class="layout">
+    {% include 'shared/recruiter_sidebar.html' %}
+    <main class="main">
+        <header class="header">
+            <div class="header-title">Yêu cầu tham gia</div>
+            {% include 'shared/recruiter_account.html' %}
+        </header>
+        <section class="content">
+            <div class="breadcrumb">Nhà tuyển dụng / Yêu cầu tham gia</div>
+            <div class="page-heading">
+                <div>
+                    <h1>Yêu cầu tham gia</h1>
+                    <p>Xem và xử lý các nhà tuyển dụng đang yêu cầu tham gia công ty.</p>
+                    <div id="joinCompanyName" class="join-requests-company-name" hidden></div>
+                </div>
+                <button type="button" id="joinReloadButton" class="join-requests-button join-requests-button-secondary">Tải lại</button>
+            </div>
+
+            <div id="joinSuccess" class="join-requests-notice join-requests-notice-success" role="status" aria-live="polite" hidden></div>
+            <div id="joinLoading" class="join-requests-state" role="status" aria-live="polite">
+                <span class="join-requests-loading-mark" aria-hidden="true">···</span>
+                <h2>Đang tải yêu cầu tham gia...</h2>
+            </div>
+            <div id="joinError" class="join-requests-state join-requests-state-error" role="alert" hidden>
+                <h2 id="joinErrorTitle">Không thể tải yêu cầu tham gia</h2>
+                <p id="joinErrorMessage"></p>
+                <button type="button" id="joinRetryButton" class="join-requests-button join-requests-button-secondary">Thử lại</button>
+            </div>
+
+            <div id="joinData" aria-busy="true" hidden>
+                <section class="join-requests-stats" aria-label="Thống kê yêu cầu tham gia">
+                    <article class="join-requests-stat">
+                        <span>Yêu cầu chờ duyệt</span>
+                        <div><strong id="joinPendingTotal">0</strong><span>yêu cầu</span></div>
+                        <span class="join-requests-stat-icon" aria-hidden="true">✉</span>
+                    </article>
+                </section>
+
+                <section class="join-requests-panel" aria-labelledby="joinListHeading">
+                    <div class="join-requests-toolbar">
+                        <div>
+                            <h2 id="joinListHeading">Danh sách yêu cầu</h2>
+                            <p id="joinResultCount" aria-live="polite"></p>
+                        </div>
+                        <div class="join-requests-search">
+                            <label class="join-requests-sr-only" for="joinSearch">Tìm theo tên hoặc email</label>
+                            <span aria-hidden="true">⌕</span>
+                            <input type="search" id="joinSearch" placeholder="Tìm theo tên hoặc email..." autocomplete="off">
+                        </div>
+                    </div>
+                    <div id="joinEmpty" class="join-requests-empty" role="status" hidden>Không có yêu cầu tham gia đang chờ duyệt.</div>
+                    <div id="joinTableWrapper" class="join-requests-table-wrapper">
+                        <table class="join-requests-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nhà tuyển dụng</th>
+                                    <th scope="col">Liên hệ</th>
+                                    <th scope="col">Chức vụ</th>
+                                    <th scope="col">Ngày gửi</th>
+                                    <th scope="col">Trạng thái</th>
+                                    <th scope="col" class="join-requests-actions-heading">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="joinTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            <noscript><p class="join-requests-state">Vui lòng bật JavaScript để xem và xử lý yêu cầu tham gia công ty.</p></noscript>
+        </section>
+    </main>
+</div>
+
+<dialog id="joinActionDialog" class="join-requests-dialog" aria-labelledby="joinActionTitle" aria-describedby="joinActionDescription">
+    <div class="join-requests-dialog-heading">
+        <h2 id="joinActionTitle">Xác nhận thao tác</h2>
+        <button type="button" id="joinActionClose" class="join-requests-dialog-close" aria-label="Đóng hộp xác nhận">×</button>
+    </div>
+    <p id="joinActionDescription" class="join-requests-dialog-description"></p>
+    <p id="joinApproveNote" class="join-requests-approval-note" hidden>Thành viên được duyệt sẽ tham gia với quyền Thành viên thường.</p>
+    <div id="joinRejectFields" class="join-requests-reject-fields" hidden>
+        <label for="joinRejectReason">Lý do từ chối</label>
+        <textarea id="joinRejectReason" rows="4" placeholder="Nhập lý do từ chối nếu cần..." aria-describedby="joinRejectReasonHelp"></textarea>
+        <p id="joinRejectReasonHelp">Không bắt buộc. Tối đa 1.000 ký tự.</p>
+    </div>
+    <div id="joinActionError" class="join-requests-notice join-requests-notice-error" role="alert" hidden></div>
+    <div class="join-requests-dialog-actions">
+        <button type="button" id="joinActionCancel" class="join-requests-button join-requests-button-secondary">Không</button>
+        <button type="button" id="joinActionConfirm" class="join-requests-button join-requests-button-primary">Duyệt</button>
+    </div>
+</dialog>
+</body>
+</html>

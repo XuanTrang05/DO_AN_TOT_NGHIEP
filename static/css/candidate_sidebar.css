@@ -1,0 +1,348 @@
+/* =========================================================
+   CANDIDATE SIDEBAR - SHARED
+   ========================================================= */
+
+.candidate-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    width: 250px !important;
+    height: 100vh !important;
+
+    box-sizing: border-box !important;
+
+    padding: 22px 16px !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    background: #0f172a !important;
+    color: #ffffff !important;
+
+    z-index: 100 !important;
+
+    scrollbar-width: thin;
+    scrollbar-color:
+        rgba(148, 163, 184, 0.45)
+        transparent;
+}
+
+
+.candidate-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.candidate-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.candidate-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.38);
+    border-radius: 999px;
+}
+
+
+/* ================= LOGO ================= */
+
+.candidate-sidebar-logo {
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding:
+        0
+        10px
+        22px;
+
+    margin-bottom: 8px;
+
+    border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.10);
+}
+
+
+.candidate-sidebar-logo-text {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: 750;
+
+    line-height: 1.35;
+}
+
+
+/* ================= SECTION ================= */
+
+.candidate-sidebar-section {
+    margin:
+        24px
+        12px
+        9px;
+
+    color: #64748b;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+/* ================= NAV ================= */
+
+.candidate-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+.candidate-sidebar-item {
+    width: 100%;
+    min-height: 48px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding:
+        11px
+        13px;
+
+    border-radius: 8px;
+
+    color: #cbd5e1 !important;
+
+    text-decoration: none !important;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease;
+}
+
+
+.candidate-sidebar-item:hover {
+    background: #1e293b !important;
+    color: #ffffff !important;
+}
+
+
+.candidate-sidebar-item.active {
+    background: #2f6fed !important;
+    color: #ffffff !important;
+}
+
+
+.candidate-sidebar-icon {
+    width: 22px;
+    min-width: 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    font-size: 16px;
+
+    line-height: 1;
+}
+
+
+.candidate-sidebar-label {
+    white-space: nowrap;
+
+    line-height: 1.3;
+}
+
+.candidate-message-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    margin-left: auto;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.candidate-message-badge[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   Tat ca trang deu bat dau sau sidebar 250px
+   ========================================================= */
+
+.candidate-sidebar ~ .main {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .candidate-sidebar {
+        width: 76px !important;
+        padding:
+            18px
+            9px !important;
+    }
+
+
+    .candidate-sidebar-logo {
+        justify-content: center;
+
+        min-height: 74px;
+
+        padding:
+            0
+            0
+            14px;
+    }
+
+
+    .candidate-sidebar-logo-text {
+        font-size: 12px;
+        line-height: 1.35;
+        text-align: center;
+    }
+
+
+    .candidate-sidebar-section,
+    .candidate-sidebar-label {
+        display: none !important;
+    }
+
+
+    .candidate-sidebar-nav {
+        gap: 5px;
+    }
+
+
+    .candidate-sidebar-item {
+        justify-content: center;
+
+        min-height: 48px;
+
+        padding:
+            12px
+            8px;
+    }
+
+
+    .candidate-sidebar-icon {
+        width: 24px;
+        min-width: 24px;
+    }
+
+
+    .candidate-sidebar ~ .main {
+        margin-left: 76px !important;
+        width: calc(100% - 76px) !important;
+    }
+}
+
+
+@media (max-width: 640px) {
+
+    .candidate-sidebar {
+        display: none !important;
+    }
+
+
+    .candidate-sidebar ~ .main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+
+/* =========================================================
+   CANDIDATE NOTIFICATION BADGE
+   ========================================================= */
+
+.candidate-notification-badge {
+    display: none;
+    min-width: 20px;
+    height: 20px;
+    margin-left: auto;
+    padding: 0 6px;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 999px;
+
+    background: #ef4444;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+.candidate-notification-badge.show {
+    display: inline-flex;
+}
+
+@media (max-width: 900px) {
+
+    .candidate-sidebar-item {
+        position: relative;
+    }
+
+    .candidate-notification-badge {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+
+        font-size: 9px;
+        line-height: 17px;
+    }
+
+    .candidate-message-badge {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        font-size: 9px;
+    }
+}

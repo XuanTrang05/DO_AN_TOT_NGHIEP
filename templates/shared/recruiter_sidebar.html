@@ -1,0 +1,159 @@
+﻿<aside class="recruiter-sidebar"{% if recruiter_notifications_page|default(false) %} hidden{% endif %}>
+
+    <div class="recruiter-logo">
+        <div class="recruiter-logo-text">
+            Hệ thống tuyển dụng
+        </div>
+    </div>
+
+    <!-- ==================== TỔNG QUAN ==================== -->
+    <div class="recruiter-menu-title">Tổng quan</div>
+
+    <ul class="recruiter-menu">
+        <li>
+            <a href="/nha-tuyen-dung/dashboard"
+               class="{% if request.path == '/nha-tuyen-dung/dashboard' %}active{% endif %}">
+                <div class="recruiter-menu-icon">&#9638;</div>
+                <span>Dashboard</span>
+            </a>
+        </li>
+    </ul>
+
+
+    <!-- ==================== TUYỂN DỤNG ==================== -->
+    <div class="recruiter-menu-title">Tuyển dụng</div>
+
+    <ul class="recruiter-menu">
+
+        <li id="recruiterCompanyJobsMenu" hidden>
+            <a href="/nha-tuyen-dung/viec-lam-page"
+               class="{% if request.path == '/nha-tuyen-dung/viec-lam-page' %}active{% endif %}">
+                <div class="recruiter-menu-icon">&#128188;</div>
+                <span>Tin tuyển dụng</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="/nha-tuyen-dung/viec-lam-cua-toi-page"
+               class="{% if request.path == '/nha-tuyen-dung/viec-lam-cua-toi-page' %}active{% endif %}">
+                <div class="recruiter-menu-icon">&#128196;</div>
+                <span>Tin của tôi</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="/nha-tuyen-dung/dang-tin-page"
+               class="{% if request.path == '/nha-tuyen-dung/dang-tin-page' %}active{% endif %}">
+                <div class="recruiter-menu-icon">+</div>
+                <span>Đăng tin tuyển dụng</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="/nha-tuyen-dung/ung-vien-page"
+               class="{% if request.path == '/nha-tuyen-dung/ung-vien-page' %}active{% endif %}">
+                <div class="recruiter-menu-icon">&#128101;</div>
+                <span>Ứng viên</span>
+            </a>
+        </li>
+
+    </ul>
+
+
+    <!-- ==================== CÔNG TY ==================== -->
+    <div class="recruiter-menu-title">Công ty</div>
+
+    <ul class="recruiter-menu">
+
+        <li id="recruiterCompanyInfoMenu" hidden>
+            <a href="/nha-tuyen-dung/cong-ty-page"
+               class="{% if request.path == '/nha-tuyen-dung/cong-ty-page' %}active{% endif %}">
+                <div class="recruiter-menu-icon">&#127970;</div>
+                <span>Thông tin công ty</span>
+            </a>
+        </li>
+
+        <li id="recruiterCompanySetupMenu">
+            <a href="/nha-tuyen-dung/onboarding-page"
+               class="{% if request.path == '/nha-tuyen-dung/onboarding-page' %}active{% endif %}">
+                <div class="recruiter-menu-icon">&#127970;</div>
+                <span>Thiết lập công ty</span>
+            </a>
+        </li>
+
+        <li id="recruiterMembersMenu" hidden>
+            <a href="/nha-tuyen-dung/thanh-vien-page"
+               class="{% if request.path == '/nha-tuyen-dung/thanh-vien-page' %}active{% endif %}">
+                <div class="recruiter-menu-icon">&#128101;</div>
+                <span>Thành viên</span>
+            </a>
+        </li>
+
+        <!-- Quyền và số yêu cầu chờ duyệt do recruiter_sidebar.js quản lý chung. -->
+        <li id="recruiterJoinRequestMenu" hidden>
+            <a href="/nha-tuyen-dung/yeu-cau-tham-gia-page"
+               class="recruiter-join-request-link {% if request.path == '/nha-tuyen-dung/yeu-cau-tham-gia-page' %}active{% endif %}">
+                <div class="recruiter-menu-icon">&#9993;</div>
+                <span class="recruiter-menu-label">Yêu cầu tham gia</span>
+                <span id="recruiterJoinRequestBadge"
+                      class="recruiter-menu-badge"
+                      aria-live="polite"
+                      hidden></span>
+            </a>
+        </li>
+
+    </ul>
+
+
+    <!-- ==================== HỆ THỐNG ==================== -->
+    <div class="recruiter-menu-title">Hệ thống</div>
+
+    <ul class="recruiter-menu">
+
+        <li>
+            <a href="/nha-tuyen-dung/tin-nhan-page"
+               class="recruiter-message-link {% if request.path == '/nha-tuyen-dung/tin-nhan-page' %}active{% endif %}">
+                <div class="recruiter-menu-icon">&#128172;</div>
+
+                <span>Tin nhắn</span>
+
+                <span
+                    id="messageUnreadBadge"
+                    class="recruiter-menu-badge"
+                ></span>
+            </a>
+        </li>
+
+        <li>
+            <a href="/nha-tuyen-dung/thong-bao-page"
+               class="recruiter-notification-link {% if request.path == '/nha-tuyen-dung/thong-bao-page' %}active{% endif %}">
+                <div class="recruiter-menu-icon">&#128276;</div>
+
+                <span>Thông báo</span>
+
+                <span
+                    id="notificationUnreadBadge"
+                    class="recruiter-menu-badge"
+                    aria-live="polite"
+                    hidden
+                ></span>
+            </a>
+        </li>
+
+        <li>
+            <button id="recruiterSidebarLogoutButton"
+                    class="recruiter-menu-logout"
+                    type="button"
+                    aria-label="Đăng xuất"
+                    aria-haspopup="dialog"
+                    aria-controls="recruiterLogoutDialog">
+                <svg class="recruiter-menu-icon" width="23" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5H5v14h4m6-14 7 7-7 7m7-7H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="recruiter-menu-logout-label">Đăng xuất</span>
+            </button>
+        </li>
+
+    </ul>
+
+</aside>
+
+<script defer src="{{ url_for('static', filename='js/recruiter_sidebar.js') }}"></script>

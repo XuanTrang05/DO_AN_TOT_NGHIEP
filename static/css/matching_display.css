@@ -1,0 +1,15 @@
+.matching-evaluation-notice {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: #475569;
+    background: #f8fafc;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+.matching-evaluation-notice.is-incomplete { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+.matching-evaluation-notice ul { margin: 6px 0 0; padding-left: 20px; }
+.matching-evaluation-notice p { margin: 6px 0 0; }
