@@ -135,4 +135,114 @@ CSDL hệ thống bao gồm **49 bảng** dữ liệu nghiệp vụ và AI, đư
 
 ---
 
+---
+
 ## 📂 Cấu Trúc Thư Mục Dự Án
+
+```text
+DO_AN_TOT_NGHIEP/
+├── app/
+│   ├── __init__.py            # Khởi tạo ứng dụng Flask & Cấu hình
+│   ├── models/                # Lớp truy xuất CSDL SQL Server (pyodbc)
+│   ├── routes/                # Controller chia theo phân hệ (Candidate, Recruiter, Admin)
+│   ├── ai_engine/             # Module xử lý AI/NLP
+│   │   ├── pdf_parser.py      # Trích xuất văn bản từ PDF bằng pdfplumber
+│   │   ├── cv_parser.py       # Phân tích CV qua Regex & Rule-based NLP
+│   │   ├── jd_parser.py       # Phân tích Yêu cầu công việc (JD)
+│   │   ├── matching_engine.py # Thuật toán tính điểm Weighted Scoring
+│   │   └── recommender.py     # Module lọc & xếp hạng gợi ý
+│   ├── static/                # CSS, JS client-side, Hình ảnh giao diện
+│   └── templates/             # Giao diện HTML (Jinja2 Templates)
+├── uploads/                   # Thư mục lưu trữ tệp CV PDF & Giấy tờ doanh nghiệp
+├── database/                  # File Kịch bản SQL Server (Schema & Trigger/Procedures)
+├── config.py                  # Cấu hình chuỗi kết nối CSDL, Secret Key
+├── requirements.txt           # Danh sách các thư viện Python cần thiết
+├── run.py                     # Entry point khởi chạy ứng dụng Flask
+└── README.md                  # Tài liệu hướng dẫn dự án
+```
+
+---
+
+## ⚡ Hướng Dẫn Cài Đặt Và Vận Hành (Step-by-Step)
+
+### 📋 Yêu Cầu Môi Trường
+
+- **Hệ điều hành:** Windows 10/11.
+- **Python:** Phiên bản 3.12 (khuyên dùng qua Anaconda/Conda).
+- **Database:** Microsoft SQL Server 2019/2022 & SQL Server Management Studio (SSMS).
+- **ODBC Driver:** Microsoft ODBC Driver 17/18 for SQL Server.
+
+### 🚀 Các Bước Cài Đặt
+
+#### Bước 1: Clone Kho Mã Nguồn Từ GitHub
+
+```bash
+git clone [https://github.com/](https://github.com/)<ten-tai-khoan>/DO_AN_TOT_NGHIEP.git
+cd DO_AN_TOT_NGHIEP
+```
+
+#### Bước 2: Tạo Và Kích Hoạt Môi Trường Ảo Conda
+
+```bash
+conda create -n recruitment_env python=3.12 -y
+conda activate recruitment_env
+```
+
+#### Bước 3: Cài Đặt Các Thư Viện Python Cần Thiết
+
+```bash
+pip install -r requirements.txt
+```
+
+#### Bước 4: Cấu Hình Cơ Sở Dữ Liệu SQL Server
+
+1. Mở **SQL Server Management Studio (SSMS)** và tạo một Cơ sở dữ liệu mới đặt tên là `SmartRecruitmentDB`.
+2. Mở tệp kịch bản SQL trong thư mục `database/schema.sql` và thực thi (**Execute**) để khởi tạo **49 bảng** và các ràng buộc dữ liệu.
+3. Mở tệp `config.py` trong mã nguồn và chỉnh sửa chuỗi kết nối CSDL phù hợp:
+
+```python
+# config.py
+DB_CONFIG = {
+    'server': 'LOCALHOST\\SQLEXPRESS',
+    'database': 'SmartRecruitmentDB',
+    'driver': '{ODBC Driver 17 for SQL Server}',
+    'trusted_connection': 'yes'
+}
+```
+
+#### Bước 5: Khởi Chạy Ứng Dụng
+
+- **Môi trường Development (Flask Server):**
+
+```bash
+python run.py
+```
+
+- **Môi trường Production (Waitress WSGI Server):**
+
+```bash
+python -m waitress --port=5000 run:app
+```
+
+> Sau khi chạy thành công, mở trình duyệt và truy cập địa chỉ: `http://127.0.0.1:5000`
+
+---
+
+## 📊 Kết Quả Thực Nghiệm & Kiểm Thử
+
+- **Kiểm thử Chức năng (Functional Testing):** Đạt tỷ lệ Pass **100% (48/48 Test Cases)** trên tất cả các kịch bản kiểm thử phân hệ Ứng viên, Nhà tuyển dụng, Quản trị viên, Bảo mật phân quyền và AI.
+- **Khảo sát trích xuất CV PDF:** Xử lý thành công **25/25 CV thực nghiệm** (43 trang PDF) với tốc độ trung bình **7.88 giây/CV**.
+- **Đánh giá Thuật toán Matching:** Đạt sai số tuyệt đối trung bình **MAE = 0** trên 10 bài kiểm tra công thức đối chiếu thủ công và đạt **Precision / Recall / F1-score = 100%** trên tập dữ liệu đánh giá đối chiếu thực nghiệm.
+
+---
+
+
+Báo cáo Đồ án tốt nghiệp và Mã nguồn hệ thống được thực hiện bởi:
+
+- **Tác giả:** Hoàng Thị Xuân Trang (MSSV: `K225480106064` - Lớp `K58KTP`)
+- **Giảng viên hướng dẫn:** TS. Nguyễn Tuấn Linh
+- **Đơn vị:** Trường Đại học Kỹ thuật Công nghiệp Thái Nguyên (TNUT)
+
+---
+
+*© 2026 Hoàng Thị Xuân Trang -*
