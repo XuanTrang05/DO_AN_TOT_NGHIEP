@@ -4036,6 +4036,12 @@ def _certpdf_ghep_dong(lines):
 
         n = _v4_norm(text)
 
+        # Recognize known aliases before discarding leading evidence.
+        # Final assertion and negation rules remain in normalization.
+        if any(re.search(r'(?<!\w)' + re.escape(_v4_norm(alias)) + r'(?!\w)', n)
+               for aliases in _CV_CERT_ALIASES.values() for alias in aliases):
+            return True
+
         if any(
             x in n
             for x in (
@@ -6370,8 +6376,50 @@ def _pa_education_regions(text):
              if line.strip()]
     sections, unsectioned, current, block = [], [], None, []
     shared = False
-    for line in lines:
+    for index, line in enumerate(lines):
         section, content = _pa_education_heading(line)
+
+        # A degree field inside an existing academic record is
+        # not necessarily a new education section.
+        label = _pa_education_norm(
+            re.split(r'[:|]', line, maxsplit=1)[0]
+        ).strip()
+
+        if (
+            current == 'hoc_van'
+            and section == 'hoc_van'
+            and not shared
+            and content
+            and label in {
+                'bang cap',
+                'trinh do chuyen mon'
+            }
+            and _pa_education_degree(content)
+            and not _pa_education_school(content)
+        ):
+            school_positions = [
+                i for i, item in enumerate(block)
+                if _pa_education_school(item)
+            ]
+
+            if school_positions:
+                current_record = block[school_positions[-1]:]
+
+                next_is_school = (
+                    index + 1 < len(lines)
+                    and _pa_education_school(lines[index + 1])
+                )
+
+                if (
+                    not next_is_school
+                    and not any(
+                        _pa_education_degree(item)
+                        for item in current_record
+                    )
+                ):
+                    block.append(_v4_clean(line))
+                    continue
+
         if section is not None:
             if block:
                 if current == 'hoc_van':
@@ -7119,6 +7167,14 @@ def _v9_has_strong_education_context(lines, i):
     """Nhận diện mốc Current/Nay đang thuộc Học vấn, kể cả PDF 2 cột bị trộn."""
     current = _v4_norm(lines[i] if 0 <= i < len(lines) else '')
     local = _v9_local_text(lines, i, before=5, after=2)
+
+    # A directly preceding employer/role pair under a standalone work
+    # heading is an explicit boundary; earlier GPA/major are not local
+    # evidence for this employment date. Keep direct-date guards below.
+    if (i >= 3 and _v4_is_work_heading(lines[i - 3])
+            and _v4_company(lines[i - 2]) and _v4_role(lines[i - 1])
+            and not _v4_is_heading(lines[i - 1])):
+        local = _v9_local_text(lines, i, before=2, after=2)
 
     # Tín hiệu rất mạnh ngay trên chính dòng ngày.
     direct_markers = (

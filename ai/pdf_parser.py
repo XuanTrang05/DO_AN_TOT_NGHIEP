@@ -108,7 +108,60 @@ def _has_ruled_table(page):
         return False
 
 
+def _section_supported_gutter(rows, width):
+    # A persistent physical gutter with independent section headings on
+    # both sides outranks a gap between skill names and proficiency labels.
+    import unicodedata
+    headings = {
+        'thong tin ca nhan', 'personal information', 'contact',
+        'ky nang', 'skills', 'ngoai ngu', 'languages', 'language',
+        'hoc van', 'education', 'kinh nghiem lam viec', 'kinh nghiem',
+        'work experience', 'experience', 'employment history',
+        'muc tieu nghe nghiep', 'career objective', 'objective',
+        'du an', 'projects', 'chung chi', 'certificates', 'certifications',
+        'hoat dong', 'activities', 'so thich', 'interests', 'references',
+    }
+    def heading(words):
+        text = ' '.join(w['text'] for w in words).casefold().replace('đ', 'd')
+        text = ''.join(c for c in unicodedata.normalize('NFD', text)
+                       if not unicodedata.combining(c))
+        return ' '.join(text.strip(' :|–—-').split())
+    minimum_gap = max(24.0, width * 0.04)
+    candidates = set()
+    for row in rows:
+        for a, b in zip(row['words'], row['words'][1:]):
+            lo, hi = float(a['x1']), float(b['x0'])
+            cut = (lo + hi) / 2
+            if hi - lo >= minimum_gap and width * 0.18 <= cut <= width * 0.82:
+                candidates.add(cut)
+    credible = []
+    for cut in sorted(candidates):
+        parts = [_split_row_at(row, cut, minimum_gap) for row in rows]
+        # Conservative: do not override layouts with any spanning text.
+        if any(part[2] for part in parts):
+            continue
+        left_rows = [part[0] for part in parts if part[0]]
+        right_rows = [part[1] for part in parts if part[1]]
+        both = [part for part in parts if part[0] and part[1]]
+        if min(len(left_rows), len(right_rows)) < 6 or len(both) < 3:
+            continue
+        if min(len({heading(w) for w in left_rows} & headings),
+               len({heading(w) for w in right_rows} & headings)) < 2:
+            continue
+        lo = max(float(w['x1']) for words in left_rows for w in words)
+        hi = min(float(w['x0']) for words in right_rows for w in words)
+        if hi - lo < minimum_gap:
+            continue
+        credible.append((lo, hi))
+    if not credible or max(x[0] for x in credible) >= min(x[1] for x in credible):
+        return None
+    return (max(x[0] for x in credible) + min(x[1] for x in credible)) / 2
+
+
 def _detect_column_cut(rows, width):
+    section_cut = _section_supported_gutter(rows, width)
+    if section_cut is not None:
+        return section_cut, []
     minimum_gap = max(24.0, width * 0.04)
     candidates = set()
     for row in rows:
