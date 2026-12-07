@@ -33,13 +33,34 @@ Dự án **Hệ thống tuyển dụng thông minh** được xây dựng nhằm
 
 ### 🧱 Kiến Trúc Phân Lớp (4-Tier Architecture)
 Hệ thống được thiết kế phân lớp rõ ràng nhằm tối ưu khả năng bảo trì và mở rộng:
+
 * **Giao diện Người dùng (User Interface Layer):** Giao diện Web tương tác xây dựng bằng HTML, CSS, JavaScript (Fetch API/AJAX).
-* **Lớp Xử lý Nghiệp vụ (Business Logic Layer):** Framework Python Flask đóng vai trò Backend, quản lý API, xác thực, phân quyền và điều hướng dữ liệu .
+* **Lớp Xử lý Nghiệp vụ (Business Logic Layer):** Framework Python Flask đóng vai trò Backend, quản lý API, xác thực, phân quyền và điều hướng dữ liệu.
 * **Lớp Xử lý AI & NLP (AI/NLP Layer):** Bao gồm PDF Parser (`pdfplumber`), CV Parser, JD Parser, Matching Engine và Hệ thống Gợi ý (Recommender System).
-* **Lớp Dữ liệu (Data Layer):** Hệ quản trị CSDL SQL Server lưu trữ tập trung dữ liệu nghiệp vụ và kết quả phân tích AI, kết nối qua `pyodbc` .
+* **Lớp Dữ liệu (Data Layer):** Hệ quản trị CSDL SQL Server lưu trữ tập trung dữ liệu nghiệp vụ và kết quả phân tích AI, kết nối qua `pyodbc`.
 
-[ Ứng viên / Nhà tuyển dụng / Quản trị viên ] │ ▼ Giao diện Web (HTML / CSS / JS) │ ▼ Backend Flask API (Python) ├── Xác thực & Phân quyền (Flask-Login, bcrypt) └── Xử lý nghiệp vụ & Điều hướng │ ┌───────────────┴───────────────┐ ▼                               ▼ Lớp Xử lý AI & NLP               Lớp Dữ liệu (SQL Server) ├── PDF Parser (pdfplumber)      ├── 49 Bảng CSDL ├── CV & JD Parsers (Regex/Rule) └── Thư mục lưu tệp CV PDF ├── Weighted Matching Engine └── Recommender System
+```mermaid
+flowchart TD
+    User["👤 Ứng viên / Nhà tuyển dụng / Quản trị viên"] --> UI["🌐 Giao diện Web (HTML / CSS / JS)"]
+    UI --> API["⚙️ Backend Flask API (Python)<br/>• Xác thực & Phân quyền (Flask-Login, bcrypt)<br/>• Xử lý nghiệp vụ & Điều hướng"]
 
+    API --> AI
+    API --> DB
+
+    subgraph AI["🧠 Lớp Xử lý AI & NLP"]
+        direction TB
+        A1["PDF Parser (pdfplumber)"]
+        A2["CV & JD Parsers (Regex / Rule)"]
+        A3["Weighted Matching Engine"]
+        A4["Recommender System"]
+    end
+
+    subgraph DB["🗄️ Lớp Dữ liệu (SQL Server)"]
+        direction TB
+        D1["49 Bảng CSDL Quan hệ"]
+        D2["Thư mục lưu tệp CV PDF"]
+    end
+```
 ### 💻 Stack Công Nghệ Sử Dụng
 * **Ngôn ngữ lập trình:** Python 3.12, JavaScript.
 * **Web Framework:** Flask, Flask-Login (Quản lý phiên), Waitress (WSGI Production Server) .
@@ -80,16 +101,19 @@ Hệ thống được thiết kế phân lớp rõ ràng nhằm tối ưu khả 
 
 Hệ thống đánh giá độ tương thích giữa hồ sơ CV và yêu cầu tuyển dụng JD dựa trên **Thuật toán tính điểm theo trọng số (Weighted Scoring)** đối với 5 tiêu chí chính:
 
-\\[DiemTong = \frac{\sum_{i \in A} w_i \cdot s_i}{\sum_{i \in A} w_i} \times 100\%\\] 
+$$
+\text{DiemTong} = \frac{\sum_{i \in A} w_i \cdot s_i}{\sum_{i \in A} w_i} \times 100\%
+$$
 
 ### 📊 Bảng Trọng Số Các Tiêu Chí
-| STT | Tiêu chí đánh giá | Trọng số (\\(w_i\\)) | Công thức & Cơ chế tính toán |
+
+| STT | Tiêu chí đánh giá | Trọng số ($w_i$) | Công thức & Cơ chế tính toán |
 | :---: | :--- | :---: | :--- |
-| **1** | **Kỹ năng bắt buộc** | **50%** | \\(s_{KN} = \frac{m}{n}\\) (\\(m\\): số kỹ năng CV đáp ứng, \\(n\\): tổng kỹ năng bắt buộc trong JD). Chuẩn hóa từ đồng nghĩa via bảng `KyNang_TuDongNghia`. |
-| **2** | **Kinh nghiệm** | **25%** | \\(s_{KG} = \begin{cases} 1 & \text{nếu } x \ge r \\ \frac{x}{r} & \text{nếu } 0 \le x < r \end{cases}\\) (\\(x\\): số năm kinh nghiệm CV, \\(r\\): yêu cầu tối thiểu JD). |
-| **3** | **Ngành nghề** | **15%** | \\(s_{NN} = 1\\) nếu trùng nhãn ngành nghề sau chuẩn hóa; \\(s_{NN} = 0\\) nếu khác ngành [47, 51]. |
-| **4** | **Học vấn** | **5%** | Quy đổi trình độ: Không xác định (0) ➔ Cao đẳng (1) ➔ Đại học/Cử nhân (2) ➔ Thạc sĩ (3). \\(s_{HV} = 1\\) nếu trình độ CV \\(\ge\\) yêu cầu JD . |
-| **5** | **Chứng chỉ** | **5%** | \\(s_{CC} = \frac{p}{q}\\) (\\(p\\): số chứng chỉ CV đáp ứng, \\(q\\): tổng chứng chỉ yêu cầu trong JD). |
+| 1 | **Kỹ năng bắt buộc** | **50%** | $s_{KN} = \frac{m}{n}$ ($m$: số kỹ năng CV đáp ứng, $n$: tổng kỹ năng bắt buộc trong JD). Chuẩn hóa từ đồng nghĩa qua bảng `KyNang_TuDongNghia`. |
+| 2 | **Kinh nghiệm** | **25%** | $s_{KG} = 1$ nếu $x \ge r$; $s_{KG} = \frac{x}{r}$ nếu $0 \le x < r$ ($x$: số năm kinh nghiệm CV, $r$: yêu cầu tối thiểu JD). |
+| 3 | **Ngành nghề** | **15%** | $s_{NN} = 1$ nếu trùng nhãn ngành nghề sau chuẩn hóa; $s_{NN} = 0$ nếu khác ngành. |
+| 4 | **Học vấn** | **5%** | Quy đổi trình độ: `Không xác định (0)` → `Cao đẳng (1)` → `Đại học/Cử nhân (2)` → `Thạc sĩ (3)`. $s_{HV} = 1$ nếu trình độ CV $\ge$ yêu cầu JD. |
+| 5 | **Chứng chỉ** | **5%** | $s_{CC} = \frac{p}{q}$ ($p$: số chứng chỉ CV đáp ứng, $q$: tổng chứng chỉ yêu cầu trong JD). |
 
 > ⚙️ **Cơ chế linh hoạt & Kiểm tra Mâu thuẫn:**
 > * Nếu JD không có yêu cầu ở tiêu chí nào (ví dụ: không yêu cầu chứng chỉ), trọng số tiêu chí đó được loại bỏ khỏi mẫu số \\(\sum w_i\\) .
@@ -101,13 +125,13 @@ Hệ thống đánh giá độ tương thích giữa hồ sơ CV và yêu cầu 
 
 CSDL hệ thống bao gồm **49 bảng** dữ liệu nghiệp vụ và AI, được chia thành 7 nhóm chức năng :
 
-Nhóm Tài khoản & Phân quyền: TaiKhoan, VaiTro, RefreshToken, AuditLog, PasswordResetChallenge,...
-Nhóm Ứng viên & CV: UngVien, CV, CV_PhienBan, HocVan, KinhNghiem, KyNang, KyNang_TuDongNghia, CV_KyNang, ChungChi,...
-Nhóm Nhà tuyển dụng & Công ty: CongTy, NhaTuyenDung, NhaTuyenDung_CongTy, YeuCauXacMinhDoanhNghiep,...
-Nhóm Việc làm: ViecLam, ViecLam_KyNang, NganhNghe, DiaDiem, PhucLoi, GoiDangTin
-Nhóm Ứng tuyển: DonUngTuyen, LichSuUngTuyen, LichPhongVan
-Nhóm Tương tác: ViecLamDaLuu, LichSuTimKiem, CuocTroChuyen, TinNhan, ThongBao
-Nhóm Dữ liệu AI & Matching: PhanTichCV, PhanTichJD, KetQuaMatching, GoiYViecLam, UngVienPhuHopViecLam,...
+- Nhóm Tài khoản & Phân quyền: TaiKhoan, VaiTro, RefreshToken, AuditLog, PasswordResetChallenge,...
+- Nhóm Ứng viên & CV: UngVien, CV, CV_PhienBan, HocVan, KinhNghiem, KyNang, KyNang_TuDongNghia, CV_KyNang, ChungChi,...
+- Nhóm Nhà tuyển dụng & Công ty: CongTy, NhaTuyenDung, NhaTuyenDung_CongTy, YeuCauXacMinhDoanhNghiep,...
+- Nhóm Việc làm: ViecLam, ViecLam_KyNang, NganhNghe, DiaDiem, PhucLoi, GoiDangTin
+- Nhóm Ứng tuyển: DonUngTuyen, LichSuUngTuyen, LichPhongVan
+- Nhóm Tương tác: ViecLamDaLuu, LichSuTimKiem, CuocTroChuyen, TinNhan, ThongBao
+- Nhóm Dữ liệu AI & Matching: PhanTichCV, PhanTichJD, KetQuaMatching, GoiYViecLam, UngVienPhuHopViecLam,...
 
 ---
 
