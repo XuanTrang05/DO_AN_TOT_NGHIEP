@@ -424,6 +424,43 @@
         </section>`;
     }
 
+
+    function renderRequiredSkillsList(value) {
+        const assessment = requiredSkillsAssessment(value);
+
+        const sourceLabels = {
+            VIEC_LAM_KY_NANG: "Kỹ năng do nhà tuyển dụng khai báo",
+            YEU_CAU: "Trích từ yêu cầu ứng viên của nhà tuyển dụng"
+        };
+
+        const sourceLabel = Object.hasOwn(sourceLabels, assessment.source)
+            ? sourceLabels[assessment.source]
+            : "";
+
+        const emptyMessage =
+            assessment.status === "KHONG_CO_YEU_CAU_BAT_BUOC"
+            ? "Không có yêu cầu kỹ năng bắt buộc."
+            : "Chưa trích xuất được danh sách kỹ năng yêu cầu.";
+
+        return `<section class="jobs-required-skills is-neutral"
+            aria-label="Kỹ năng yêu cầu">
+            <h4>Kỹ năng yêu cầu</h4>
+            ${sourceLabel
+                ? `<p class="jobs-required-skills-source">${esc(sourceLabel)}</p>`
+                : ""}
+            <div class="jobs-analysis-section">
+                ${assessment.required.length
+                    ? `<ul>${assessment.required.map(
+                        skill => `<li>${esc(skill)}</li>`
+                    ).join("")}</ul>`
+                    : `<p class="jobs-analysis-empty">${esc(emptyMessage)}</p>`}
+            </div>
+            ${assessment.required.length
+                ? `<p class="jobs-required-skills-note">Danh sách kỹ năng được nhận diện từ yêu cầu tuyển dụng, không đồng nghĩa tất cả kỹ năng đều phải đáp ứng đồng thời.</p>`
+                : ""}
+        </section>`;
+    }
+
     function suitableCandidateBody(state, jobId) {
         if (candidateSessionExpired) return '<p class="jobs-candidates-message jobs-candidates-error">Vui lòng đăng nhập lại để xem ứng viên phù hợp.</p>';
         if (!state) return '<p class="jobs-candidates-message">Kết quả cần được xác minh lại. Đóng rồi mở danh sách hoặc bấm Tải lại để đọc dữ liệu hiện tại.</p>';
@@ -473,7 +510,9 @@
                     ${details ? `<div class="jobs-candidate-details">${details}</div>` : ""}
                 </div>
                 ${window.MatchingDisplay.noticeHtml(candidate)}
-                ${renderRequiredSkillsAssessment(candidate.DanhGiaKyNangBatBuoc)}
+                ${requiredSkillsAssessment(candidate.DanhGiaKyNangBatBuoc).status === "CHUA_DU_DU_LIEU"
+                    ? ""
+                    : renderRequiredSkillsAssessment(candidate.DanhGiaKyNangBatBuoc)}
                 ${candidateId ? `<div class="jobs-candidate-actions" aria-label="Thao tác với ứng viên">
                     <button type="button" class="jobs-button" data-candidate-action="view-cv" data-suitable-candidate-id="${candidateId}"${!verified || candidateCVRequests.has(candidateId) ? " disabled" : ""}>${candidateCVRequests.has(candidateId) ? "Đang mở CV..." : "Xem CV"}</button>
                     <button type="button" class="jobs-button" data-candidate-action="analyse-cv" data-suitable-candidate-id="${candidateId}" aria-haspopup="dialog" aria-controls="suitableCandidateAnalysisDialog"${verified ? "" : " disabled"}>Phân tích CV</button>
@@ -1020,7 +1059,7 @@
             }).join("")}</div>
             ${window.MatchingDisplay.policyHtml(matching, candidateScore)}
             ${window.MatchingDisplay.noticeHtml(matching)}
-            ${renderRequiredSkillsAssessment(data.DanhGiaKyNangBatBuoc, true)}
+            ${renderRequiredSkillsList(data.DanhGiaKyNangBatBuoc)}
             <dl class="jobs-meta jobs-detail-meta">${details.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
             <div class="jobs-analysis-sections">
                 ${analysisSection("Kỹ năng", skills)}
